@@ -1352,10 +1352,100 @@ function dcConnect() {
       ws.send(JSON.stringify({ op: 2, d: { token: DC_TOKEN, intents: (1 << 0) | (1 << 9) | (1 << 12) | (1 << 15), properties: { os: 'linux', browser: 'backrooms-rpg', device: 'backrooms-rpg' } } }));
     }
     if (m.op === 7 || m.op === 9) ws.close(); // Discord pide reconectar
-    if (m.t === 'READY') console.log(`discord: conectado como ${m.d.user.username}`);
+    if (m.t === 'READY') { dcApp = m.d.application.id; console.log(`discord: conectado como ${m.d.user.username}`); }
+    if (m.t === 'GUILD_CREATE') console.log(`discord: en el server ${m.d.name}`);
+    if (m.t === 'GUILD_CREATE' && dcApp) dcApi('PUT', `/applications/${dcApp}/guilds/${m.d.id}/commands`, SLASH); // registra /pelea y /dar en cada server
+    if (m.t === 'INTERACTION_CREATE') onInteraction(m.d);
     if (m.t === 'MESSAGE_CREATE' && !m.d.author.bot && m.d.content?.startsWith('!')) onDiscord(m.d);
   };
   ws.onclose = e => { clearInterval(hb); console.log('discord: desconectado', e.code); if (![4004, 4013, 4014].includes(e.code)) setTimeout(dcConnect, 5000); }; // 4014 = falta activar "Message Content Intent"
+}
+// ---------- comandos "/" de Discord (para la DM) ----------
+// /pelea arma la pelea con un panel (quiénes pelean, enemigos reconocidos o no) y /dar da objetos. Solo la DM.
+const isDmUid = uid => DC_DMS.includes(uid) || !!qD.get.get(uid)?.dm;
+const charOfUid = uid => { const l = qD.get.get(uid); return l?.char ? S.chars.find(c => c.id === l.char) : null; };
+const SLASH = [
+  { name: 'pelea', description: 'Iniciar una pelea (DM)', options: [
+    { type: 3, name: 'dialogo', description: 'Cómo empieza (Gemini lo narra)', required: true, max_length: 1500 },
+    { type: 3, name: 'enemigos', description: 'Del bestiario, ej: Pudercerdo x2, Viruta', required: true, autocomplete: true },
+    { type: 3, name: 'nivel', description: 'Nivel donde pasa (fondo y efectos)', autocomplete: true }] },
+  { name: 'dar', description: 'Dar un objeto a un jugador (DM)', options: [
+    { type: 6, name: 'jugador', description: 'A quién', required: true },
+    { type: 3, name: 'objeto', description: 'Objeto del catálogo', required: true, autocomplete: true },
+    { type: 4, name: 'cantidad', description: 'Cuántos (1 si no pones)', min_value: 1, max_value: 999 }] },
+];
+let dcApp = null;
+const ireply = (i, type, data) => dcApi('POST', `/interactions/${i.id}/${i.token}/callback`, { type, data: { allowed_mentions: { parse: [] }, ...data } });
+// "Pudercerdo x2, viruta" → [{ texto, cant, cr }] (cr = criatura del bestiario si se reconoce)
+function parseEnemies(txt) {
+  return String(txt).split(/\s*(?:,|;|\sy\s)\s*/i).map(x => x.trim()).filter(Boolean).slice(0, 8).map(x => {
+    let texto = x, cant = 1, m;
+    if ((m = /^(.*?)\s*[x×]\s*(\d+)$/i.exec(x))) [texto, cant] = [m[1], m[2]];
+    else if ((m = /^(\d+)\s+(.+)$/.exec(x))) [texto, cant] = [m[2], m[1]];
+    texto = texto.trim(); cant = int(cant, 1, 10);
+    return { texto, cant, cr: matchItem(S.bestiary, texto)?.id ?? null };
+  });
+}
+const suggest = t => { const w = String(t).toLowerCase().split(/\s+/).filter(x => x.length > 2); return S.bestiary.filter(c => w.some(x => c.nombre.toLowerCase().includes(x.slice(0, 5)))).slice(0, 3); };
+const pendFights = new Map(); // id → { by, chan, dialogo, nivel, enemies, players }
+function fightPanel(id) {
+  const p = pendFights.get(id); for (const e of p.enemies) if (!e.cr) e.cr = matchItem(S.bestiary, e.texto)?.id ?? null; // por si ya la crearon
+  const name = e => S.bestiary.find(c => c.id === e.cr)?.nombre, bad = p.enemies.filter(e => !e.cr), chars = p.players.map(u => ({ u, c: charOfUid(u) }));
+  const lines = [`⚔ **Armar pelea**${p.nivel ? ` · ${p.nivel.nombre}` : ''}`, `> ${p.dialogo.slice(0, 300)}`,
+    `**Enemigos:** ${p.enemies.map(e => e.cr ? `✔ ${name(e)} ×${e.cant}` : `✘ "${e.texto}" no está en el bestiario`).join(' · ') || 'ninguno'}`,
+    `**Pelean:** ${chars.length ? chars.map(x => x.c ? `✔ ${x.c.name}` : `✘ <@${x.u}> no tiene personaje (que entre a la página con Discord)`).join(' · ') : 'elige abajo quiénes'}`];
+  const rows = bad.slice(0, 3).map(e => { const k = p.enemies.indexOf(e); return { type: 1, components: [
+    ...suggest(e.texto).map(c => ({ type: 2, style: 1, label: `Usar ${c.nombre}`.slice(0, 80), custom_id: `pf:${id}:use:${k}:${c.id}` })),
+    { type: 2, style: 2, label: `Crear "${e.texto}" con IA`.slice(0, 80), custom_id: `pf:${id}:ai:${k}` }, { type: 2, style: 4, label: 'Quitar', custom_id: `pf:${id}:del:${k}` }] }; });
+  rows.push({ type: 1, components: [{ type: 5, custom_id: `pf:${id}:users`, placeholder: '¿Quiénes pelean?', min_values: 1, max_values: 10 }] });
+  rows.push({ type: 1, components: [{ type: 2, style: 3, label: '⚔ Empezar', custom_id: `pf:${id}:go`, disabled: !!bad.length || !p.enemies.length || !chars.some(x => x.c) },
+    { type: 2, style: 2, label: '↻ Revisar', custom_id: `pf:${id}:re` }, { type: 2, style: 4, label: 'Cancelar', custom_id: `pf:${id}:x` }] });
+  return { content: lines.join('\n'), components: rows, flags: 64 };
+}
+function startFight(p) {
+  const { id } = ACT.createRoom(NARR, { name: p.dialogo.split(/[.!?\n]/)[0].slice(0, 50) || 'Pelea', level: p.nivel?.id }), r = getRoom(id);
+  try {
+    for (const e of p.enemies) ACT.addEnemy(NARR, { room: id, creature: e.cr, n: e.cant });
+    for (const u of p.players) { const c = charOfUid(u); if (c && !c.dead) join(r, c, 'front'); }
+    r.rol = true; ACT.start(NARR, { room: id });
+  } catch (err) { S.rooms.splice(S.rooms.indexOf(r), 1); throw err; }
+  dcChan = p.chan; save('discord.channel', dcChan);
+  post('DM', 'jugador', `[PELEA INICIADA "${r.name}": ya está armada en el motor (NO llames crear_pelea). Narra cómo empieza y pide a cada uno su acción.] ${p.dialogo}`);
+  queueNarrate(0); broadcast();
+  return r;
+}
+async function onInteraction(i) {
+  const uid = i.member?.user?.id ?? i.user?.id, d = i.data ?? {};
+  try {
+    if (i.type === 4) { // autocompletar
+      const f = d.options?.find(o => o.focused), v = String(f?.value ?? ''), q = v.split(',').pop().trim().toLowerCase(), pre = v.includes(',') ? v.slice(0, v.lastIndexOf(',') + 1) + ' ' : '';
+      const list = f?.name === 'enemigos' ? S.bestiary.map(c => c.nombre) : f?.name === 'nivel' ? S.levels.map(l => l.nombre) : S.items.map(x => x.nombre);
+      return ireply(i, 8, { choices: list.filter(n => n.toLowerCase().includes(q)).slice(0, 25).map(n => ({ name: (pre + n).slice(0, 100), value: (pre + n).slice(0, 100) })) });
+    }
+    if (!isDmUid(uid)) return ireply(i, 4, { content: 'Eso solo lo usa la DM (`!soy dm <clave>` una vez para que el bot te reconozca).', flags: 64 });
+    if (i.type === 2 && d.name === 'pelea') {
+      const opt = k => d.options?.find(o => o.name === k)?.value, id = uid.slice(-4) + crypto.randomBytes(3).toString('hex');
+      pendFights.set(id, { by: uid, chan: i.channel_id, dialogo: str(opt('dialogo'), 1500), nivel: lvlBy(opt('nivel')), enemies: parseEnemies(opt('enemigos')), players: [] });
+      return ireply(i, 4, fightPanel(id));
+    }
+    if (i.type === 2 && d.name === 'dar') {
+      const opt = k => d.options?.find(o => o.name === k)?.value, c = charOfUid(opt('jugador')) ?? fail('esa persona no tiene personaje ligado (que entre a la página con Discord)');
+      const it = matchItem(S.items, opt('objeto')) ?? fail(`no hay "${opt('objeto')}" en el catálogo`), n = int(opt('cantidad') ?? 1, 1, 999);
+      ACT.giveItem(NARR, { charId: c.id, itemId: it.id, cant: n }); post('Narrador', 'accion', `🎒 ${c.name} recibe ${it.nombre} x${n}`, 'dc'); broadcast();
+      return ireply(i, 4, { content: `🎒 **${c.name}** recibe **${it.nombre}** x${n}` });
+    }
+    if (i.type === 3) {
+      const [, id, act, k, arg] = String(d.custom_id).split(':'), p = pendFights.get(id) ?? fail('ese panel ya se cerró: usa /pelea de nuevo');
+      if (act === 'x') { pendFights.delete(id); return ireply(i, 7, { content: 'Pelea cancelada.', components: [] }); }
+      if (act === 'users') p.players = d.values ?? [];
+      if (act === 'use') p.enemies[+k].cr = +arg;
+      if (act === 'del') p.enemies.splice(+k, 1);
+      if (act === 'ai') { const e = p.enemies[+k]; post('DM', 'jugador', `[REGISTRAR CRIATURA en el bestiario con crear_criatura, con habilidades, llamada exactamente "${e.texto}". Inspírate en esta escena; solo los 7 atributos base.] ${p.dialogo}`); queueNarrate(0);
+        return ireply(i, 7, { ...fightPanel(id), content: fightPanel(id).content + `\n⏳ Gemini está creando "${e.texto}"… dale **↻ Revisar** en unos segundos.` }); }
+      if (act === 'go') { const r = startFight(p); pendFights.delete(id); return ireply(i, 7, { content: `⚔ Pelea **${r.name}** iniciada: ${r.fighters.map(f => ent(f).name).join(', ')}. Gemini la está narrando en el canal.`, components: [] }); }
+      return ireply(i, 7, fightPanel(id));
+    }
+  } catch (err) { ireply(i, i.type === 3 ? 4 : 4, { content: `⚠️ ${err.message}`, flags: 64 }); }
 }
 if (DC_TOKEN) dcConnect();
 
