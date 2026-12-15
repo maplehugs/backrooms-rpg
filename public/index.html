@@ -629,10 +629,9 @@ const rowsOf = v => v === 'cualquiera' || v === 'ambas' ? [1, 1] : [v === 'vangu
 // "●○ vanguardia → ●● enemigos (ambas filas) · uno"  (puntitos: vanguardia, retaguardia)
 function rangeHtml(a) {
   if (a.tipo === 'invocacion') return `<span class="rng">invoca ${a.cantidad > 1 ? `${a.cantidad}× ` : ''}${esc(a.invoca || '?')}</span>`;
-  const from = `${dots(rowsOf(a.desde), 'on')} ${a.desde === 'cualquiera' ? 'cualquier fila' : a.desde}`;
-  if (a.lado === 'yo') return `<span class="rng">${from} → a sí mismo</span>`;
-  const obj = { uno: 'uno', fila: 'toda la fila', todos: 'todos', aleatorio: 'al azar' }[a.objetivo];
-  return `<span class="rng">${from} → ${dots(rowsOf(a.alcanza), a.lado === 'aliado' ? 'ally' : 'foe')} ${a.lado === 'aliado' ? 'aliados' : 'enemigos'} (${a.alcanza === 'ambas' ? 'ambas filas' : a.alcanza}) · ${obj}</span>`;
+  if (a.lado === 'yo') return `<span class="rng">→ a sí mismo</span>`;
+  const obj = { uno: 'a uno', fila: 'a todos', todos: 'a todos', aleatorio: 'al azar' }[a.objetivo];
+  return `<span class="rng">→ ${a.lado === 'aliado' ? 'aliados' : 'enemigos'} · ${obj}</span>`;
 }
 // "al golpear: Miedo 2t (no puede atacar)" — los efectos en palabras
 const CUANDO_TX = { al_golpear: 'Al golpear', al_usar: 'Al usar', al_recibir_golpe: 'Al recibir un golpe', inicio_turno: 'Al empezar su turno' };
@@ -678,11 +677,12 @@ function render() {
   if (!st) return;
   const m = mine();
   if (m?.notif && m.notif !== lastNotif) { lastNotif = m.notif; toast(m.notif, true); act('seen', { id: m.id }); }
-  const tabs = [['personaje', 'Personaje'], ['bestiario', 'Bestiario'], ['objetos', 'Objetos'], ...(me.dm ? [['jugadores', 'Jugadores']] : [])]; // la historia y las peleas se juegan en Discord
+  const fr = myFight(); if (tab === 'pelea' && !fr) tab = 'personaje';
+  const tabs = [['personaje', 'Personaje'], ...(fr ? [['pelea', '⚔ Pelea']] : []), ['bestiario', 'Bestiario'], ['objetos', 'Objetos'], ...(me.dm ? [['jugadores', 'Jugadores']] : [])]; // la historia y las peleas se juegan en Discord
   $('#nav').innerHTML = tabs.map(([k, n]) => `<button class="${tab === k ? 'on' : ''}" data-do="tab" data-t="${k}">${n}</button>`).join('')
     + (me.dm ? `<button data-do="rules">Reglas</button>` : '');
   $('#who').innerHTML = `<button data-do="logout" title="Cambiar de personaje">${esc(me.dm ? 'DM' : me.name)} ⇄</button>`;
-  const v = { personaje: viewChar, bestiario: viewBestiary, objetos: viewItems, jugadores: viewPlayers }[tab];
+  const v = { personaje: viewChar, pelea: () => viewFightRO(fr), bestiario: viewBestiary, objetos: viewItems, jugadores: viewPlayers }[tab];
   const sb0 = document.activeElement?.classList.contains('qsearch') ? document.activeElement.id : null, caret = document.activeElement?.selectionStart;
   document.body.classList.toggle('battle', tab === 'peleas' && !!room());
   const html = v();
@@ -693,7 +693,7 @@ function render() {
   const hud = document.querySelector('.hud');
   document.body.style.setProperty('--hudh', hud ? `${hud.offsetHeight}px` : '0px');
   for (const sb of document.querySelectorAll('.qsearch')) { sb.value = Q[sb.id] ?? ''; applySearch(sb.id); if (sb.id === sb0) { sb.focus(); sb.setSelectionRange(caret, caret); } }
-  const r = tab === 'peleas' && room();
+  const r = tab === 'pelea' && fr;
   if (r) afterRoom(r); else openedRoom = null;
 }
 
@@ -872,6 +872,18 @@ const levelsAdmin = () => `<div class="row" style="align-items:center;margin:22p
       <p class="muted">La imagen del nivel donde está cada personaje es el fondo de su página (el narrador los mueve).</p>
       <div class="grid-tiles">${(st.levels ?? []).map(l => `<div class="box tile" style="--r:var(--gold)"><div class="lvl-thumb" style="--c:url(${l.img})"></div><b>${esc(l.nombre)}</b>
         <div class="btns" style="justify-content:center"><button class="danger" data-do="delLevel" data-id="${l.id}">Borrar</button></div></div>`).join('') || '<div class="muted">Sin niveles.</div>'}</div>`;
+// Pelea en curso, solo para ver: se juega rolando en Discord (!r), aquí se sigue la vida, el maná, los estados y lo que pasa.
+const myFight = () => { const m = mine(), live = st.rooms.filter(r => r.status === 'combat' || r.status === 'loot');
+  return me.dm ? live.at(-1) : live.filter(r => r.fighters.some(f => f.charId === m?.id)).at(-1); };
+function viewFightRO(r) {
+  const cf = r.status === 'combat' ? curF(r) : null;
+  const side = s => `<div class="frow"><div class="lbl">${s === 'A' ? 'Grupo' : 'Enemigos'}</div>${r.fighters.filter(f => f.side === s).map(f => fcard(r, f, cf, null)).join('')}</div>`;
+  setTimeout(() => { const l = $('#log'); if (l) l.scrollTop = l.scrollHeight; });
+  return `<div class="row" style="align-items:baseline;gap:12px;margin-bottom:10px;flex-wrap:wrap"><h2 style="margin:0">⚔ ${esc(r.name)}</h2>
+      <span class="muted">${r.status === 'loot' ? '¡Victoria!' : `Ronda ${r.round}${cf ? ` · turno de ${esc(entOf(cf).name)}` : ''}`} · las acciones se rolean en Discord con <b>!r</b></span></div>
+    <div class="bt-main logopen"><div class="arena"><div class="side foe">${side('B')}</div><div class="divider"><span>VS</span></div><div class="side party">${side('A')}</div></div>
+    <aside class="box bt-log"><h3 style="margin:0 0 6px">Registro</h3><div id="log">${r.log.slice(-60).map(l => `<div>${esc(l)}</div>`).join('')}</div></aside></div>`;
+}
 function fcard(r, f, cf, valid, ally) {
   const e = entOf(f);
   if (!e) return '';

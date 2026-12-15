@@ -891,7 +891,7 @@ function chat(who, c, isDm, texto, from = '') {
       if (!rest.trim()) fail('escribe la acción: !r abro la puerta');
       post(who, 'jugador', rest.trim(), from);
       rolls = [];
-      if (!u.dm && ev(S.rules.evento, { A: c ? derived(c) : {} })) post('Sistema', 'evento', `Evento aleatorio: ${randomEvent()}. Intégralo en la narración de forma natural.`);
+      if (!u.dm && !(c && inActiveFight(c)) && ev(S.rules.evento, { A: c ? derived(c) : {} })) post('Sistema', 'evento', `Evento aleatorio: ${randomEvent()}. Intégralo en la narración de forma natural.`);
       if (S.ai.auto) waitTurn(isDm ? null : c); return;
     }
     if (k === 'inv' || k === 'inventario') { const x = pick();
@@ -942,7 +942,7 @@ const qR = { add: Q('INSERT INTO respaldos (at, motivo, msg, estado) VALUES (?, 
 // Foto del juego para "Deshacer" (las últimas 30: se puede regresar varios pasos)
 const backup = motivo => { qR.add.run(Date.now(), motivo, qM.last.get()?.id ?? 0, JSON.stringify(S)); qR.trim.run(); };
 const post = (autor, tipo, texto, from = '') => { qM.add.run(Date.now(), autor, tipo, String(texto).slice(0, 12000)); if (from !== 'dc') toDiscord(autor, tipo, String(texto)); };
-let narrTimer = null, narrBusy = false, narrAgain = false;
+let narrTimer = null, narrBusy = false, narrAgain = false, roundDue = null; // roundDue: pelea en rol donde ya actuaron todos
 // Escena con varios: el narrador espera a que actúen todos los que están jugando en ese lugar (los que usaron !r en las últimas 2 h),
 // o 3 minutos, para que nadie se quede trabado. La DM lo fuerza con !narra / "Narrar ahora".
 const qW = { lastNarr: Q("SELECT max(id) AS id FROM mensajes WHERE tipo = 'narrador'"), actors: Q("SELECT DISTINCT autor FROM mensajes WHERE tipo = 'jugador' AND id > ?"), active: Q("SELECT DISTINCT autor FROM mensajes WHERE tipo = 'jugador' AND at > ?") };
@@ -954,7 +954,7 @@ function waitTurn(c) {
   if (!g) return queueNarrate();
   const acted = new Set(qW.actors.all(qW.lastNarr.get()?.id ?? 0).map(r => r.autor));
   const group = g.miembros.map(id => S.chars.find(x => x.id === id)).filter(x => x && !(x.muerte?.intentos >= 5)), missing = group.filter(x => !acted.has(x.name));
-  if (!missing.length) return queueNarrate();
+  if (!missing.length) { if (fr) roundDue = fr.id; return queueNarrate(); }
   clearTimeout(narrTimer);
   post('Sistema', 'sistema', `⏳ Grupo ${g.nombre}: ${group.length - missing.length}/${group.length} acciones · falta: ${missing.map(x => x.name).join(', ')}`);
 }
@@ -998,6 +998,18 @@ const str_ = d => ({ type: 'string', description: d }), num_ = d => ({ type: 'nu
 const sign = v => `${v > 0 ? '+' : ''}${Math.round(v)}`;
 // nombre: [descripción, parámetros, obligatorios, función]
 const TOOLS = {
+  ver_formato: ['Devuelve el formato exacto que entiende el motor. Pídelo antes de crear/editar.', { tipo: { type: 'string', enum: ['criatura', 'objeto', 'efectos'] } }, ['tipo'],
+    ({ tipo }) => ({ formato: { criatura: CREATURE_PROMPT, objeto: ITEM_PROMPT, efectos: EFX_DOC }[tipo] ?? fail('tipo inválido') })],
+  calcular: ['Calcula una fórmula sin tirar dados ni mostrar nada en el chat. Puede usar stats (FUE, CON, AGI, DES, INT, SAB, CAR) y derivadas (PV, ATKF, DEFF, ESQ...) de un personaje o enemigo, y floor/min/max/round.',
+    { expresion: str_('Ej. "floor(FUE/10)*2 + 5", "PV*0.3"'), personaje: str_('De quién son las stats (opcional)') }, ['expresion'],
+    ({ expresion, personaje }) => { const e = personaje ? tgt(personaje).e : null; if (/\bd\d|dd\(/i.test(expresion)) fail('para dados usa tirar_dados'); return { resultado: ev(str(expresion, 200), e ? derived(e) : {}) }; }],
+  editar_objeto: ['Cambia un objeto del catálogo (manda solo los campos que cambian, formato de objetos). Los que ya lo tienen se actualizan.', { objeto: str_('Nombre o #id'), cambios_json: str_('JSON con los campos a cambiar') }, ['objeto', 'cambios_json'],
+    ({ objeto, cambios_json }) => {
+      const id = /^#?(\d+)$/.exec(String(objeto).trim())?.[1], it = id ? S.items.find(x => x.id === +id) : matchItem(S.items, objeto);
+      if (!it) fail(`no hay "${objeto}" en el catálogo`);
+      const { bonos, ...rest } = it; ACT.saveItem(NARR, { id: it.id, data: { ...rest, bonificaciones: bonos.map(b => ({ stat: b.stat, valor: b.val })), ...J(cambios_json, 'cambios') }, img: it.img });
+      return did(`✧ ${it.nombre} actualizado en el catálogo`);
+    }],
   tirar_dados: ['Tira dados de verdad (azar real). Úsala SIEMPRE que haya azar o una prueba (percepción, sigilo, suerte, crear personaje, daño fuera de pelea). Puede usar las stats del personaje: "d100 + floor(SAB/10)", "3d6+FUE". Todos ven la tirada.',
     { expresion: str_('Dados o fórmula: "d100", "3d6+2", "d100 + floor(AGI/10)"'), motivo: str_('Para qué es'), personaje: str_('Cuyas stats se usan (opcional)'), dificultad: num_('Opcional: éxito si total >= dificultad') }, ['expresion', 'motivo'],
     ({ expresion, motivo, personaje, dificultad }) => {
@@ -1097,7 +1109,7 @@ const TOOLS = {
     ({ personaje, receta }) => { const c = charT(personaje); ACT.teachRecipe(NARR, { charId: c.id, id: String(receta) }); return did(`⚒ ${c.name} aprende la receta ${receta}`); }],
   crear_pelea: ['Empieza una pelea con criaturas del bestiario (si no existen o no tienen habilidades, créalas/edítalas antes). Se juega en el rol: cada ronda la resuelves con pelea_ronda.',
     { nombre: str_('Nombre de la pelea'),
-      enemigos: { type: 'array', items: { type: 'object', properties: { criatura: str_('Nombre en el bestiario'), cantidad: num_('Cuántos'), nivel: num_('Nivel (opcional)'), fila: { type: 'string', enum: ['vanguardia', 'retaguardia'] } }, required: ['criatura'] } },
+      enemigos: { type: 'array', items: { type: 'object', properties: { criatura: str_('Nombre en el bestiario'), cantidad: num_('Cuántos'), nivel: num_('Nivel (opcional)') }, required: ['criatura'] } },
       jugadores: { type: 'array', items: { type: 'string' }, description: 'Personajes que pelean' }, nivel: str_('Nivel para el fondo (opcional)') }, ['nombre', 'enemigos', 'jugadores'],
     ({ nombre, enemigos, jugadores, nivel }) => {
       const { id } = ACT.createRoom(NARR, { name: nombre, level: lvlBy(nivel)?.id }), r = getRoom(id);
@@ -1115,12 +1127,12 @@ const TOOLS = {
   pelea_estado: ['La pelea activa: quién está, vida, fila, estados, de quién es el turno y qué habilidades puede usar cada personaje.', { pelea: str_('Nombre (opcional: la activa)') }, [],
     ({ pelea }) => { const r = rolFight(pelea), cf = current(r);
       return { pelea: r.name, ronda: r.round, turno_de: cf && ent(cf).name, orden: r.order.map(fid => ent(fighter(r, fid))?.name),
-        luchadores: r.fighters.map(f => { const e = ent(f), d = derived(e); return { nombre: e.name, bando: f.side === 'A' ? 'grupo' : 'enemigo', fila: f.row === 'front' ? 'vanguardia' : 'retaguardia',
+        luchadores: r.fighters.map(f => { const e = ent(f), d = derived(e); return { nombre: e.name, bando: f.side === 'A' ? 'grupo' : 'enemigo',
           pv: `${e.cur.pv}/${d.PV}`, mana: `${e.cur.pma}/${d.PMA}`, energia: `${e.cur.pe}/${d.PE}`, caido: e.dead, estados: (e.st ?? []).map(x => `${x.nombre}(${x.turnos})`),
-          habilidades: f.charId ? abilitiesOf(e).filter(a => !a.pasiva).map(a => `${a.name} (${a.pa} PA${a.mana ? `, ${a.mana} maná` : ''}${a.en ? `, ${a.en} energía` : ''}; ${a.desde}→${a.alcanza}, ${a.objetivo})`) : undefined }; }) }; }],
+          habilidades: f.charId ? abilitiesOf(e).filter(a => !a.pasiva).map(a => `${a.name} (${a.pa} PA${a.mana ? `, ${a.mana} maná` : ''}${a.en ? `, ${a.en} energía` : ''}; ${a.lado}, ${a.objetivo === 'fila' ? 'todos' : a.objetivo})`) : undefined }; }) }; }],
   pelea_ronda: ['Resuelve UNA ronda completa de la pelea con el motor: dados reales, daño, defensa, esquivas automáticas, estados, y los enemigos atacan solos. Pasa lo que declaró cada jugador; el que no declare, no hace nada. Devuelve el registro de la ronda para que lo narres con esos números.',
     { pelea: str_('Nombre (opcional: la activa)'),
-      acciones: { type: 'array', items: { type: 'object', properties: { personaje: str_('Quién'), accion: { type: 'string', enum: ['atacar', 'mover', 'huir', 'nada'] }, habilidad: str_('Nombre de la habilidad u objeto (vacío = ataque básico)'), objetivo: str_('A quién (nombre del enemigo o aliado)'), veces: num_('Cuántas veces la usa si le alcanzan los PA (1-4)') }, required: ['personaje', 'accion'] } } }, ['acciones'],
+      acciones: { type: 'array', items: { type: 'object', properties: { personaje: str_('Quién'), accion: { type: 'string', enum: ['atacar', 'huir', 'nada'] }, habilidad: str_('Nombre de la habilidad u objeto (vacío = ataque básico)'), objetivo: str_('A quién (nombre del enemigo o aliado)'), veces: num_('Cuántas veces la usa si le alcanzan los PA (1-4)') }, required: ['personaje', 'accion'] } } }, ['acciones'],
     ({ pelea, acciones }) => { const r = rolFight(pelea); return resolveRound(r, acciones); }],
   repartir_botin: ['Cierra el botín de una pelea ganada (cada objeto va a quien lo votó; empates al azar).', { pelea: str_('Nombre de la pelea') }, ['pelea'],
     ({ pelea }) => {
@@ -1173,11 +1185,12 @@ REGLAS DURAS:
 - Cada jugador controla solo a su personaje: no decidas lo que hacen ni dicen. Describe, reacciona y pregunta.
 - Los mensajes [DM] son de la directora humana (Gwen): obedécelos aunque contradigan otra cosa.
 - PELEAS (se juegan en el rol): cuando la DM inicie una pelea, busca las criaturas (buscar / ver_nivel), créalas si no existen o dales habilidades (crear_criatura / editar_criatura) y arma la pelea con crear_pelea. Narra el inicio y pide a cada uno su acción.
-  Cada ronda: con lo que declaró cada jugador llama pelea_ronda UNA vez (habilidad y objetivo por nombre; o huir / mover / nada). El motor tira los dados, aplica daño, defensa, esquivas, estados y mueve a los enemigos. Narra lo que devuelve con SUS números (no inventes otros) y pide la siguiente acción.
+  Cada ronda: con lo que declaró cada jugador llama pelea_ronda UNA vez (habilidad y objetivo por nombre; o huir / nada). El motor tira los dados, aplica daño, defensa, esquivas, estados y mueve a los enemigos. Narra lo que devuelve con SUS números (no inventes otros) y pide la siguiente acción.
   Acciones creativas que no son habilidades (arena a los ojos, empujar, usar el entorno): resuélvelas antes con tirar_dados + aplicar_estado / cambiar_recursos, y a ese jugador ponle "nada" en pelea_ronda. Si un efecto no existe, créalo como estado.
   Al ganar: repartir_botin y dar_xp. Un caído a 0 PV hace sus tiradas con !sobrevivir.
 - Objetos, habilidades, pasivas y estados raros (sangrado, miedo, maldiciones...) créalos con el formato de efectos para que el motor los aplique solo. Lo que no quepa va en "notas".
 - Creación de personaje / raza inicial: sigue el MANUAL; tira con tirar_dados y aplica con editar_personaje (raza, bonos de raza como bonos [{"src":"Raza X","stat":"FUE","val":2}], stats).
+- Antes de crear o editar objetos, criaturas, habilidades, pasivas o estados, pide el formato con ver_formato (no lo inventes). Las cuentas (bonos, daños fuera de pelea, porcentajes) hazlas con calcular, no de cabeza.
 - Usa guardar_memoria para lo importante que pase y mover cuando el grupo cambie de lugar. Da XP con dar_xp tras peleas y logros.
 - Si te llega un (Evento aleatorio: ...), ya salió en los dados: intégralo. Lugares nuevos y eventos los inventas tú, pero lo que exista (criaturas, objetos, efectos) regístralo con su herramienta antes de usarlo.
 - TIEMPO: cada personaje tiene su día y hora. Si uno va atrasado, puede rolear para alcanzar; solo pueden interactuar en directo personajes que están en el mismo día y lugar. Usa avanzar_tiempo cuando pase tiempo.
@@ -1199,10 +1212,9 @@ function context() {
     S.grupos.length && `GRUPOS (viajan y actúan juntos; narra para todo el grupo a la vez): ${S.grupos.map(g => `${g.nombre}: ${g.miembros.map(id => S.chars.find(y => y.id === id)?.name).join(', ')}`).join(' · ')}`, rooms.length && `PELEAS:\n${rooms.join('\n')}`,
     `NIVELES: ${S.levels.map(l => `${l.nombre}${l.criaturas?.length ? ` (criaturas: ${l.criaturas.join(', ')})` : ''}${l.estados?.length ? ` [en pelea: ${l.estados.map(x => x.nombre).join(', ')}]` : ''}`).join(' · ') || 'ninguno'} (detalles con ver_nivel)`,
     `REGLAS DEL MOTOR (las calcula la página; A = quien actúa, B = objetivo): ${Object.entries(S.formulas).map(([k, v]) => `${k} = ${v}`).join(' · ')}\n${Object.entries(S.rules).map(([k, v]) => `${k}: ${v}`).join(' · ')}. Bono de una stat = floor(stat/10). Monedas: 100 C = 1 P, 100 P = 1 O.`,
-    `CATÁLOGO — objetos: ${S.items.map(i => `${i.nombre} [#${i.id}]`).join(', ') || 'ninguno'}\nbestiario: ${S.bestiary.map(c => `${c.nombre} (nv ${c.nivel}${c.habilidades.length ? '' : ', SIN HABILIDADES'})`).join(', ') || 'vacío'}\nrecetas: ${S.recipes.map(r => r.nombre).join(', ') || 'ninguna'}`,
+    `CATÁLOGO — ${S.items.length} objetos (búscalos con buscar)\nbestiario: ${S.bestiary.map(c => `${c.nombre} (nv ${c.nivel}${c.habilidades.length ? '' : ', SIN HABILIDADES'})`).join(', ') || 'vacío'}\nrecetas: ${S.recipes.map(r => r.nombre).join(', ') || 'ninguna'}`,
     `MEMORIA GLOBAL DE LA CAMPAÑA:\n${mem.filter(m => !m.char).map(m => `#${m.id} ${m.texto}`).join('\n') || '(vacía)'}`,
-    `MEMORIAS DE CADA PERSONAJE (lo que vivió/sabe cada uno; otro personaje no lo sabe si no estuvo ahí):\n${pj.map(c => { const xs = mem.filter(m => m.char === c.id); return xs.length ? `${c.name}: ${xs.map(m => `#${m.id} ${m.texto}`).join(' · ')}` : ''; }).filter(Boolean).join('\n') || '(vacías)'}`,
-    `FORMATOS:\n${EFX_DOC}\n\nCriatura: ${CREATURE_PROMPT}\n\nObjeto: ${ITEM_PROMPT}`].filter(Boolean).join('\n\n');
+    `MEMORIAS DE CADA PERSONAJE (lo que vivió/sabe cada uno; otro personaje no lo sabe si no estuvo ahí):\n${pj.map(c => { const xs = mem.filter(m => m.char === c.id); return xs.length ? `${c.name}: ${xs.map(m => `#${m.id} ${m.texto}`).join(' · ')}` : ''; }).filter(Boolean).join('\n') || '(vacías)'}`].filter(Boolean).join('\n\n');
 }
 // El chat como conversación: el narrador es "assistant", todo lo demás "user" (seguidos se juntan).
 function history() {
@@ -1236,12 +1248,22 @@ async function narrate() {
   S.ai.busy = true; broadcast();
   try {
     const msgs = [{ role: 'system', content: context() }, ...history()];
+    // pelea en rol con todos ya declarados: hay que resolver la ronda sí o sí (el modelo a veces solo narra)
+    const due = roundDue && S.rooms.find(r => r.id === roundDue && r.status === 'combat'), round0 = due?.round;
+    roundDue = null;
+    const ask = () => `(Ya actuaron todos en "${due.name}". Primero resuelve lo creativo con tus herramientas y DESPUÉS llama pelea_ronda UNA vez con la acción de cada uno: ` +
+      `${due.fighters.filter(f => f.charId).map(f => ent(f).name).join(', ')}. Luego narra con los números que devuelve.)`;
+    if (due) msgs.push({ role: 'user', content: ask() });
+    let retries = 0;
     for (let i = 0; ; i++) {
       if (i === 12) { post('Sistema', 'error', 'El narrador hizo demasiadas acciones seguidas; se cortó.'); break; }
       const m = await llm(msgs);
       msgs.push(m); // tal cual vino (Gemini necesita sus firmas de pensamiento de vuelta)
       if (m.content?.trim()) post('Narrador', 'narrador', m.content.trim());
-      if (!m.tool_calls?.length) break;
+      if (!m.tool_calls?.length) {
+        if (due && due.status === 'combat' && due.round === round0 && retries++ < 2) { msgs.push({ role: 'user', content: `(No resolviste la ronda. ${ask()})` }); continue; }
+        break;
+      }
       for (const tc of m.tool_calls) {
         let out;
         try { const t = TOOLS[tc.function.name] ?? fail('esa herramienta no existe'); out = t[3](JSON.parse(tc.function.arguments || '{}')); } catch (e) { out = { error: e.message }; }
@@ -1250,7 +1272,16 @@ async function narrate() {
       broadcast(); // se ve cada acción mientras sigue narrando
     }
   } catch (e) { post('Sistema', 'error', `El narrador falló: ${e.message}`); console.error(e); }
-  finally { narrBusy = false; S.ai.busy = false; broadcast(); if (narrAgain) { narrAgain = false; queueNarrate(300); } }
+  finally {
+    narrBusy = false; S.ai.busy = false;
+    for (const r of S.rooms) if (r.rol && r.told && !r.closed && r.status !== 'combat') { // la pelea ya se narró: botín al grupo, se cierra el hilo y se vuelve al canal
+      r.closed = true;
+      if (r.status === 'loot') try { ACT.closeLoot(NARR, { room: r.id }); post('Narrador', 'accion', `🎁 Botín de ${r.name}: ${r.log.filter(l => / → /.test(l)).slice(-8).join(' · ') || 'nada'}`); } catch {}
+      if (r.thread) { const th = r.thread; dcFlush(); setTimeout(() => dcApi('PATCH', `/channels/${th}`, { archived: true }), 2500); }
+      if (r.parentChan) { dcChan = r.parentChan; save('discord.channel', dcChan); }
+    }
+    broadcast(); if (narrAgain) { narrAgain = false; queueNarrate(300); }
+  }
 }
 // Cuando una pelea termina, se avisa en la historia y el narrador sigue desde ahí.
 function reportFights() {
@@ -1273,7 +1304,7 @@ function resolveRound(r, acciones) {
     const f = current(r); if (!f) break;
     const e = ent(f), turn = r.turn;
     try {
-      if (!f.charId) { for (let k = 0; k < 6 && r.status === 'combat' && current(r) === f; k++) { const plan = aiPlan(r, f); if (!plan) break; ACT.use(NARR, { room: r.id, ...plan }); dodges(); } }
+      if (!f.charId) { const plan = aiPlan(r, f); if (plan) { ACT.use(NARR, { room: r.id, ...plan }); dodges(); } } // en rol: una acción por turno, como los jugadores
       else {
         const d = decl.get(f.charId);
         if (!d || d.accion === 'nada') rlog(r, `${e.name} no ataca`);
@@ -1283,7 +1314,7 @@ function resolveRound(r, acciones) {
           const abs = abilitiesOf(e), ok = a => !a.pasiva && !blocked(e, a) && canFrom(a, f);
           let i = d.habilidad ? abs.findIndex(a => like(a.name, d.habilidad)) : -1;
           if (i < 0) i = abs.findIndex(a => ok(a) && a.lado === 'enemigo');
-          if (i < 0) fail('no tiene con qué atacar desde ahí (puede moverse)');
+          if (i < 0) fail('no tiene con qué atacar');
           const a = abs[i], valid = targets(r.fighters, f, a, alive), t = valid.find(x => like(ent(x).name, d.objetivo)) ?? valid[0];
           for (let k = 0; k < int(d.veces ?? 1, 1, 4) && r.status === 'combat' && current(r) === f; k++) { ACT.use(NARR, { room: r.id, ab: i, target: t?.fid }); dodges(); }
         }
@@ -1292,6 +1323,7 @@ function resolveRound(r, acciones) {
     if (r.status === 'combat' && current(r) === f && r.turn === turn) ACT.endTurn(NARR, { room: r.id });
   }
   const st = r.fighters.map(f => { const x = ent(f); return `${x.name}${f.side === 'B' ? ' [enemigo]' : ''}: ${x.dead ? (x.muerte ? 'a 0 PV, agonizando' : 'caído') : `${x.cur.pv}/${derived(x).PV} PV`}`; });
+  post('Narrador', 'accion', `⚔ Ronda ${round0}: ${r.log.slice(from).filter(l => !/^(Turno de|Ronda \d)/.test(l)).join(' · ')} → ${st.join(', ')}`); // todos ven los números
   return { registro: r.log.slice(from), estado: st, terminada: r.status !== 'combat', resultado: r.status === 'loot' ? 'victoria: usa repartir_botin y dar_xp' : r.status === 'end' ? 'terminó (derrota o huida)' : `sigue: ronda ${r.round}` };
 }
 
@@ -1301,13 +1333,13 @@ function resolveRound(r, acciones) {
 const DC_TOKEN = process.env.DISCORD_TOKEN, SITE = process.env.PUBLIC_URL || 'https://rpg.5maple.com';
 db.exec('CREATE TABLE IF NOT EXISTS discord (uid TEXT PRIMARY KEY, char INTEGER, dm INTEGER NOT NULL DEFAULT 0)');
 const qD = { get: Q('SELECT * FROM discord WHERE uid = ?'), byChar: Q('SELECT * FROM discord WHERE char = ?'), set: Q('INSERT OR REPLACE INTO discord VALUES (?, ?, ?)') };
-let dcChan = load('discord.channel', null), dcQueue = [], dcTimer = null;
+let dcChan = load('discord.channel', null), dcQueue = [], dcTimer = null, dcQChan = null;
 async function dcApi(method, p, body) {
   for (let i = 0; i < 3; i++) {
     const r = await fetch(`https://discord.com/api/v10${p}`, { method, headers: { authorization: `Bot ${DC_TOKEN}`, 'content-type': 'application/json' }, body: body && JSON.stringify(body) });
     if (r.status === 429) { const w = ((await r.json()).retry_after ?? 1) * 1000; await new Promise(ok => setTimeout(ok, w)); continue; }
-    if (!r.ok) console.error('discord', r.status, (await r.text()).slice(0, 200));
-    return r.ok;
+    if (!r.ok) { console.error('discord', r.status, (await r.text()).slice(0, 200)); return null; }
+    return r.status === 204 ? {} : await r.json().catch(() => ({}));
   }
 }
 const dcSend = (chan, text) => { const parts = text.match(/[\s\S]{1,1900}(\n|$)|[\s\S]{1,1900}/g) ?? []; return parts.reduce((pr, x) => pr.then(() => dcApi('POST', `/channels/${chan}/messages`, { content: x, allowed_mentions: { parse: [] } })), Promise.resolve()); };
@@ -1315,8 +1347,12 @@ const dcSend = (chan, text) => { const parts = text.match(/[\s\S]{1,1900}(\n|$)|
 function toDiscord(autor, tipo, texto) {
   if (!DC_TOKEN || !dcChan || tipo === 'evento') return; // el evento aleatorio es secreto
   const line = { narrador: texto, jugador: `**${autor}:** ${texto}`, ooc: `-# ${autor}: ${texto}`, accion: `-# ${texto}`, dados: `🎲 ${texto.replace(/  \[(.*)\]$/, ' `[$1]`')}`, sistema: `> ${texto}`, error: `⚠️ ${texto}` }[tipo] ?? texto;
-  dcQueue.push(line); clearTimeout(dcTimer);
-  dcTimer = setTimeout(() => { const msg = dcQueue.join('\n'); dcQueue = []; dcSend(dcChan, msg.replace(/vayan a la pestaña Peleas/, `peleen aquí: ${SITE}`)); }, 700);
+  if (dcQueue.length && dcQChan !== dcChan) dcFlush();
+  dcQChan = dcChan; dcQueue.push(line); clearTimeout(dcTimer); dcTimer = setTimeout(dcFlush, 700);
+}
+function dcFlush() {
+  clearTimeout(dcTimer); if (!dcQueue.length) return;
+  const msg = dcQueue.join('\n'); dcQueue = []; dcSend(dcQChan, msg.replace(/vayan a la pestaña Peleas/, `peleen aquí: ${SITE}`));
 }
 async function onDiscord(m) {
   const t = m.content.trim(), link = qD.get.get(m.author.id), reply = txt => dcApi('POST', `/channels/${m.channel_id}/messages`, { content: txt, message_reference: { message_id: m.id }, allowed_mentions: { parse: [] } });
@@ -1356,7 +1392,12 @@ function dcConnect() {
     if (m.t === 'GUILD_CREATE') console.log(`discord: en el server ${m.d.name}`);
     if (m.t === 'GUILD_CREATE' && dcApp) dcApi('PUT', `/applications/${dcApp}/guilds/${m.d.id}/commands`, SLASH); // registra /pelea y /dar en cada server
     if (m.t === 'INTERACTION_CREATE') onInteraction(m.d);
-    if (m.t === 'MESSAGE_CREATE' && !m.d.author.bot && m.d.content?.startsWith('!')) onDiscord(m.d);
+    if (m.t === 'MESSAGE_CREATE' && !m.d.author.bot && m.d.content?.trim()) {
+      const fr = S.rooms.find(r => r.thread === m.d.channel_id && r.status === 'combat');
+      if (m.d.content.startsWith('!')) onDiscord(m.d);
+      else if (fr && isDmUid(m.d.author.id) && !fr.fighters.some(f => f.charId && f.charId === charOfUid(m.d.author.id)?.id)) { post('DM', 'jugador', m.d.content.trim(), 'dc'); broadcast(); } // la DM (si no pelea) comenta sin disparar la ronda
+      else if (fr) onDiscord({ ...m.d, content: `!r ${m.d.content}` }); // en el hilo de la pelea, lo que escribe un jugador es su acción
+    }
   };
   ws.onclose = e => { clearInterval(hb); console.log('discord: desconectado', e.code); if (![4004, 4013, 4014].includes(e.code)) setTimeout(dcConnect, 5000); }; // 4014 = falta activar "Message Content Intent"
 }
@@ -1365,16 +1406,28 @@ function dcConnect() {
 const isDmUid = uid => DC_DMS.includes(uid) || !!qD.get.get(uid)?.dm;
 const charOfUid = uid => { const l = qD.get.get(uid); return l?.char ? S.chars.find(c => c.id === l.char) : null; };
 const SLASH = [
-  { name: 'pelea', description: 'Iniciar una pelea (DM)', options: [
-    { type: 3, name: 'dialogo', description: 'Cómo empieza (Gemini lo narra)', required: true, max_length: 1500 },
-    { type: 3, name: 'enemigos', description: 'Del bestiario, ej: Pudercerdo x2, Viruta', required: true, autocomplete: true },
-    { type: 3, name: 'nivel', description: 'Nivel donde pasa (fondo y efectos)', autocomplete: true }] },
+  { name: 'pelea', description: 'Iniciar una pelea (DM): Gemini saca los enemigos y el nivel de lo que escribas', options: [
+    { type: 3, name: 'dialogo', description: 'Cómo empieza la pelea', required: true, max_length: 1500 }] },
+  { name: 'ronda', description: 'Resolver la ronda ya, aunque falte alguien (DM)' },
+  { name: 'fin', description: 'Terminar la pelea en curso (DM)' },
   { name: 'dar', description: 'Dar un objeto a un jugador (DM)', options: [
     { type: 6, name: 'jugador', description: 'A quién', required: true },
     { type: 3, name: 'objeto', description: 'Objeto del catálogo', required: true, autocomplete: true },
     { type: 4, name: 'cantidad', description: 'Cuántos (1 si no pones)', min_value: 1, max_value: 999 }] },
 ];
 let dcApp = null;
+// Pregunta corta a Gemini que devuelve JSON (sin herramientas)
+async function askJSON(prompt) {
+  if (!AI_KEY) fail('falta la clave de Gemini');
+  for (const model of AI_MODELS) {
+    const r = await fetch(`${AI_BASE}/chat/completions`, { method: 'POST', signal: AbortSignal.timeout(30000), headers: { authorization: `Bearer ${AI_KEY}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ model, temperature: 0, response_format: { type: 'json_object' }, messages: [{ role: 'user', content: prompt }] }) }).catch(() => null);
+    if (!r?.ok) continue;
+    const t = (await r.json()).choices?.[0]?.message?.content ?? '';
+    try { return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } catch {}
+  }
+  fail('Gemini no respondió');
+}
 const ireply = (i, type, data) => dcApi('POST', `/interactions/${i.id}/${i.token}/callback`, { type, data: { allowed_mentions: { parse: [] }, ...data } });
 // "Pudercerdo x2, viruta" → [{ texto, cant, cr }] (cr = criatura del bestiario si se reconoce)
 function parseEnemies(txt) {
@@ -1392,7 +1445,7 @@ function fightPanel(id) {
   const p = pendFights.get(id); for (const e of p.enemies) if (!e.cr) e.cr = matchItem(S.bestiary, e.texto)?.id ?? null; // por si ya la crearon
   const name = e => S.bestiary.find(c => c.id === e.cr)?.nombre, bad = p.enemies.filter(e => !e.cr), chars = p.players.map(u => ({ u, c: charOfUid(u) }));
   const lines = [`⚔ **Armar pelea**${p.nivel ? ` · ${p.nivel.nombre}` : ''}`, `> ${p.dialogo.slice(0, 300)}`,
-    `**Enemigos:** ${p.enemies.map(e => e.cr ? `✔ ${name(e)} ×${e.cant}` : `✘ "${e.texto}" no está en el bestiario`).join(' · ') || 'ninguno'}`,
+    `**Enemigos:** ${p.enemies.map(e => e.cr ? `✔ ${name(e)} ×${e.cant}` : `✘ "${e.texto}" no está en el bestiario`).join(' · ') || 'no encontré enemigos en la escena (vuelve a hacer /pelea nombrándolos)'}`,
     `**Pelean:** ${chars.length ? chars.map(x => x.c ? `✔ ${x.c.name}` : `✘ <@${x.u}> no tiene personaje (que entre a la página con Discord)`).join(' · ') : 'elige abajo quiénes'}`];
   const rows = bad.slice(0, 3).map(e => { const k = p.enemies.indexOf(e); return { type: 1, components: [
     ...suggest(e.texto).map(c => ({ type: 2, style: 1, label: `Usar ${c.nombre}`.slice(0, 80), custom_id: `pf:${id}:use:${k}:${c.id}` })),
@@ -1409,7 +1462,9 @@ function startFight(p) {
     for (const u of p.players) { const c = charOfUid(u); if (c && !c.dead) join(r, c, 'front'); }
     r.rol = true; ACT.start(NARR, { room: id });
   } catch (err) { S.rooms.splice(S.rooms.indexOf(r), 1); throw err; }
-  dcChan = p.chan; save('discord.channel', dcChan);
+  r.parentChan = p.chan; dcChan = p.chan;
+  if (p.thread) { r.thread = p.thread; dcChan = p.thread; }
+  save('discord.channel', dcChan);
   post('DM', 'jugador', `[PELEA INICIADA "${r.name}": ya está armada en el motor (NO llames crear_pelea). Narra cómo empieza y pide a cada uno su acción.] ${p.dialogo}`);
   queueNarrate(0); broadcast();
   return r;
@@ -1424,9 +1479,21 @@ async function onInteraction(i) {
     }
     if (!isDmUid(uid)) return ireply(i, 4, { content: 'Eso solo lo usa la DM (`!soy dm <clave>` una vez para que el bot te reconozca).', flags: 64 });
     if (i.type === 2 && d.name === 'pelea') {
-      const opt = k => d.options?.find(o => o.name === k)?.value, id = uid.slice(-4) + crypto.randomBytes(3).toString('hex');
-      pendFights.set(id, { by: uid, chan: i.channel_id, dialogo: str(opt('dialogo'), 1500), nivel: lvlBy(opt('nivel')), enemies: parseEnemies(opt('enemigos')), players: [] });
-      return ireply(i, 4, fightPanel(id));
+      const dialogo = str(d.options?.find(o => o.name === 'dialogo')?.value, 1500), id = uid.slice(-4) + crypto.randomBytes(3).toString('hex');
+      await ireply(i, 5, { flags: 64 }); // "pensando…": Gemini tarda más de los 3 s que da Discord
+      let x = { enemigos: [], nivel: null }, note = '';
+      try { x = await askJSON(`Escena de rol: """${dialogo}"""\nBestiario: ${S.bestiary.map(c => c.nombre).join(', ') || '(vacío)'}\nNiveles: ${S.levels.map(l => l.nombre).join(', ') || '(ninguno)'}\n` +
+        'Di qué enemigos pelean y cuántos, y en qué nivel pasa. Si un enemigo es del bestiario usa su nombre EXACTO; si no está, el nombre como lo dice la escena. Nivel: nombre exacto de la lista o null. ' +
+        'Responde SOLO este JSON: {"enemigos":[{"nombre":"","cantidad":1}],"nivel":null}'); } catch (e) { note = `\n⚠️ No pude leer la escena (${e.message}).`; }
+      pendFights.set(id, { by: uid, chan: i.channel_id, dialogo, nivel: lvlBy(x.nivel), players: [],
+        enemies: arrObj(x.enemigos).slice(0, 8).map(e => ({ texto: str(e.nombre, 60), cant: int(e.cantidad ?? 1, 1, 10), cr: matchItem(S.bestiary, str(e.nombre, 60))?.id ?? null })).filter(e => e.texto) });
+      const panel = fightPanel(id);
+      return dcApi('PATCH', `/webhooks/${dcApp}/${i.token}/messages/@original`, { ...panel, content: panel.content + note });
+    }
+    if (i.type === 2 && (d.name === 'ronda' || d.name === 'fin')) {
+      const r = S.rooms.find(x => x.rol && x.status === 'combat' && x.thread === i.channel_id) ?? S.rooms.find(x => x.rol && x.status === 'combat') ?? fail('no hay ninguna pelea en curso');
+      if (d.name === 'fin') { ACT.finish(NARR, { room: r.id }); broadcast(); return ireply(i, 4, { content: `🏳 La DM termina **${r.name}**.` }); }
+      roundDue = r.id; queueNarrate(0); return ireply(i, 4, { content: '⏩ Se resuelve la ronda con lo que hay (el que no escribió, no hace nada).' });
     }
     if (i.type === 2 && d.name === 'dar') {
       const opt = k => d.options?.find(o => o.name === k)?.value, c = charOfUid(opt('jugador')) ?? fail('esa persona no tiene personaje ligado (que entre a la página con Discord)');
@@ -1442,7 +1509,11 @@ async function onInteraction(i) {
       if (act === 'del') p.enemies.splice(+k, 1);
       if (act === 'ai') { const e = p.enemies[+k]; post('DM', 'jugador', `[REGISTRAR CRIATURA en el bestiario con crear_criatura, con habilidades, llamada exactamente "${e.texto}". Inspírate en esta escena; solo los 7 atributos base.] ${p.dialogo}`); queueNarrate(0);
         return ireply(i, 7, { ...fightPanel(id), content: fightPanel(id).content + `\n⏳ Gemini está creando "${e.texto}"… dale **↻ Revisar** en unos segundos.` }); }
-      if (act === 'go') { const r = startFight(p); pendFights.delete(id); return ireply(i, 7, { content: `⚔ Pelea **${r.name}** iniciada: ${r.fighters.map(f => ent(f).name).join(', ')}. Gemini la está narrando en el canal.`, components: [] }); }
+      if (act === 'go') {
+        p.thread = (await dcApi('POST', `/channels/${p.chan}/threads`, { name: `⚔ ${p.dialogo.split(/[.!?\n]/)[0]}`.slice(0, 90), type: 11, auto_archive_duration: 1440 }))?.id; // la pelea se juega en su propio hilo
+        const r = startFight(p); pendFights.delete(id);
+        return ireply(i, 7, { content: `⚔ Pelea **${r.name}** iniciada: ${r.fighters.map(f => ent(f).name).join(', ')}. ${r.thread ? `Se juega en el hilo <#${r.thread}>.` : 'Gemini la narra en el canal.'}`, components: [] });
+      }
       return ireply(i, 7, fightPanel(id));
     }
   } catch (err) { ireply(i, i.type === 3 ? 4 : 4, { content: `⚠️ ${err.message}`, flags: 64 }); }
@@ -1524,7 +1595,7 @@ async function discordCallback(req, res, q) {
   const u = await (await fetch(`${DC_API}/users/@me`, { headers: { authorization: `Bearer ${tok.access_token}` } })).json();
   if (!u.id) return redirect(res, '/?error=discord');
   const link = qD.get.get(u.id), clear = 'dstate=; Path=/; Max-Age=0';
-  if (DC_DMS.includes(u.id) || link?.dm) {
+  if (link?.dm || (DC_DMS.includes(u.id) && !link?.char)) { // DM con personaje propio entra como su personaje
     if (!Object.hasOwn(users, 'DM')) { users.DM = { dm: true }; save('users.json', users); }
     return redirect(res, '/', [sidCookie('DM'), clear]);
   }

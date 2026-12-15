@@ -51,18 +51,18 @@ export function rangeOf(a) {
     objetivo: pick(a.objetivo, ['uno', 'fila', 'todos', 'aleatorio'], 'uno'),
   };
 }
-export const canFrom = (a, f) => a.desde === 'cualquiera' || ROW[a.desde] === f.row;
-// Objetivos válidos. Si la vanguardia de un bando quedó vacía, su retaguardia queda expuesta.
+// En rol no hay filas: cualquiera puede usar cualquier habilidad contra cualquiera (desde/alcanza quedan en los datos pero no cuentan).
+export const canFrom = () => true;
+// Objetivos válidos: todos los vivos del bando al que apunta.
 export function targets(fighters, f, a, isAlive) {
   if (a.lado === 'yo') return isAlive(f) ? [f] : [];
   const side = a.lado === 'aliado' ? f.side : f.side === 'A' ? 'B' : 'A';
-  const live = fighters.filter(x => x.side === side && isAlive(x)), frontEmpty = !live.some(x => x.row === 'front');
-  return live.filter(x => a.alcanza === 'ambas' || ROW[a.alcanza] === x.row || (frontEmpty && x.row === 'back'));
+  return fighters.filter(x => x.side === side && isAlive(x));
 }
 // A quiénes afecta al elegir t: solo a t, a toda su fila o a todos los válidos.
 // Sin clic de objetivo: a sí mismo, o golpes repartidos al azar.
 export const autoTarget = a => a.lado === 'yo' || a.objetivo === 'aleatorio';
-export const affected = (valid, t, a) => a.objetivo === 'todos' ? valid : a.objetivo === 'fila' ? valid.filter(x => x.row === t.row) : [t];
+export const affected = (valid, t, a) => a.objetivo === 'todos' || a.objetivo === 'fila' ? valid : [t]; // "fila" de datos viejos = todos
 
 // ---------- nombres del loot ↔ catálogo ----------
 // El loot del bestiario y la ficha del objeto no siempre se escriben igual ("Pelusa" / "Pelusa de Viruta", "Libro de clase" / "Libro de Clases").
@@ -150,7 +150,7 @@ export const HELP_TXT = `📖 COMANDOS
 !grupo — ver los grupos
 !grupo crear <nombre> · !grupo unir <nombre> · !grupo salir · !grupo disolver (líder o DM)
 ⚔ Peleas (se juegan rolando)
-!r <lo que haces> — el narrador espera a que actúen todos los que pelean y resuelve la ronda
+Cada pelea se juega en su hilo: lo que escribas ahí es tu acción (sin !r). El narrador espera a que actúen todos los que pelean y resuelve la ronda
 !sobrevivir — tirada de supervivencia si caíste a 0 PV
 💬 Discord
 !soy <personaje> — decir quién eres (una vez)
@@ -160,6 +160,8 @@ export const HELP_TXT = `📖 COMANDOS
 !deshacer — regresa a antes de lo último (se puede repetir)
 !inv <personaje> · !ficha <personaje> — ver los de otro
 !grupo disolver <nombre>
-!pelea <cómo empieza> — iniciar pelea: el narrador busca o crea los enemigos y la arma
+/pelea <cómo empieza> — Gemini saca enemigos y nivel, eliges quiénes pelean y se abre el hilo
+/ronda — resolver la ronda ya (aunque falte alguien) · /fin — terminar la pelea · /dar — dar un objeto
+!pelea <cómo empieza> — igual, sin panel (el narrador arma todo)
 !criatura <info del bicho> · !objeto <info> — registrarlos (el motor calcula todo)
 ⚔ Peleas, inventario completo y fichas: en la página`;
