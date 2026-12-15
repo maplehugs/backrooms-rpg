@@ -1,0 +1,51 @@
+{
+ "nombre": "Collar Heptaclípso",
+ "identificador": "EQ-SUP-0887",
+ "descripcion": "Un peculiar collar obtenido del Heptaclípso, compuesto por eslabones de clips metalicos y un colgante representando los números 6 y 7. Se dice que este collar “alinea la suerte” con la caótica lógica del Six Seven, incrementando notablemente la probabilidad de obtener recompensas al realizar tiradas de loot.",
+ "tipo": "Accesorio",
+ "subtipo": "Collar",
+ "clasificacion": "Six / Seven",
+ "slot": "talisman",
+ "rareza": "Superior",
+ "rango": "C",
+ "estado": "Six Seven Suerte.",
+ "origen": "Entidad de origen: Heptaclípso.",
+ "obtencion": "Loot de entidad. Probabilidad: 1%.",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "Ligero.",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "+67 a una tirada de loot: al activarlo, el siguiente lanzamiento de dados de loot recibe un bono de +67. Puede usarse de 6 a 7 veces en total.",
+ "efectos_secundarios": "Uso y efecto adicional: al utilizar el collar, se reproduce automáticamente la canción “Gazan 67 Six Seven”. Duración: 15 segundos.",
+ "propiedades": "Bono de loot: +67. Tipo: Accesorio (Collar). Coste de uso: Sin costes. Usos: 6 – 7. Estado: Six Seven (Suerte). Afinidad: Anómala. Clasificación: Six / Seven Accesorio (Suerte / Loot).",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "6 – 7 usos totales (aleatorio al obtenerlo).",
+ "recuperacion": "",
+ "consumible": null,
+ "info": [
+  "Ítem de Rango C y Rareza Superior (5).",
+  "Otorga +67 a una tirada de loot (lanzamiento de dados de recompensas).",
+  "Tiene entre 6 y 7 usos totales (se define al obtenerlo).",
+  "Al activarse, reproduce la canción “Gazan 67 Six Seven” durante 15 segundos.",
+  "No requiere coste de recursos.",
+  "Asociado a la entidad Heptaclípso y su temática Six / Seven."
+ ],
+ "_art": [
+  12,
+  52,
+  442,
+  378
+ ]
+}

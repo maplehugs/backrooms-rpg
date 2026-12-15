@@ -1,0 +1,32 @@
+{
+ "player": "Walter",
+ "name": "Wallers Paco Armando Paredez Ikaza",
+ "nivel": 0,
+ "xp": 0,
+ "xpMax": 100,
+ "raza": "",
+ "clases": "",
+ "raiz": "Primordial (Sangre)",
+ "faccion": "",
+ "stats": {
+  "FUE": 16,
+  "CON": 12,
+  "AGI": 11,
+  "DES": 11,
+  "INT": 14,
+  "SAB": 8,
+  "CAR": 13
+ },
+ "bonos": [],
+ "cur": {
+  "pv": 20,
+  "pma": 10,
+  "pe": 10
+ },
+ "dinero": 0,
+ "desc": "Altura: 1,70m · Peso: 64kg",
+ "rasgos": "",
+ "estados": "",
+ "aliados": "",
+ "notas": "Raza (tirada): 42 (sin nombre de raza)"
+}

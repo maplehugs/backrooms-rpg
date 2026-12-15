@@ -1,0 +1,49 @@
+{
+ "nombre": "Hilo de Viruta",
+ "identificador": "RS-RAR-0064",
+ "descripcion": "Un hilo de color negro obtenido de la entidad conocida como Viruta. Se caracteriza por su alta resistencia, propiedades impermeables y gran versatilidad en la elaboración de prendas y equipamiento.",
+ "tipo": "Recurso",
+ "subtipo": "Material / Textil",
+ "clasificacion": "Material de fabricación",
+ "slot": "",
+ "rareza": "Raro",
+ "rango": "C",
+ "estado": "Estable",
+ "origen": "Viruta",
+ "obtencion": "Loot de la entidad; probabilidad de obtención 1% al derrotarla",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Impermeable: Repele el agua y la humedad.",
+ "efectos_secundarios": "Resistente: Alta durabilidad y resistencia a la tensión y al desgaste.",
+ "propiedades": "Propiedad adicional: Su color negro favorece el camuflaje en entornos oscuros. Recurso de fabricación (textil especializado). Usos principales: Elaboración de ropa resistente; Forro de armaduras para impermeabilizarlas; Confección de equipamiento de exploración; Fabricación de capas, mantos y uniformes de camuflaje.",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "1 (por unidad)",
+ "recuperacion": "No aplica",
+ "consumible": null,
+ "info": [
+  "Material poco común debido a su baja probabilidad de obtención (1%).",
+  "Conserva sus propiedades incluso tras múltiples procesos de fabricación.",
+  "Muy valorado por sastres, herreros y exploradores.",
+  "Se recomienda su uso en zonas húmedas, niveles acuáticos o entornos de baja visibilidad."
+ ],
+ "_art": [
+  14,
+  42,
+  494,
+  476
+ ]
+}

@@ -1,0 +1,58 @@
+{
+  "nombre": "Tintimpresor",
+  "apodo": "La Impresora Errante",
+  "tipo": "Entidad",
+  "nivel": 1,
+  "raza": "Maquinaria Anómala",
+  "descripcion": "Impresora de oficina común convertida en una entidad anómala y hostil. Posee cuatro pequeñas patas, múltiples cables a modo de extremidades y cartuchos de tinta en su parte superior. Puede expulsar tinta corrosiva y hojas impresas con efectos anómalos. Se encuentra comúnmente en niveles de oficina, especialmente en el Nivel 4.",
+  "peligrosidad": 2,
+  "clasificacion": "Riesgo bajo–moderado",
+  "clasificacion_desc": "Puede representar una amenaza real para exploradores sin preparación.",
+  "amenaza": { "hostilidad": 2, "fisica": 2, "magica": 2, "mental": 0, "biologica": 0, "radiologica": 0, "anomala": 0, "ambiental": 0, "espacial": 0, "temporal": 0, "social": 0, "parasitaria": 0 },
+  "fisico": {
+    "tamano": "Pequeño",
+    "altura": "≈ 25 – 40 cm",
+    "longitud": "≈ 30 – 50 cm",
+    "anchura": "≈ 30 – 45 cm",
+    "peso": "≈ 5 – 12 kg",
+    "apariencia": "Impresora compacta con cuatro patitas, cables como extremidades y cartuchos de tinta en la parte superior. Presenta una estética deteriorada y anómala."
+  },
+  "stats": { "FUE": 13, "CON": 22, "AGI": 15, "DES": 6, "INT": 18, "SAB": 14, "CAR": 9 },
+  "habilidades": [
+    { "nombre": "Chorro de tinta", "tipo": "fisico", "pa": 1, "mana": 0, "energia": 3, "dano_base": "1d6", "dificultad": 0, "golpes": 1, "desde": "cualquiera", "alcanza": "ambas", "lado": "enemigo", "objetivo": "uno", "elemento": "", "descripcion": "Sugerido a partir del comportamiento; revisar." },
+    { "nombre": "Descarga eléctrica", "tipo": "magico", "pa": 2, "mana": 4, "energia": 0, "dano_base": "1d6", "dificultad": 0, "golpes": 1, "desde": "cualquiera", "alcanza": "ambas", "lado": "enemigo", "objetivo": "uno", "elemento": "Electricidad", "descripcion": "Sugerido a partir del comportamiento; revisar." }
+  ],
+  "resistencias": ["10% de reducción al daño físico."],
+  "debilidades": ["Daño perforante."],
+  "inmunidades": [],
+  "efectos_especiales": ["Puede expulsar tinta que aplica efectos adicionales (ceguera, ralentización, corrosión leve, según la habilidad)."],
+  "comportamiento": {
+    "temperamento": "Agresivo y territorial.",
+    "hacia_humanos": "Hostil, especialmente si se interfiere con su \"trabajo\".",
+    "hacia_criaturas": "Defensivo.",
+    "inteligencia": "Media – alta.",
+    "en_combate": "Ataca con chorros de tinta, hojas afiladas y descargas eléctricas menores.",
+    "fuera_combate": "Patrulla o permanece imprimiendo documentos de forma compulsiva."
+  },
+  "domesticacion": { "domesticabilidad": 0, "montura": 0, "observaciones": "No es posible domesticarla ni utilizarla como montura. Su naturaleza mecánico-anómala lo impide." },
+  "habitat": {
+    "habitat": "Nivel 4 – Oficinas Abandonadas y niveles de temática de oficina.",
+    "distribucion": "Común.",
+    "frecuencia": "Frecuente.",
+    "organizacion": "Solitario.",
+    "actividad": "Constante."
+  },
+  "loot": [
+    { "objeto": "Chatarra", "rareza": "Raro", "cantidad": "1 – 4", "probabilidad": 100 },
+    { "objeto": "Tinta de Tintimpresor", "rareza": "Raro", "cantidad": 1, "probabilidad": 30 },
+    { "objeto": "Escudo ligero de plástico", "rareza": "Raro", "cantidad": 1, "probabilidad": 1 }
+  ],
+  "notas_dm": [
+    "Promedio de nivel de la especie: 1 – 30.",
+    "Ganancia de estadísticas por nivel: +5 a +20 puntos (totales).",
+    "Entidad característica de entornos de oficina.",
+    "Suele confundirse con impresoras normales a distancia.",
+    "Su tinta puede ser utilizada como material de fabricación o en consumibles especiales."
+  ],
+  "_art": [10, 37, 352, 291]
+}

@@ -1,0 +1,8 @@
+# la partida en vivo: cuentas (hash de claves), sesiones, chat y respaldos
+data/rpg.db*
+data/users*.json
+data/state.*.json
+data/local-viejo/
+data/gpt-token.txt
+.env
+node_modules/

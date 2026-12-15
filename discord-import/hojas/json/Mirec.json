@@ -1,0 +1,32 @@
+{
+ "player": "Mirec",
+ "name": "Mirec",
+ "nivel": 0,
+ "xp": 0,
+ "xpMax": 100,
+ "raza": "",
+ "clases": "",
+ "raiz": "Primordial (Madera)",
+ "faccion": "",
+ "stats": {
+  "FUE": 10,
+  "CON": 12,
+  "AGI": 13,
+  "DES": 13,
+  "INT": 14,
+  "SAB": 13,
+  "CAR": 8
+ },
+ "bonos": [],
+ "cur": {
+  "pv": 20,
+  "pma": 10,
+  "pe": 10
+ },
+ "dinero": 0,
+ "desc": "Altura: 1.60 cm · Peso: 42 kg",
+ "rasgos": "",
+ "estados": "",
+ "aliados": "",
+ "notas": "Raza (tirada): 19 (sin nombre de raza)"
+}

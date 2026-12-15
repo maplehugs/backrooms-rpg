@@ -1,0 +1,23 @@
+{ "kind": "objeto", "_art": [14, 55, 446, 390],
+  "nombre": "Patas de Pudercerdo", "identificador": "RS-COM-0107",
+  "descripcion": "Patas de un Pudercerdo, compuestas por madera porosa y resistente. Su estructura es ligera, duradera y altamente absorbente, lo que las convierte en un material ideal para la fabricación de flechas, especialmente aquellas diseñadas para transportar líquidos como venenos, sustancias alquímicas o combustibles.",
+  "tipo": "Material", "subtipo": "Producción / Componente de munición", "clasificacion": "Material orgánico (Madera)",
+  "slot": "", "rareza": "Común", "rango": "C", "estado": "Estable",
+  "origen": "Entidad de origen: Pudercerdo.", "obtencion": "Loot garantizado (100%) al derrotarlo.",
+  "dano_base": "", "tipo_dano": "", "critico": "", "peso": "",
+  "coste": { "pa": 0, "pm": 0, "mana": 0, "energia": 0 },
+  "desde": "vanguardia", "alcanza": "vanguardia", "lado": "enemigo", "objetivo": "uno",
+  "efecto_base": "Componente para la fabricación de flechas.",
+  "efectos_secundarios": "",
+  "propiedades": "Alta absorbabilidad de líquidos (venenos, combustibles, alquímicos, etc.). Ligera, resistente y fácil de trabajar. Usos: fabricación de flechas estándar, envenenadas o incendiarias. Clasificación: Material de producción / Componente de flechas (Munición / Alquimia).",
+  "bonificaciones": [], "habilidades": [], "efectos": [], "pasivas": [], "elemento": "",
+  "usos": "1 (en fabricación)", "recuperacion": "No aplica.", "consumible": null,
+  "info": [
+    "Ítem común que siempre sueltan los Pudercerdos al ser derrotados.",
+    "Se consume durante la fabricación de flechas.",
+    "Su principal valor es su alta capacidad de absorción de líquidos, lo que permite crear flechas con efectos adicionales como veneno o fuego.",
+    "Es un material básico, pero muy solicitado por fabricantes y exploradores."
+  ],
+  "receta": { "ingredientes": [ { "objeto": "Patas de Pudercerdo", "cant": 1 }, { "objeto": "Sustancia (veneno / combustible)", "cant": 1 } ],
+              "resultado": { "objeto": "Flechas especializadas (envenenadas / incendiarias)", "cant": 1 } }
+}

@@ -1,0 +1,50 @@
+{
+ "nombre": "Joya de Cartomimic",
+ "identificador": "RS-EXT-0274",
+ "descripcion": "Una extraña joya cristalina obtenida de un Cartomimic en circunstancias extremadamente poco comunes. Es un material altamente cotizado en la joyería y la forja, ya que puede fundirse con diversos metales para conferir propiedades defensivas y, en casos excepcionales, una capacidad de transformación mimica.",
+ "tipo": "Material",
+ "subtipo": "Joyería / Infusión",
+ "clasificacion": "Material de fabricación",
+ "slot": "",
+ "rareza": "Extraordinario",
+ "rango": "B",
+ "estado": "Estable",
+ "origen": "Cartomimic",
+ "obtencion": "Evento raro (probabilidad muy baja)",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Al fundirse con un metal, otorga reducción de daño físico o mágico de 1% a 6% (determinado al azar).",
+ "efectos_secundarios": "Efecto especial: 1% de probabilidad de otorgar la habilidad de Transformación Mimica (al fabricar el ítem).",
+ "propiedades": "Tipo de efecto: Pasivo (al estar en el ítem fabricado). Material de fabricación / Componente de infusión. Funcionamiento (fabricación / infusión): Joya de Cartomimic + Metal (cualquier tipo) = ítem fabricado. Resultado al fabricar (elige o se determina al azar): Reducción de Daño Físico o Mágico 1% – 6%; 1% de probabilidad de obtener \"Transformación Mimica\".",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "1 (único uso)",
+ "recuperacion": "No aplica",
+ "consumible": null,
+ "info": [
+  "Ítem raro que solo se obtiene en situaciones muy poco frecuentes.",
+  "Se derrite con el metal durante el proceso de fabricación o forja.",
+  "La reducción de daño (1% – 6%) se determina al momento de la creación.",
+  "La habilidad de Transformación Mimica (1%) permite al portador adoptar la apariencia de un Cartomimic.",
+  "Una vez utilizada en un proceso de fabricación, la joya se consume y desaparece."
+ ],
+ "_art": [
+  14,
+  42,
+  484,
+  390
+ ]
+}

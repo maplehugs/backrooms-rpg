@@ -1,0 +1,61 @@
+{
+  "nombre": "Archivoro",
+  "apodo": "Archivero Mimético",
+  "tipo": "Entidad / Mimico",
+  "nivel": 1,
+  "raza": "Mimico",
+  "descripcion": "Un archivero de metal de oficina convertido en un mimic complejo. Posee un solo ojo central y tres bocas independientes distribuidas en sus cajones, además de dos brazos metálicos articulados. Permanece inmóvil e inofensivo hasta ser despertado, momento en el que reacciona con gran agresividad y hace uso de magia. Tiene un promedio de nivel entre 1 y 20.",
+  "peligrosidad": 4,
+  "clasificacion": "Amenazante",
+  "clasificacion_desc": "Representa un riesgo relevente, capaz de herir gravemente y usar magia.",
+  "amenaza": { "hostilidad": 4, "fisica": 3, "magica": 3, "mental": 0, "biologica": 0, "radiologica": 0, "anomala": 0, "ambiental": 0, "espacial": 0, "temporal": 0, "social": 0, "parasitaria": 0 },
+  "fisico": {
+    "tamano": "Mediano",
+    "altura": "≈ 130 – 140 cm",
+    "longitud": "≈ 60 – 70 cm",
+    "anchura": "≈ 45 – 50 cm",
+    "peso": "≈ 60 – 80 kg",
+    "apariencia": "Archivero metálico de oficina con tres cajones bocas, un único ojo rojo en la parte superior y dos brazos metálicos con manos articuladas."
+  },
+  "stats": { "FUE": 22, "CON": 30, "AGI": 10, "DES": 10, "INT": 25, "SAB": 12, "CAR": 33 },
+  "habilidades": [
+    { "nombre": "Mordida de cajón", "tipo": "fisico", "pa": 2, "mana": 0, "energia": 4, "dano_base": "1d8", "dificultad": 0, "golpes": 1, "desde": "vanguardia", "alcanza": "vanguardia", "lado": "enemigo", "objetivo": "uno", "elemento": "", "descripcion": "Sugerido a partir del comportamiento; revisar." },
+    { "nombre": "Descarga elemental", "tipo": "magico", "pa": 2, "mana": 5, "energia": 0, "dano_base": "1d8", "dificultad": 0, "golpes": 1, "desde": "cualquiera", "alcanza": "ambas", "lado": "enemigo", "objetivo": "uno", "elemento": "", "descripcion": "Sugerido a partir del comportamiento; revisar." }
+  ],
+  "resistencias": ["Resistencia al daño físico: 30%.", "Resistencia al daño mágico: 15%."],
+  "debilidades": ["Ataques perforantes."],
+  "inmunidades": [],
+  "efectos_especiales": ["Puede lanzar magia de 3 elementos distintos.", "Pasiva: Vitalidad Mimética – Su vida máxima se multiplica por 3."],
+  "comportamiento": {
+    "temperamento": "Agresivo y temperamental.",
+    "hacia_humanos": "Hostil. Ataca al ser despertado o al detectar manipulación.",
+    "hacia_criaturas": "Hostil o territorial.",
+    "inteligencia": "Alta. Puede usar magia y tácticas de emboscada.",
+    "en_combate": "Ataca de forma directa con sus bocas y brazos, combinando ataques físicos y magia de múltiples elementos.",
+    "fuera_combate": "Permanece inmóvil, imitando un archivero común de oficina."
+  },
+  "domesticacion": { "domesticabilidad": 1, "montura": 0, "observaciones": "Extremadamente difícil de domesticar. Su agresividad y capacidad mágica lo hace inestable para cualquier intento de control." },
+  "habitat": {
+    "habitat": "Niveles con temática de oficina (oficinas, salas de archivo, cubículos, almacenes, etc.).",
+    "distribucion": "Común en niveles de oficina.",
+    "frecuencia": "Frecuente.",
+    "organizacion": "Solitaria.",
+    "actividad": "Constante (emboscadora)."
+  },
+  "loot": [
+    { "objeto": "Diente de Archivoro", "rareza": "Extraordinario", "cantidad": 1, "probabilidad": 100 },
+    { "objeto": "Lengua de Archivoro", "rareza": "Superior", "cantidad": 1, "probabilidad": 5 },
+    { "objeto": "Ojo de Archivoro", "rareza": "Superior", "cantidad": 1, "probabilidad": 3 },
+    { "objeto": "Joya de Archivoro", "rareza": "Superior", "cantidad": 1, "probabilidad": 0.5 },
+    { "objeto": "Libro de clase", "rareza": "Superior", "cantidad": 1, "probabilidad": 0.5 }
+  ],
+  "notas_dm": [
+    "Promedio de nivel de la especie: 1 – 20.",
+    "Ganancia de estadísticas por nivel: +10 a +40 puntos de estadística (promedio).",
+    "Posee una pasiva innata que triplica su vida máxima.",
+    "Puede utilizar magia de hasta 3 elementos (a definir según el individuo).",
+    "Su apariencia es muy convincente, lo que lo convierte en una fuente común de emboscadas en niveles de oficina.",
+    "El loot puede variar en rareza y utilidad según el nivel del individuo."
+  ],
+  "_art": [6, 41, 353, 290]
+}

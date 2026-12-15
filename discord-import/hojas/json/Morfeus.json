@@ -1,0 +1,53 @@
+{
+ "player": "Morfeus",
+ "name": "Dranx",
+ "nivel": 0,
+ "xp": 0,
+ "xpMax": 100,
+ "raza": "Tora",
+ "clases": "",
+ "raiz": "Primordial (Bestia)",
+ "faccion": "",
+ "stats": {
+  "FUE": 14,
+  "CON": 12,
+  "AGI": 12,
+  "DES": 9,
+  "INT": 7,
+  "SAB": 9,
+  "CAR": 8
+ },
+ "bonos": [
+  {
+   "src": "Raza Tora",
+   "stat": "FUE",
+   "val": 3
+  },
+  {
+   "src": "Raza Tora",
+   "stat": "CON",
+   "val": 1
+  },
+  {
+   "src": "Raza Tora",
+   "stat": "AGI",
+   "val": 2
+  },
+  {
+   "src": "Raza Tora",
+   "stat": "INT",
+   "val": 2
+  }
+ ],
+ "cur": {
+  "pv": 83,
+  "pma": 36,
+  "pe": 58
+ },
+ "dinero": 8,
+ "desc": "Altura: 1.95m · Peso: 100kg",
+ "rasgos": "Ventaja: Gran capacidad física para realizar actividades que requieren fuerza y potencia muscular.\nVentaja: Sentidos del oído y el olfato desarrollados que facilitan la exploración y el rastreo. Buena visión en condiciones de iluminación reducida.\nVentaja: Reflejos y coordinación que favorecen actividades que requieren rapidez y precisión.\nVentaja: Facilidad para desplazarse por terrenos naturales mediante saltos y movimientos ágiles.\nVentaja: Buena capacidad para trepar y superar obstáculos físicos.\nDebilidad: Sobrecarga sensorial: los sonidos extremadamente fuertes y los olores intensos pueden resultar molestos debido a sus sentidos desarrollados.\nDebilidad: Control de impulsos: las emociones intensas pueden influir en su comportamiento, aunque esto depende de la personalidad de cada individuo.",
+ "estados": "",
+ "aliados": "",
+ "notas": "Raza (tirada): 28\nObjetos: x15 (nombre del objeto no viene en el texto exportado)\nDinero: Cobre (8)"
+}

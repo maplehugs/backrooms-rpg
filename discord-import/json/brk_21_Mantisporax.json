@@ -1,0 +1,50 @@
+{
+ "nombre": "Polvo de Mantisporax",
+ "identificador": "RS-RAR-0321",
+ "descripcion": "Polvo fúngico obtenido del Mantisporax. Se trata de esporas pulverizadas con una alta concentración de compuestos bioactivos, capaces de estimular la recuperación de la energía vital del cuerpo. Es un ingrediente muy utilizado en la fabricación de pociones de recuperación de energía (PE).",
+ "tipo": "Material",
+ "subtipo": "Producción / Ingrediente alquímico",
+ "clasificacion": "Componente de poción",
+ "slot": "",
+ "rareza": "Raro",
+ "rango": "C",
+ "estado": "Estable",
+ "origen": "Mantisporax",
+ "obtencion": "Loot de entidad (100% al derrotarlo)",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "100 g",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Ingrediente para la fabricación de pociones de recuperación de energía.",
+ "efectos_secundarios": "Usos: Elaboración de pociones de recuperación de energía (PE).",
+ "propiedades": "Propiedad: Alta concentración de compuestos estimulantes (energéticos). Características: Polvo fúngico fino, ligero y de tonalidad púrpura.",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "1 (en fabricación)",
+ "recuperacion": "No aplica",
+ "consumible": null,
+ "info": [
+  "Ítem que sueltan siempre los Mantisporax al ser derrotados.",
+  "Se obtiene en presentaciones de 100 g.",
+  "Material de producción utilizado principalmente en la elaboración de pociones de recuperación de energía (PE).",
+  "No tiene un uso directo como consumible.",
+  "Producción: Polvo de Mantisporax (100 g) + Fórmula de poción (recuperación de PE) → Poción de Recuperación de Energía (PE)."
+ ],
+ "_art": [
+  12,
+  48,
+  450,
+  385
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "nombre": "Ojo de Cartomimic",
+ "identificador": "RS-EXC-0186",
+ "descripcion": "El ojo de un Cartomimic, una entidad mimic con forma de caja de oficina. Posee una alta capacidad de absorción y reflejo de información de habilidades, lo que permite transferir una habilidad a un ítem en forma de grabado.",
+ "tipo": "Material",
+ "subtipo": "Catalizador / Impronta",
+ "clasificacion": "Material de grabado de habilidades",
+ "slot": "",
+ "rareza": "Excepcional",
+ "rango": "C",
+ "estado": "Estable",
+ "origen": "Cartomimic",
+ "obtencion": "Loot al derrotarlo",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Permite transferir una habilidad a un ítem (arma, armadura o equipamiento compatible) mediante un libro de habilidad.",
+ "efectos_secundarios": "Límite de habilidad: Solo puede aplicar habilidades de rareza Excepcional (3) o inferior. Resultado: La habilidad se graba en el ítem como una inscripción permanente.",
+ "propiedades": "Restricciones: Un único uso. El ojo se consume en el proceso. Material de grabado / Catalizador de habilidades. Funcionamiento (impregnación de habilidad): Libro de Habilidad (≤ Excepcional 3) + Ojo de Cartomimic + Ítem destino (arma, armadura, etc.) = Ítem con habilidad grabada.",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "1 (único uso)",
+ "recuperacion": "No aplica",
+ "consumible": null,
+ "info": [
+  "Se utiliza como catalizador en procesos de grabado de habilidades.",
+  "La habilidad grabada dependerá del libro de habilidad utilizado.",
+  "Una vez completado el proceso, el ojo se consume y desaparece.",
+  "Solo es compatible con habilidades de rareza Excepcional (3) o inferior.",
+  "El ítem resultante mantiene su rareza y rango original."
+ ],
+ "_art": [
+  14,
+  42,
+  496,
+  380
+ ]
+}

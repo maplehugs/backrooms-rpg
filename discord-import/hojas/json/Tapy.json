@@ -1,0 +1,32 @@
+{
+ "player": "Tapy",
+ "name": "tapsy",
+ "nivel": 0,
+ "xp": 0,
+ "xpMax": 100,
+ "raza": "",
+ "clases": "",
+ "raiz": "Primordial (Fuego)",
+ "faccion": "",
+ "stats": {
+  "FUE": 17,
+  "CON": 17,
+  "AGI": 13,
+  "DES": 7,
+  "INT": 15,
+  "SAB": 9,
+  "CAR": 9
+ },
+ "bonos": [],
+ "cur": {
+  "pv": 20,
+  "pma": 10,
+  "pe": 10
+ },
+ "dinero": 0,
+ "desc": "Altura: 1.56 · Peso: 48kg",
+ "rasgos": "",
+ "estados": "",
+ "aliados": "",
+ "notas": "Raza (tirada): 47 (sin nombre de raza)"
+}

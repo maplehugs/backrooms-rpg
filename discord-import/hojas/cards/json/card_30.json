@@ -1,0 +1,11 @@
+{ "kind": "habilidad", "_art": [0, 175, 770, 435],
+  "nombre": "Danza de la Cacería", "tipo": "magico", "rareza": "Técnica", "rango": "4",
+  "pa": 1, "pm": 0, "mana": 10, "energia": 0,
+  "dano_base": "1d5*10", "dificultad": 0, "golpes": 1,
+  "desde": "cualquiera", "alcanza": "ambas", "lado": "enemigo", "objetivo": "uno",
+  "elemento": "Oscuridad",
+  "descripcion": "RAC-FUKURO-ACT-002 (狩りの舞). Raza: Fukurō. Racial / Activa / Invocación / Ataque. Oscuridad / Invocación. El Fukurō realiza una danza ligera y rebotante, acompañada de movimientos elegantes y misteriosos. Mientras danza, invoca una bandada de búhos nocturnos que se dispersan por el campo de batalla para localizar a sus presas. Estas criaturas espirituales se lanzan contra sus objetivos con una fuerza mágica devastadora. Cacería silenciosa: el Fukurō realiza una danza que da inicio a la invocación; se tira 1d5 para determinar la cantidad de búhos nocturnos invocados; el usuario puede seleccionar uno o varios enemigos dentro de un área de 20 bloques a la redonda; los búhos vuelan silenciosamente hacia los objetivos y, al alcanzarlos, se impactan directamente causando daño mágico. Daño por búho: 10 de daño mágico.",
+  "efectos": [],
+  "pasiva": false, "pasivas": [], "invoca": "", "cantidad": 1,
+  "notas": "Regla real: 1d5 búhos, cada uno un impacto independiente de 10 de daño mágico, repartidos entre uno o varios enemigos elegidos por el usuario dentro de 20 bloques; el motor lo aproxima como un solo golpe de 1d5*10 a un objetivo (repartir a mano si se eligen varios). El daño de cada búho se calcula de manera independiente. Método de activación: invocación de bichos espirituales. Alcance: 20 bloques. Área: radio de 20 bloques. Duración: instantáneo. Tiempo de reutilización, límite y recuperación de usos: no aplica. Coste adicional: no aplica. Bonificaciones: no aplica."
+}

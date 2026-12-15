@@ -1,0 +1,49 @@
+{
+ "nombre": "Pelusa de Viruta",
+ "identificador": "RS-COM-0102",
+ "descripcion": "Pequeñas fibras suaves y esponjosas obtenidas de la entidad Viruta. Carecen de propiedades especiales, pero son un material fácil de obtener y con múltiples usos sencillos.",
+ "tipo": "Recurso",
+ "subtipo": "Material / Textil",
+ "clasificacion": "Material de fabricación",
+ "slot": "",
+ "rareza": "Común",
+ "rango": "C",
+ "estado": "Estable",
+ "origen": "Viruta",
+ "obtencion": "Loot común (100% al derrotarla)",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Suave y esponjosa.",
+ "efectos_secundarios": "Ninguno.",
+ "propiedades": "Recurso básico / Material común. Usos principales: Relleno de almohadas; Relleno de peluches; Acolchado de ropa o mantas; Material para artesanías y decoración.",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "Ilimitados",
+ "recuperacion": "No aplica",
+ "consumible": null,
+ "info": [
+  "Es un recurso común y de bajo valor.",
+  "Siempre se obtiene al derrotar a una Viruta.",
+  "No posee propiedades especiales ni efectos avanzados.",
+  "Se utiliza principalmente como material de relleno para dar suavidad."
+ ],
+ "_art": [
+  20,
+  45,
+  490,
+  418
+ ]
+}

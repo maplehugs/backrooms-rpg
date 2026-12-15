@@ -1,0 +1,9 @@
+{ "kind": "habilidad", "_art": [0, 100, 620, 375],
+  "nombre": "Almacén Estructural", "tipo": "efecto", "rareza": "Técnicas", "rango": "4",
+  "pa": 0, "pm": 0, "mana": 0, "energia": 0, "dano_base": "", "dificultad": 0, "golpes": 1,
+  "desde": "cualquiera", "alcanza": "ambas", "lado": "yo", "objetivo": "uno", "elemento": "Constructo / Dimensión",
+  "descripcion": "Identificador RAC-RAKUN-PAS-002. Racial / Pasiva / Almacenamiento / Dimensión; clasificación Especial / Constructo / Dimensión / Almacenamiento. Los Rakun poseen una conexión natural con la dimensión que les permite crear un espacio de almacenamiento propio para conservar construcciones, materiales y herramientas relacionadas con la ingeniería. Puede guardar hasta 8 estructuras diferentes que haya construido directamente y recuperarlas e invocarlas en cualquier lugar (sin coste de PA, Maná ni Energía). También almacena hasta 50 tipos de ítems diferentes (materiales y herramientas de construcción, ingeniería, reparación y fabricación), apilables.",
+  "efectos": [], "pasiva": true,
+  "pasivas": [ { "nombre": "Almacén Estructural", "descripcion": "Capacidad de estructuras: 8. Capacidad de materiales y herramientas: 50 tipos de ítems (apilables).", "mods": {}, "mult": {}, "efectos": [] } ],
+  "invoca": "", "cantidad": 1,
+  "notas": "Las estructuras almacenadas deben haber sido construidas directamente por el Rakun. El límite de 8 es de estructuras diferentes, no de materiales ni herramientas; los 50 espacios de ítems son independientes. Los materiales y herramientas se apilan: varias unidades del mismo tipo ocupan un único espacio. Invocar estructuras no consume recursos pero requiere un espacio físico compatible para desplegarlas. Alcance: cualquier lugar (para invocar estructuras). Duración permanente mientras estén almacenadas. Al retirar elementos del almacén se liberan los espacios. Las estructuras vivientes de Ladrillo Dorado ocupan estos espacios." }

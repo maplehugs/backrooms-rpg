@@ -1,0 +1,55 @@
+{
+ "nombre": "Caja de Munición de Pistolagrapadora",
+ "identificador": "MUN-EXC-0271",
+ "descripcion": "Una caja de munición diseñada específicamente para las pistolagrapadoras. Contiene 67 proyectiles con forma de grapa de engrapadora, fabricados con metal reforzado de uso industrial. Es una munición comúnmente utilizada en equipos de oficina modificados y armamento improvisado.",
+ "tipo": "Proyectil",
+ "subtipo": "Munición / Pistolagrapadora",
+ "clasificacion": "Consumible / Munición",
+ "slot": "",
+ "rareza": "Excepcional",
+ "rango": "C",
+ "estado": "Consumible.",
+ "origen": "Entidad de origen: Heptaclípso.",
+ "obtencion": "Loot de entidad. Probabilidad: 10%.",
+ "dano_base": "",
+ "tipo_dano": "Físico (perforante).",
+ "critico": "",
+ "peso": "",
+ "coste": {
+  "pa": 1,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Munición para pistolagrapadoras.",
+ "efectos_secundarios": "Proyectil: Grapa. Forma: grapa de engrapadora. Tipo de daño: Físico (perforante). Efecto: Impacto de corto alcance. Uso: Un solo uso por proyectil. Compatible: Pistolagrapadoras (uso exclusivo en Pistolagrapadoras). Coste por disparo: 1 PA.",
+ "propiedades": "Cantidad: 67 balas (grapas) por caja. Tipo de proyectil: Físico. Uso: Consumible (se consume por disparo). Material: Metal industrial. Uso común: Combate, control y contención. Dimensiones de la grapa: ≈ 12 – 14 mm de ancho, ≈ 4 – 6 mm de alto, ≈ 1 mm de grosor.",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "67 disparos (1 caja).",
+ "recuperacion": "Se consume gradualmente (1 grapa por disparo).",
+ "consumible": {
+  "pv": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "info": [
+  "Ítem de Rango C y Rareza Excepcional (3).",
+  "Contiene 67 proyectiles con forma de grapa.",
+  "Munición diseñada para las pistolagrapadoras.",
+  "Cada disparo consume 1 grapa.",
+  "Material estable y de producción industrial.",
+  "Ampliamente utilizada en niveles con temática de oficina."
+ ],
+ "_art": [
+  14,
+  60,
+  434,
+  402
+ ]
+}

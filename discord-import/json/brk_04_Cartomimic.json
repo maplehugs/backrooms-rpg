@@ -1,0 +1,49 @@
+{
+ "nombre": "Lengua de Cartomimic",
+ "identificador": "RS-EXC-0185",
+ "descripcion": "La lengua de un Cartomimic, una variante mimic con forma de caja de oficina. Se trata de un material orgánico altamente valorado en alquimia por su veratilidad y su uso como ingrediente principal en la elaboración de pociones de evolución racial.",
+ "tipo": "Recurso",
+ "subtipo": "Orgánico / Alquímico",
+ "clasificacion": "Material de evolución",
+ "slot": "",
+ "rareza": "Excepcional",
+ "rango": "C",
+ "estado": "Estable",
+ "origen": "Cartomimic",
+ "obtencion": "Siempre se obtiene al derrotarlo (100%)",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Ingrediente principal para pociones de evolución racial.",
+ "efectos_secundarios": "Aumenta el porcentaje de éxito de la poción según la calidad y rango del material.",
+ "propiedades": "Bonificaciones: Mejora la estabilidad y eficacia de las fórmulas de evolución. Material de evolución / Ingrediente alquímico. Usos principales: Ingrediente clave en pociones de evolución racial; Evolución de razas de rango 4 a rango 5; Mejora la tasa de éxito de la evolución; Componente valioso en alquimia avanzada; Uso en fórmulas especiales de modificación racial (a criterio del DM).",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "Alquimia / Evolución / Orgánico",
+ "usos": "Sin límite",
+ "recuperacion": "No aplica",
+ "consumible": null,
+ "info": [
+  "Se obtiene siempre al derrotar a un Cartomimic.",
+  "Es uno de los materiales más prácticos y solicitados en alquimia.",
+  "Su calidad y rango pueden influir en el porcentaje final de éxito de la poción de evolución.",
+  "Es un recurso estable, apto para almacenamiento y transporte."
+ ],
+ "_art": [
+  14,
+  42,
+  494,
+  394
+ ]
+}

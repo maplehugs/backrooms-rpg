@@ -1,0 +1,51 @@
+{
+ "nombre": "Espada de Micelunara",
+ "identificador": "AR-EXT-0674",
+ "descripcion": "Una espada de origen fúngico, formada por una estructura amorfa y viva, cubierta de micelios luminiscentes que cambian de color de forma constante. Su hoja no es sólida, sino una extensión orgánica de la esencia de Micelunara, lo que le otorga propiedades sedantes e infectivas únicas.",
+ "tipo": "Arma",
+ "subtipo": "Espada",
+ "clasificacion": "Arma especial / Biológica",
+ "slot": "mano",
+ "rareza": "Extraordinario",
+ "rango": "C",
+ "estado": "Estable (Arma funcional)",
+ "origen": "Micelunara",
+ "obtencion": "Loot de entidad. Probabilidad: Según tabla del DM.",
+ "dano_base": "5d4",
+ "tipo_dano": "Físico / Biológico",
+ "critico": "",
+ "peso": "Variable (ligera)",
+ "coste": {
+  "pa": 1,
+  "pm": 0,
+  "mana": 0,
+  "energia": 10
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Inducción de Sueño: 10% de probabilidad por golpe de provocar el estado Sueño durante 3 turnos. Sueño: el objetivo queda dormido e incapaz de realizar acciones; se anula al recibir daño; duración: 3 turnos.",
+ "efectos_secundarios": "Infección de Micelunara: al acumular 5 golpes (de forma consecutiva o no) sobre el mismo objetivo, se le aplica una infección que impide la recuperación de Energía durante el combate. Infección (Bloqueo de Energía): el objetivo no puede recuperar Energía por ningún medio mientras dure el combate; el efecto persiste hasta el final del combate o por purificación (a determinación del DM).",
+ "propiedades": "Clasificación: Arma especial / Efecto de estado / Infección biológica. Rango: Cuerpo a cuerpo.",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "Ilimitados",
+ "recuperacion": "No requiere recarga",
+ "consumible": null,
+ "info": [
+  "Arma de rareza Extraordinario (4) y de Rango C.",
+  "Su daño base es de 5d4.",
+  "Puede inducir Sueño (10%, 3 turnos).",
+  "Al alcanzar 5 golpes, infecta al objetivo e impide la recuperación de Energía.",
+  "Su hoja presenta cambios constantes de color y forma, de naturaleza amorfa.",
+  "Se considera un arma de alto valor biológico y alquímico."
+ ],
+ "_art": [
+  12,
+  48,
+  448,
+  390
+ ]
+}

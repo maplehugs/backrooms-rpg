@@ -1,0 +1,51 @@
+{
+ "nombre": "Pistolagrapadora Six",
+ "identificador": "EQ-EXT-0467",
+ "descripcion": "Un arma anómala que combina la estructura de una engrapadora de oficina con el diseño de una pistola. Modelo “Six”, reconocible por el número 6 en su estructura. Dispara grapas de alta presión capaces de infligir daño y aplicar un singular efecto de marcado. Es popular entre exploradores por su peculiar sinergia con el estado “Seven”.",
+ "tipo": "Arma",
+ "subtipo": "A Distancia / Pistolagrapadora",
+ "clasificacion": "Arma de proyectiles (especial)",
+ "slot": "mano",
+ "rareza": "Extraordinario",
+ "rango": "C",
+ "estado": "Estable (Equipable).",
+ "origen": "Entidad de origen: Heptaclípso.",
+ "obtencion": "Loot de entidad. Probabilidad: 7%.",
+ "dano_base": "6",
+ "tipo_dano": "Físico",
+ "critico": "",
+ "peso": "Ligero",
+ "coste": {
+  "pa": 1,
+  "pm": 0,
+  "mana": 0,
+  "energia": 6
+ },
+ "desde": "cualquiera",
+ "alcanza": "ambas",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Estado: Six. Al golpear, aplica el estado alterado Six. El estado Six marca al objetivo con el número “6”. Dura hasta el final del combate o hasta que se active la sinergia con Seven.",
+ "efectos_secundarios": "Sinergia Especial: Six + Seven. Si un enemigo posee el estado Six y luego recibe el estado Seven, sufre inmediatamente 67 de daño verdadero. El daño se aplica una sola vez por combinación (Six → Seven).",
+ "propiedades": "Alcance efectivo: Medio. Cadencia: 1 disparo por acción. Munición: Grapas (Caja de Munición de Pistolagrapadora – 67 grapas, Rango C, Rareza Excepcional (3)); cada disparo consume 1 grapa. Afinidad: Anómala / Oficina. Clasificación: Arma a distancia / Efecto de estado / Sinergia.",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "Acorde a la munición equipada.",
+ "recuperacion": "Cada disparo consume 1 grapa.",
+ "consumible": null,
+ "info": [
+  "Ítem de Rango C y Rareza Extraordinario (4).",
+  "Dispara grapas que infligen 6 de daño físico.",
+  "Aplica el estado alterado Six al enemigo golpeado.",
+  "Combina con el estado Seven para infligir 67 de daño verdadero.",
+  "Requiere munición específica (Caja de Munición de Pistolagrapadora).",
+  "Muy utilizada en niveles de oficina y por usuarios de armamento anómalo."
+ ],
+ "_art": [
+  12,
+  52,
+  442,
+  378
+ ]
+}

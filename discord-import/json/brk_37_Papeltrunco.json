@@ -1,0 +1,49 @@
+{
+ "nombre": "Espada de Papel",
+ "identificador": "IU-RAR-0217",
+ "descripcion": "Una misteriosa espada de papel que, pese a su aparente fragilidad, es sorprendentemente resistente. Emana un aura poderosa y enigmática, como si en sus pliegues se ocultara un conocimiento desconocido.",
+ "tipo": "Arma",
+ "subtipo": "Espada",
+ "clasificacion": "Arma singular",
+ "slot": "mano",
+ "rareza": "Raro",
+ "rango": "C",
+ "estado": "Estable.",
+ "origen": "Archivero del Nivel 0.",
+ "obtencion": "Loot.",
+ "dano_base": "3d4",
+ "tipo_dano": "Físico (cortante).",
+ "critico": "Según reglas del sistema.",
+ "peso": "Muy ligero.",
+ "coste": {
+  "pa": 1,
+  "pm": 0,
+  "mana": 0,
+  "energia": 4
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Ninguno.",
+ "efectos_secundarios": "Ninguno.",
+ "propiedades": "Alta resistencia (inusual para un material de papel).",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "Sin límite.",
+ "recuperacion": "No aplica.",
+ "consumible": null,
+ "info": [
+  "Obtenida de un archivero en el Nivel 0.",
+  "A pesar de estar hecha de papel, posee una resistencia muy superior a la esperada.",
+  "No presenta efectos adicionales conocidos.",
+  "Su aura sugiere un posible origen o función más profunda, aún no identificada."
+ ],
+ "_art": [
+  12,
+  42,
+  495,
+  655
+ ]
+}

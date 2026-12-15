@@ -1,0 +1,55 @@
+{
+ "nombre": "Tentáculo de Cristalorath",
+ "identificador": "RS-RAR-0417",
+ "descripcion": "Uno de los tentáculos del Cristalorath, compuesto por tejido carnoso y cristalino de textura firme y elástica. A pesar de su aspecto anómalo, es un ingrediente muy apreciado en la gastronomía por su excelente sabor y propiedades nutritivas, especialmente cuando se utiliza en la elaboración de alimentos especiales.",
+ "tipo": "Consumible",
+ "subtipo": "Material de producción / Ingrediente gastronómico",
+ "clasificacion": "Ingrediente alimenticio (exótico)",
+ "slot": "",
+ "rareza": "Raro",
+ "rango": "C",
+ "estado": "Estable",
+ "origen": "Cristalorath",
+ "obtencion": "Loot garantizado (100%) al derrotarlo",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Ingrediente gastronómico de alta calidad.",
+ "efectos_secundarios": "Propiedad clave: Otorga un bono a la regeneración de Vida (PV) y Energía (PE) en los alimentos en los que se utilice. Bono de Regeneración (en alimentos): aumenta la regeneración de Vida (PV) y Energía (PE); el valor del bono depende de la receta, la calidad del plato y el sistema del DM.",
+ "propiedades": "Sabor: Reconocido por su excelente sabor, con una textura firme y jugosa. Usos: Consumo directo (cocinado) o fabricación de platos y comidas especiales.",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "1 (por preparación)",
+ "recuperacion": "No aplica",
+ "consumible": {
+  "pv": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "info": [
+  "Material que siempre se obtiene al derrotar a un Cristalorath.",
+  "Extremadamente cotizado en el mercado gastronómico.",
+  "Se puede consumir directamente (cocinado) o utilizar como ingrediente en la fabricación de alimentos.",
+  "Otorga un bono a la regeneración de Vida (PV) y Energía (PE) en los platillos.",
+  "Su valor culinario lo convierte en un recurso muy demandado por cocineros y comerciantes.",
+  "Gastronomía: Tentáculo de Cristalorath + Otros ingredientes (receta de comida) → Comida con bono de regeneración."
+ ],
+ "_art": [
+  12,
+  48,
+  450,
+  395
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "nombre": "Cubo de Gelatina de Micelunara",
+ "identificador": "RS-EXT-0675",
+ "descripcion": "Un bloque de gelatina de origen Micelunara, solidificado en forma de ladrillo. Posee una alta capacidad de absorción y disipación de impactos, además de emitir una suave luz fosforescente de colores variables. Es un material muy cotizado en la construcción de infraestructura, tanto por su resistencia como por su aporte lumínico y su estética futurista-fúngica.",
+ "tipo": "Material",
+ "subtipo": "Producción / Construcción",
+ "clasificacion": "Material estructural biológico",
+ "slot": "",
+ "rareza": "Extraordinario",
+ "rango": "C",
+ "estado": "Estable.",
+ "origen": "Entidad de origen: Micelunara.",
+ "obtencion": "Loot de entidad. Probabilidad: Según tabla del DM.",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Disipa el 30% del daño sísmico y físico (reduce el daño sísmico y físico en un 30% al utilizarse en estructuras).",
+ "efectos_secundarios": "Emite luz fosforescente natural de colores variables.",
+ "propiedades": "Uso principal: Fabricación de infraestructura, estructuras y refuerzos. Características: Alta absorción de impactos, flexible, resistente y duradero. Afinidad: Hongo / Biológico / Constructo. Usos de producción: Construcción de muros y barreras de alta absorción; Suelos amortiguados y reforzados; Infraestructura habitable (refugios, bases, asentamientos); Iluminación ambiental permanente (sin consumo de energía). Ejemplos: Túneles reforzados, Bases y refugios, Suelos de absorción.",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "Usos ilimitados.",
+ "recuperacion": "No se consume durante la construcción.",
+ "consumible": null,
+ "info": [
+  "Ítem de producción (no consumible por uso, se integra a la construcción).",
+  "Disipa un 30% del daño sísmico y físico en estructuras.",
+  "Emite luz natural y estable, ideal para zonas de oscuridad.",
+  "Es un material muy cotizado por su resistencia, utilidad y estética."
+ ],
+ "_art": [
+  12,
+  50,
+  446,
+  380
+ ]
+}

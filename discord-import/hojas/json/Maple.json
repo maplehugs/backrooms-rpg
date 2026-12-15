@@ -1,0 +1,32 @@
+{
+ "player": "Maple",
+ "name": "Maple",
+ "nivel": 0,
+ "xp": 0,
+ "xpMax": 100,
+ "raza": "",
+ "clases": "",
+ "raiz": "Dual (Invocación, Sangre)",
+ "faccion": "",
+ "stats": {
+  "FUE": 11,
+  "CON": 12,
+  "AGI": 11,
+  "DES": 7,
+  "INT": 15,
+  "SAB": 13,
+  "CAR": 12
+ },
+ "bonos": [],
+ "cur": {
+  "pv": 20,
+  "pma": 10,
+  "pe": 10
+ },
+ "dinero": 0,
+ "desc": "Altura: 1.65 · Peso: 43kg",
+ "rasgos": "",
+ "estados": "",
+ "aliados": "",
+ "notas": "Raza (tirada): 38 (sin nombre de raza)"
+}

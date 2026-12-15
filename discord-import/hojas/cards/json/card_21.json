@@ -1,0 +1,15 @@
+{ "kind": "habilidad", "_art": [0, 140, 625, 345],
+  "nombre": "Espinas del Tigre Carmesí", "tipo": "invocacion", "rareza": "Técnicas", "rango": "4",
+  "pa": 0, "pm": 0, "mana": 0, "energia": 0,
+  "dano_base": "", "dificultad": 0, "golpes": 5,
+  "desde": "cualquiera", "alcanza": "ambas", "lado": "enemigo", "objetivo": "uno",
+  "elemento": "Bestia / Electricidad",
+  "descripcion": "RAC-TORA-PAS-001. Racial / Pasiva / Invocación. Ofensiva / Contraataque. Los Tora poseen una conexión natural con espíritus depredadores de naturaleza eléctrica. Cada vez que consiguen asestar un golpe crítico, invocan un pequeño gato espiritual de color rojo, formado por energía eléctrica y cubierto de espinas. Esta criatura aparece sobre el suelo y ataca automáticamente a los enemigos mediante una ráfaga de proyectiles eléctricos, cuya potencia depende del daño que el Tora haya conseguido infligir durante ese turno. 1) Activación: cada vez que el Tora realiza un golpe crítico, invoca un gato espiritual rojo de espinas sobre el suelo. 2) Invocación espiritual: el gato aparece en las proximidades del Tora y permanece durante el resto del turno; dispara 5 proyectiles eléctricos por turno al enemigo que recibió el golpe crítico; el daño total de los proyectiles equivale al 50% del daño realizado por el Tora durante ese turno. 3) Desaparición: al finalizar el turno, el gato espiritual desaparece automáticamente.",
+  "efectos": [],
+  "pasiva": true,
+  "pasivas": [
+    { "nombre": "Espinas del Tigre Carmesí", "descripcion": "Al realizar un golpe crítico, invoca un gato espiritual rojo de espinas que dispara 5 proyectiles eléctricos (daño mágico, elemento Electricidad) al enemigo que recibió el crítico; el daño total de los 5 proyectiles = 50% del daño realizado por el Tora durante ese turno. El gato desaparece al finalizar el turno.", "mods": {}, "mult": {}, "efectos": [] }
+  ],
+  "invoca": "", "cantidad": 1,
+  "notas": "El motor no tiene disparador 'al hacer crítico' ni daño basado en el daño del turno: aplicar a mano. Proyectiles: 5, daño total = 50% del daño realizado por el Tora ese turno, naturaleza mágica, elemento Electricidad, contra el enemigo que recibió el golpe crítico. Método de activación: pasiva / invocación automática al realizar un golpe crítico. Área de efecto: 25 bloques de distancia. Objetivo: enemigos. Duración: hasta finalizar el turno. Alcance, tiempo de reutilización y límite de usos: no especificado. Recuperación de usos: no aplica. Sin costes. Efectos secundarios y bonificaciones: no aplica."
+}

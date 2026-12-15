@@ -1,0 +1,56 @@
+{
+  "nombre": "Viruta",
+  "apodo": "",
+  "tipo": "Entidad / Bestia",
+  "nivel": 1,
+  "raza": "Fibrilada",
+  "descripcion": "Pequeñas criaturas esféricas y peludas de color negro, con dos ojos rojos brillantes. Se desplazan con unas patas extremadamente cortas y suelen moverse en grupos de 3 a 5 individuos. Tienen un promedio de nivel entre 0 y 5.",
+  "peligrosidad": 0,
+  "clasificacion": "Inofensivo",
+  "clasificacion_desc": "Amenaza nula. No representa peligro para los individuos.",
+  "amenaza": { "hostilidad": 0, "fisica": 0, "magica": 0, "mental": 0, "biologica": 0, "radiologica": 0, "anomala": 0, "ambiental": 0, "espacial": 0, "temporal": 0, "social": 0, "parasitaria": 0 },
+  "fisico": {
+    "tamano": "Diminuto",
+    "altura": "10 – 15 cm",
+    "longitud": "≈ 10 – 15 cm",
+    "anchura": "≈ 10 – 15 cm",
+    "peso": "≈ 2 kg",
+    "apariencia": "Maza de pelaje denso y desordenado de color negro, con dos ojos rojos brillantes. Su cuerpo es casi esférico y apenas se distinguen sus pequeñas patas bajo el pelaje."
+  },
+  "stats": { "FUE": 3, "CON": 6, "AGI": 9, "DES": 1, "INT": 1, "SAB": 1, "CAR": 1 },
+  "habilidades": [
+    { "nombre": "Embestida peluda", "tipo": "fisico", "pa": 1, "mana": 0, "energia": 2, "dano_base": "1d6", "dificultad": 0, "golpes": 1, "desde": "vanguardia", "alcanza": "vanguardia", "lado": "enemigo", "objetivo": "uno", "elemento": "", "descripcion": "Sugerido a partir del comportamiento; revisar." }
+  ],
+  "resistencias": [],
+  "debilidades": ["Fuego"],
+  "inmunidades": [],
+  "efectos_especiales": [],
+  "comportamiento": {
+    "temperamento": "Pasivo.",
+    "hacia_humanos": "Generalmente indiferente, los ignora.",
+    "hacia_criaturas": "Gregaria, se mantiene con su grupo.",
+    "inteligencia": "Muy baja (instintiva).",
+    "en_combate": "Evita el enfrentamiento, se dispersa o huye su grupo.",
+    "fuera_combate": "Deambula sin rumbo aparente, explorando el entorno y manteniéndose cerca de otros de su especie."
+  },
+  "domesticacion": { "domesticabilidad": 0, "montura": 0, "observaciones": "No presenta comportamiento apto para la domesticación ni es viable como montura debido a su tamaño." },
+  "habitat": {
+    "habitat": "Nivel 0 y niveles con temática de oficina (oficinas, cubículos, salas de archivo, pasillos de trabajo).",
+    "distribucion": "Común en el Nivel 0. También en niveles similares.",
+    "frecuencia": "Común.",
+    "organizacion": "Grupos de 3 a 5 individuos.",
+    "actividad": "Constante."
+  },
+  "loot": [
+    { "objeto": "Pelusa", "rareza": "Común", "cantidad": 1, "probabilidad": 100 },
+    { "objeto": "Hilo de viruta", "rareza": "Raro", "cantidad": 1, "probabilidad": 1 }
+  ],
+  "notas_dm": [
+    "Promedio de nivel de la especie: 0 – 5.",
+    "Entidad típica del Nivel 0, utilizada como uno de los primeros encuentros para nuevos exploradores.",
+    "No representa una amenaza real, pero puede servir para introducir mecánicas básicas de combate y loot.",
+    "El hilo de viruta es un material raro con usos potenciales en fabricación (a definir en su ficha de objeto).",
+    "Ganancia de estadísticas por nivel: +1 a +4 puntos de estadística (distribución variable según el individuo)."
+  ],
+  "_art": [6, 41, 353, 297]
+}

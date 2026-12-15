@@ -1,0 +1,656 @@
+﻿________________
+
+
+Hoja de Personaje - Backrooms
+________________
+
+
+Información General
+  
+
+________________
+
+
+Nombre del Personaje: Richard (Edu)Nombre oculto
+
+
+Altura: 197cm
+Peso: 80kg
+________________
+
+
+Nivel: 0
+Experiencia: 0/100
+________________
+
+
+Raíz espiritual: Primordial (Madera)
+Facción: 
+________________
+
+
+Raza(Max. 1): 
+* 22
+
+
+________________
+
+
+Clases (Max. 3):
+* * * 
+
+
+
+________________
+
+
+Estadísticas
+
+
+♥️Vida (Hp): 61/61
+
+
+♥️Vida 
+(Hp) Total:
+	Base 
+	Estadísticas
+3(Con) + 2(fue)
+	Pasivas 
+	Items
+	Bendición
+Pactos
+	61
+	20
+	27+14
+	
+
+	
+
+	
+
+	
+
+💙Maná (Mp): 71/71
+
+
+💙Maná 
+(Mp) Total:
+	Base
+	Estadísticas
+3(Int) + 2(Sab)
+	Pasivas
+	Items
+	Bendición 
+Pactos 
+	71
+	10
+	39+22
+	
+
+	
+
+	
+
+	
+
+💛Energía (Ep): 67/46
+
+
+💛Energía
+(Ep) Total:
+	Base
+	Estadísticas 
+3(Agi) + 2(Con)
+	Pasivas
+	Items 
+	Bendición 
+Pactos
+	67
+	10
+	39+18
+	
+
+	
+
+	
+
+	
+
+________________
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Puntos de Estadística
+
+
+Estadísticas
+	Total 
+	Base
+	Niveles
+	Raza 
+	Clases
+	Ítems y Otras fuentes
+	Fuerza
+	
+
+	7
+	
+
+	
+
+	
+
+	
+
+	Constitución 
+	
+
+	9
+	
+
+	
+
+	
+
+	
+
+	Agilidad 
+	
+
+	13
+	
+
+	
+
+	
+
+	
+
+	Destreza 
+	
+
+	9
+	
+
+	
+
+	
+
+	
+
+	Inteligencia 
+	
+
+	13
+	
+
+	
+
+	
+
+	
+
+	Sabiduría 
+	
+
+	11
+	
+
+	
+
+	
+
+	
+
+	Carisma 
+	
+
+	10
+	
+
+	
+
+	
+
+	
+
+	________________
+
+
+Acciones por turno
+	Puntos disponibles 
+	Puntos de acción (PA)
+	4 PA Base. 
+	Puntos de movimiento (PM)
+	5 PM Base.
+	________________
+
+
+Estadísticas derivadas: 
+
+
+⚔️ Ataque físico
+1(Fue)+.5(Des)/10
+	🪄Ataque mágico
+1(Int)+.5(Sab)/10
+	🛡️ Defensa física 
+1(Con)+.5(Fue)/10
+	⚜️ Defensa Mágica
+1(Sab)+.5(int)/10
+	
+
+	
+
+	
+
+	
+
+	🕺Esquiva
+1(Agi)+.5(Des)/10
+	Precisión física
+1(Des)+.25(Fue)/10
+	Precisión mágica
+1(Int)+.25(Sab)/10
+	✨Iniciativa 
+1(Agi) + .25 (Sab)
+	
+
+	
+
+	
+
+	
+
+	
+
+________________
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+________________
+
+
+Habilidades
+________________
+
+
+
+
+🪄 Habilidades Mágicas: 
+
+
+
+
+(Hechizos y habilidades relacionadas con el uso de magia)
+
+
+
+
+________________
+
+
+
+
+💪 Habilidad Física: 
+
+
+
+
+(Ataques, técnicas de combate cuerpo a cuerpo, etc.)
+
+
+
+
+________________
+
+
+
+
+♾️ Habilidad Pasiva: 
+
+
+
+
+(Bonificaciones que no requieren activación)
+
+
+
+
+________________
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+________________
+
+
+Rasgos y Títulos
+________________
+
+
+(Rasgos raciales, características únicas o títulos obtenidos a lo largo de la historia)
+
+
+________________
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+________________
+
+
+Inventario
+________________
+
+
+
+
+Equipamiento Activo:
+(Armas, armaduras, objetos equipados)
+
+
+Objetos:
+(Pociones, herramientas, llaves, etc.)
+  
+
+Revivir: 
+(Indicar si hay objetos/habilidades que permiten resucitar)
+
+
+________________
+
+
+
+
+Inventario 
+
+
+🛡️Armaduras🛡️
+¿?
+
+
+🗡️Armas🗡️
+¿?
+
+
+👓Accesorios👓
+¿?
+
+
+💲Dinero💲
+1x Moneda de Oro
+
+
+🌳Frutas especiales 🌳
+¿?
+
+
+🔘Otros🔘
+¿?
+
+
+🔮fragmento🔮
+¿?
+
+
+🦕 Monturas 🦕
+¿?
+
+
+🧩Especiales🧩
+¿?
+
+
+
+
+
+
+________________
+
+
+Bonificaciones/Penalizaciones Temporales
+________________
+
+
+
+
+(Indicar efectos temporales que alteran las estadísticas o habilidades)
+
+
+
+
+
+
+________________
+
+
+Estados Alterados
+
+
+
+
+
+
+
+
+________________
+
+
+Logros y Metas
+________________
+
+
+
+
+
+
+(Objetivos personales, logros obtenidos durante la aventura)
+
+
+
+
+
+
+________________
+
+
+Aliados o Criaturas Domésticas: 
+________________
+
+
+
+
+(Aliados o criaturas bajo control del jugador)
+
+
+
+
+________________
+
+
+Otros Comentarios:
+________________

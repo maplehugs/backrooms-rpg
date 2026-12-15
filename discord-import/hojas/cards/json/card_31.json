@@ -1,0 +1,15 @@
+{ "kind": "habilidad", "_art": [0, 175, 760, 415],
+  "nombre": "Dominio del Búho Arcano", "tipo": "efecto", "rareza": "Técnica", "rango": "4",
+  "pa": 0, "pm": 0, "mana": 0, "energia": 0,
+  "dano_base": "", "dificultad": 0, "golpes": 1,
+  "desde": "cualquiera", "alcanza": "ambas", "lado": "yo", "objetivo": "uno",
+  "elemento": "Viento / Oscuridad",
+  "descripcion": "RAC-FUKURO-PAS-001 (神秘の梟の支配). Raza: Fukurō. Racial / Pasiva / Potenciación mágica / Manifestación. Viento / Oscuridad. Los Fukurō poseen una conexión natural con las energías del Viento y la Oscuridad, lo que les permite desarrollar un dominio excepcional sobre ambas afinidades. Su naturaleza mágica modifica la forma en que manifiestan sus habilidades, haciendo que todas adquieran una apariencia inspirada en los búhos, su símbolo y representación racial. 1) Afinidad superior: todas las habilidades que posean afinidad de Viento u Oscuridad reciben una bonificación del 50% a su eficiencia; la bonificación se aplica a los efectos correspondientes de las habilidades (ofensivos, defensivos y funcionales). 2) Manifestación del búho: todas las habilidades utilizadas por los Fukurō adquieren una apariencia inspirada en los búhos, independientemente de su clasificación o funcionamiento (proyectiles: búhos espirituales; escudos: alas o plumas mágicas; invocaciones: criaturas aviares).",
+  "efectos": [],
+  "pasiva": true,
+  "pasivas": [
+    { "nombre": "Dominio del Búho Arcano", "descripcion": "+50% de eficiencia en todas las habilidades de Viento u Oscuridad (efectos ofensivos, defensivos y funcionales). Todas las habilidades adoptan una apariencia de búho.", "mods": {}, "mult": {}, "efectos": [] }
+  ],
+  "invoca": "", "cantidad": 1,
+  "notas": "El motor no aplica el +50% por elemento: aplicar a mano solo a habilidades con afinidad de Viento u Oscuridad. La apariencia de búho se aplica a todas sus habilidades sin importar su afinidad y no modifica por sí misma sus propiedades mecánicas. Método de activación: pasiva automática. Objetivo: propio; área: propia. Duración: permanente. Sin costes; alcance, reutilización, límite y recuperación de usos: no aplica."
+}

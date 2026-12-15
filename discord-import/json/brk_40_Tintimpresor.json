@@ -1,0 +1,54 @@
+{
+ "nombre": "Tinta de Tintimpresor",
+ "identificador": "MAT-RAR-0216",
+ "descripcion": "Tinta especial extraída del Tintimpresor. Actúa como catalizador de alta estabilidad para la inscripción de fórmulas y runas mágicas. Su composición anómala manteine la estructura mágica de inscripciones de rareza Raro (2), permitiendo grabarlas en ítems o pergaminos. El color de la tinta puede variar entre amarillo, rojo, azul y negro.",
+ "tipo": "Material",
+ "subtipo": "Producción / Catalizador de Inscripción",
+ "clasificacion": "Componente de Inscripción",
+ "slot": "",
+ "rareza": "Raro",
+ "rango": "C",
+ "estado": "Estable.",
+ "origen": "Entidad de origen: Tintimpresor.",
+ "obtencion": "Loot de entidad. Probabilidad: 30%.",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Catalizador para la inscripción de fórmulas y runas mágicas.",
+ "efectos_secundarios": "Restricción: Solo compatible con inscripciones y fórmulas de rareza Raro (2).",
+ "propiedades": "Presentación: Botecito de 100 ml. Variantes: Color variable: amarillo, rojo, azul o negro. Uso: Material de producción (Inscripción). Funcionamiento: Pergamino / Ítem (Soporte válido) + Tinta de Tintimpresor (100 ml) = Inscripción (Rareza Raro 2). Compatibilidad: Solo permite inscribir hechizos de rareza Raro (2) y fórmulas de rareza Raro (2); se puede usar en pergaminos, equipos u otros ítems compatibles; sin esta tinta, no es posible estabilizar inscripciones de rareza Raro (2). Rango de Inscripción: 2 (compatible únicamente con inscripciones y fórmulas de rareza Raro (2)).",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "Usos según receta.",
+ "recuperacion": "Contenido: 100 ml por unidad.",
+ "consumible": {
+  "pv": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "info": [
+  "Ítem de producción de rareza Raro (2) y de Rango C.",
+  "Es un catalizador esencial para inscripciones y fórmulas de rareza Raro (2).",
+  "El color de la tinta (amarillo, rojo, azul o negro) es cosmético y no altera su función.",
+  "Se consume según la receta de inscripción (cantidad variable).",
+  "Muy utilizada por inscriptores y fabricantes de ítems mágicos."
+ ],
+ "_art": [
+  13,
+  52,
+  444,
+  380
+ ]
+}

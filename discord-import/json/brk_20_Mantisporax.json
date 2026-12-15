@@ -1,0 +1,57 @@
+{
+  "nombre": "Mantisporax",
+  "apodo": "La Mantis de las Esporas",
+  "tipo": "Entidad",
+  "nivel": 1,
+  "raza": "Micelio Mántico",
+  "descripcion": "Entidad fúngica de apariencia mantis-crustácea. Su cuerpo combina la estructura de una mantis con un caparazón similar al de un cangrejo de tres patas, cubierto por múltiples hongos bioluminiscentes que emiten una luz inquietante. Es una depredadora inteligente que acecha a sus víctimas, siguiéndolas en silencio hasta encontrar el momento de atacar.",
+  "peligrosidad": 6,
+  "clasificacion": "Depredador",
+  "clasificacion_desc": "Representa una amenaza considerable debido a su conducta de caza y poder mágico.",
+  "amenaza": { "hostilidad": 6, "fisica": 1, "magica": 5, "mental": 0, "biologica": 0, "radiologica": 0, "anomala": 0, "ambiental": 0, "espacial": 0, "temporal": 0, "social": 0, "parasitaria": 0 },
+  "fisico": {
+    "tamano": "Pequeño / Mediano",
+    "altura": "≈ 40 cm",
+    "longitud": "≈ 60 – 80 cm",
+    "anchura": "≈ 45 – 60 cm",
+    "peso": "≈ 8 – 15 kg",
+    "apariencia": "Criatura de tipo mantis con estructura de cangrejo de tres patas, caparazón fúngico y múltiples hongos bioluminiscentes en la espalda. Presenta un aspecto húmedo, retorcido y profundamente incómodo."
+  },
+  "stats": { "FUE": 17, "CON": 22, "AGI": 16, "DES": 34, "INT": 50, "SAB": 43, "CAR": 67 },
+  "habilidades": [
+    { "nombre": "Tajo de mantis", "tipo": "fisico", "pa": 1, "mana": 0, "energia": 3, "dano_base": "1d6", "dificultad": 0, "golpes": 1, "desde": "vanguardia", "alcanza": "vanguardia", "lado": "enemigo", "objetivo": "uno", "elemento": "", "descripcion": "Sugerido a partir del comportamiento; revisar." },
+    { "nombre": "Esporas fúngicas", "tipo": "magico", "pa": 2, "mana": 6, "energia": 0, "dano_base": "1d8", "dificultad": 0, "golpes": 1, "desde": "cualquiera", "alcanza": "ambas", "lado": "enemigo", "objetivo": "uno", "elemento": "Hongo", "descripcion": "Sugerido a partir del comportamiento; revisar." }
+  ],
+  "resistencias": ["30% de reducción al daño de Agua."],
+  "debilidades": ["Fuego"],
+  "inmunidades": [],
+  "efectos_especiales": [],
+  "comportamiento": {
+    "temperamento": "Calculador y depredador.",
+    "hacia_humanos": "Hostil. Tiende a acosarlos y perseguirlos.",
+    "hacia_criaturas": "Territorial, en especial durante la caza.",
+    "inteligencia": "Alta.",
+    "en_combate": "Ataca con gran precisión, usando sus extremidades y liberando esporas fúngicas de efecto mágico.",
+    "fuera_combate": "Acosa y sigue a sus víctimas a distancia, esperando que se encuentren vulnerables."
+  },
+  "domesticacion": { "domesticabilidad": 0, "montura": 0, "observaciones": "No es posible domesticarla ni utilizarla como montura. Su naturaleza territorial y depredadora lo impide." },
+  "habitat": {
+    "habitat": "Nivel 8 – Sistema de cuevas.",
+    "distribucion": "Común (en el Nivel 8).",
+    "frecuencia": "Frecuente.",
+    "organizacion": "Grupos de 3 a 12 individuos.",
+    "actividad": "Principalmente nocturna o en zonas de baja iluminación."
+  },
+  "loot": [
+    { "objeto": "Polvo de Mantisporax", "rareza": "Raro", "cantidad": 1, "probabilidad": 100 },
+    { "objeto": "Núcleo de Mantisporax", "rareza": "Excepcional", "cantidad": 1, "probabilidad": 1 }
+  ],
+  "notas_dm": [
+    "Promedio de nivel de la especie: 1 – 50.",
+    "Ganancia de estadísticas por nivel: +20 puntos de estadística (promedio).",
+    "Suele aparecer en grupos de 3 a 12 individuos.",
+    "Es una criatura de caza que acosa a sus víctimas antes de atacar.",
+    "Su principal valor radica en el Polvo de Mantisporax, con propiedades fúngicas y mágicas."
+  ],
+  "_art": [6, 41, 357, 287]
+}

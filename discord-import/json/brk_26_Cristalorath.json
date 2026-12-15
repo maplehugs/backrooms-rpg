@@ -1,0 +1,51 @@
+{
+ "nombre": "Cristal Verde de Cristalorath",
+ "identificador": "RS-SUP-0419",
+ "descripcion": "Un cristal de tonalidad verde esmeralda, extraído del Cristalorath. Posee una estructura cristalina muy versátil, capaz de fusionarse con una gran variedad de materiales sin perder sus propiedades elementales. Es muy cotizado entre alquimistas, joyeros, herreros y fabricantes, debido a su capacidad para transmitir propiedades del elemento Viento.",
+ "tipo": "Material",
+ "subtipo": "Producción / Cristal elemental (Viento)",
+ "clasificacion": "Componente de infusión",
+ "slot": "",
+ "rareza": "Superior",
+ "rango": "C",
+ "estado": "Estable",
+ "origen": "Cristalorath",
+ "obtencion": "Loot de entidad. Probabilidad: 1%.",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Otorga un bono al Daño de Viento o a la Defensa de Viento.",
+ "efectos_secundarios": "Propiedad especial: 10% de probabilidad de generar un Espíritu Demoníaco de Viento vinculado al ítem creado. Al utilizar el cristal en una producción, existe un 10% de probabilidad de que se genere un Espíritu Demoníaco de Viento, el cual queda vinculado al objeto creado: puede manifestarse para asistir al portador en momentos de alto peligro; sus formas de ayuda pueden incluir apoyo ofensivo, aumento de movilidad, ráfagas de viento o protección; su poder y duración están sujetos al sistema del DM.",
+ "propiedades": "Versatilidad: Puede fusionarse con casi cualquier material. Usos: Alquimia, joyería, herrería y diversas producciones. Posibles bonificaciones: aumento del Daño de Viento o aumento de la Defensa de Viento; la magnitud del bono depende del tipo de objeto, la receta y el sistema de fabricación.",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "Viento",
+ "usos": "1 (en fabricación)",
+ "recuperacion": "No aplica",
+ "consumible": null,
+ "info": [
+  "Es un recurso de rareza Superior (5) y de Rango C.",
+  "Su versatilidad permite utilizarlo en numerosas recetas.",
+  "La bonificación elemental depende del objeto fabricado.",
+  "La aparición del Espíritu Demoníaco tiene una probabilidad independiente del 10%.",
+  "El espíritu queda vinculado al objeto donde se utilizó el cristal.",
+  "Producción: Cristal Verde de Cristalorath + Material(es) de fabricación → Objeto con bono de Viento."
+ ],
+ "_art": [
+  12,
+  48,
+  450,
+  385
+ ]
+}

@@ -1,0 +1,58 @@
+{
+  "nombre": "Micelunara",
+  "apodo": "La Medusa del Micelio",
+  "tipo": "Entidad",
+  "nivel": 1,
+  "raza": "Micelio Medusoide",
+  "descripcion": "Entidad fúngica flotante con forma de medusa, cubierta por un tejido micelial bioluminiscente. Su cuerpo gelatinoso y sus tentáculos liberan esporas capaces de infectar y alterar a otros organismos, propagando el micelio. Pueden ser pasivas, pero se vuelven agresivas al sentirse amenazadas o ante invasiones en su territorio.",
+  "peligrosidad": 4,
+  "clasificacion": "Amenazante",
+  "clasificacion_desc": "Riesgo relevante por su capacidad mágica e infecciosa.",
+  "amenaza": { "hostilidad": 1, "fisica": 0, "magica": 4, "mental": 0, "biologica": 3, "radiologica": 0, "anomala": 0, "ambiental": 0, "espacial": 0, "temporal": 0, "social": 0, "parasitaria": 0 },
+  "fisico": {
+    "tamano": "Pequeño / Mediano",
+    "altura": "≈ 30 – 50 cm",
+    "longitud": "≈ 30 – 50 cm (cuerpo y tentáculos variables)",
+    "anchura": "≈ 30 – 50 cm",
+    "peso": "≈ 0.8 – 2.5 kg (extremadamente ligera)",
+    "apariencia": "Forma de medusa fúngica, con cúpula gelatinosa y múltiples tentáculos miceliales. Su color principal es rosa, aunque existen variantes de otros colores."
+  },
+  "stats": { "FUE": 15, "CON": 160, "AGI": 16, "DES": 14, "INT": 122, "SAB": 88, "CAR": 72 },
+  "habilidades": [
+    { "nombre": "Esporas infectantes", "tipo": "magico", "pa": 2, "mana": 6, "energia": 0, "dano_base": "1d8", "dificultad": 0, "golpes": 1, "desde": "cualquiera", "alcanza": "ambas", "lado": "enemigo", "objetivo": "uno", "elemento": "Hongo", "descripcion": "Sugerido a partir del comportamiento; revisar." },
+    { "nombre": "Nube de micelio", "tipo": "magico", "pa": 2, "mana": 8, "energia": 0, "dano_base": "1d6", "dificultad": 0, "golpes": 1, "desde": "cualquiera", "alcanza": "ambas", "lado": "enemigo", "objetivo": "fila", "elemento": "Hongo", "descripcion": "Sugerido a partir del comportamiento; revisar." }
+  ],
+  "resistencias": ["20% de reducción al daño mágico."],
+  "debilidades": ["Fuego"],
+  "inmunidades": [],
+  "efectos_especiales": ["Puede liberar esporas que infectan a sus objetivos (efectos de Hongo/Párasito, a definir en sus habilidades)."],
+  "comportamiento": {
+    "temperamento": "Pasivo / agresivo.",
+    "hacia_humanos": "Generalmente indiferente, pero se vuelve agresiva si es provocada, atacada o se invade su territorio.",
+    "hacia_criaturas": "Territorial.",
+    "inteligencia": "Muy alta.",
+    "en_combate": "Utiliza magia de hongos, liberando esporas infectantes, nubes de micelio y efectos de contaminación.",
+    "fuera_combate": "Flota por su territorio, liberando esporas y expandiendo su micelio."
+  },
+  "domesticacion": { "domesticabilidad": 4, "montura": 0, "observaciones": "Puede establescer un vínculo limitado con exploradores experimentados, aunque su naturaleza territorial dificulta el proceso." },
+  "habitat": {
+    "habitat": "Niveles cavernosos (principalmente Nivel 8).",
+    "distribucion": "Común.",
+    "frecuencia": "Frecuente.",
+    "organizacion": "Grupos de 6 a 10 individuos.",
+    "actividad": "Constante."
+  },
+  "loot": [
+    { "objeto": "Polvo de Micelunara", "rareza": "Excepcional", "cantidad": 1, "probabilidad": 100 },
+    { "objeto": "Espada de Micelunara", "rareza": "Extraordinario", "cantidad": 1, "probabilidad": 15 },
+    { "objeto": "Cubo de gelatina de Micelunara", "rareza": "Extraordinario", "cantidad": 1, "probabilidad": 1 }
+  ],
+  "notas_dm": [
+    "Promedio de nivel de la especie: 1 – 50.",
+    "Ganancia de estadísticas por nivel: +20 a +40 puntos (por nivel).",
+    "Utiliza magia de tipo Hongo, con efecto de infección y contaminación.",
+    "Suele habitar sistemas de cuevas con alta presencia de humedad y micelio.",
+    "Presenta variantes de color (rosa, azul, verde, púrpura, etc.) con ligeras diferencias en sus efectos."
+  ],
+  "_art": [6, 41, 356, 290]
+}

@@ -1,0 +1,25 @@
+{ "kind": "objeto", "_art": [10, 45, 482, 690],
+  "nombre": "Carta en Blanca", "identificador": "IU-COM-0000",
+  "descripcion": "Una carta sin forma definida. Su contenido [texto corrupto/ilegible: ???].",
+  "tipo": "Carta", "subtipo": "Desconocida", "clasificacion": "???",
+  "slot": "", "rareza": "Común", "rango": "EX", "estado": "Anómalo. [DATOS CORROMPIDOS]",
+  "origen": "Origen: Desconocido. Nivel: ???", "obtencion": "",
+  "dano_base": "", "tipo_dano": "", "critico": "", "peso": "",
+  "coste": { "pa": 0, "pm": 0, "mana": 0, "energia": 0 },
+  "desde": "vanguardia", "alcanza": "vanguardia", "lado": "enemigo", "objetivo": "uno",
+  "efecto_base": "???",
+  "efectos_secundarios": "???",
+  "propiedades": "Ítem Anómalo / Sin Clasificar. Objeto sin clasificar (datos insuficientes). Bonificaciones: ???. Funcionamiento: efecto desconocido; su activación produce un resultado impredecible; la información de la carta no puede ser leída ni analizada por medios convencionales; se consume al utilizarla.",
+  "bonificaciones": [], "habilidades": [], "efectos": [], "pasivas": [],
+  "elemento": "???",
+  "usos": "1 (único uso).", "recuperacion": "No aplica.",
+  "consumible": null,
+  "info": [
+    "Una carta completamente blanca, sin símbolos ni texto legible.",
+    "Presenta constantes fallos visuales y distorsiones (Glitch).",
+    "Su origen, propósito y funcionamiento son desconocidos.",
+    "Se recomienda su uso bajo responsabilidad.",
+    "Se consume al utilizarla (efecto a criterio del DM; no restaura nada conocido, por eso consumible = null)."
+  ],
+  "receta": null
+}

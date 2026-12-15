@@ -1,0 +1,51 @@
+{
+ "nombre": "Cristal Rojo de Cristalorath",
+ "identificador": "RS-SUP-0418",
+ "descripcion": "Un cristal de tonalidad roja intensa, extraído del Cristalorath. Posee una estructura estable y versátil que puede fusionarse con una gran variedad de materiales. Es capaz de otorgar bonificaciones al daño o a la defensa del atributo Fuego, convirtiéndose en un recurso muy cotizado en la alquimia, joyería, herrería y otras áreas de producción.",
+ "tipo": "Material",
+ "subtipo": "Producción / Cristal elemental (Fuego)",
+ "clasificacion": "Componente de infusión",
+ "slot": "",
+ "rareza": "Superior",
+ "rango": "C",
+ "estado": "Estable",
+ "origen": "Cristalorath",
+ "obtencion": "Loot de entidad. Probabilidad: 1%.",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Otorga un bono al Daño de Fuego o a la Defensa de Fuego.",
+ "efectos_secundarios": "Propiedad especial: 10% de probabilidad de generar un Espíritu Demoníaco de Fuego vinculado al ítem creado. Al utilizar el cristal en una producción, existe un 10% de probabilidad de que se genere un Espíritu Demoníaco de Fuego, el cual queda vinculado al objeto creado: puede manifestarse para asistir al portador en momentos de alto peligro; sus formas de ayuda pueden incluir apoyo ofensivo, protección temporal o potenciación de fuego; su poder y duración están sujetos al sistema del DM.",
+ "propiedades": "Versatilidad: Puede fusionarse con casi cualquier material. Usos: Alquimia, joyería, herrería y diversas producciones. Posibles bonificaciones: aumento del Daño de Fuego o aumento de la Defensa de Fuego; la magnitud del bono depende del tipo de objeto, la receta y el sistema de fabricación.",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "Fuego",
+ "usos": "1 (en fabricación)",
+ "recuperacion": "No aplica",
+ "consumible": null,
+ "info": [
+  "Es un material de rareza Superior (5) y de Rango C.",
+  "Su principal valor radica en su versatilidad y en la posibilidad de generar un espíritu vinculado.",
+  "Es altamente cotizado por alquimistas, joyeros, herreros y productores en general.",
+  "Se utiliza para otorgar propiedades del atributo Fuego en una amplia variedad de objetos.",
+  "La aparición del Espíritu Demoníaco de Fuego (10%) se determina al completar la fabricación.",
+  "Producción: Cristal Rojo de Cristalorath + Material(es) de fabricación → Objeto con bono de Fuego."
+ ],
+ "_art": [
+  12,
+  48,
+  445,
+  378
+ ]
+}

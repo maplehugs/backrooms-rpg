@@ -1,0 +1,53 @@
+{
+ "player": "Diana",
+ "name": "Shiro Lin",
+ "nivel": 0,
+ "xp": 15,
+ "xpMax": 100,
+ "raza": "Buki",
+ "clases": "",
+ "raiz": "Arcoiris (Joyeria, Armamento, Invocación, Tierra, Agua, Oscuridad)",
+ "faccion": "",
+ "stats": {
+  "FUE": 7,
+  "CON": 10,
+  "AGI": 6,
+  "DES": 8,
+  "INT": 14,
+  "SAB": 13,
+  "CAR": 12
+ },
+ "bonos": [
+  {
+   "src": "Raza Buki",
+   "stat": "FUE",
+   "val": 2
+  },
+  {
+   "src": "Raza Buki",
+   "stat": "AGI",
+   "val": 2
+  },
+  {
+   "src": "Raza Buki",
+   "stat": "DES",
+   "val": 3
+  },
+  {
+   "src": "Raza Buki",
+   "stat": "INT",
+   "val": 1
+  }
+ ],
+ "cur": {
+  "pv": 45,
+  "pma": 81,
+  "pe": 54
+ },
+ "dinero": 0,
+ "desc": "Altura: 1.53 cm · Peso: 45 Kg",
+ "rasgos": "",
+ "estados": "",
+ "aliados": "",
+ "notas": "Raza (tirada): 33\nObjetos: x15, x15, x15 (nombres de los objetos no vienen en el texto exportado)\nFragmentos: x2"
+}

@@ -1,0 +1,48 @@
+{
+ "player": "Datos",
+ "name": "Blue the Star",
+ "nivel": 0,
+ "xp": 0,
+ "xpMax": 100,
+ "raza": "Rakun",
+ "clases": "",
+ "raiz": "Primordial (Agua)",
+ "faccion": "",
+ "stats": {
+  "FUE": 13,
+  "CON": 12,
+  "AGI": 10,
+  "DES": 8,
+  "INT": 11,
+  "SAB": 9,
+  "CAR": 5
+ },
+ "bonos": [
+  {
+   "src": "Raza Rakun",
+   "stat": "CON",
+   "val": 2
+  },
+  {
+   "src": "Raza Rakun",
+   "stat": "DES",
+   "val": 3
+  },
+  {
+   "src": "Raza Rakun",
+   "stat": "INT",
+   "val": 3
+  }
+ ],
+ "cur": {
+  "pv": 88,
+  "pma": 70,
+  "pe": 68
+ },
+ "dinero": 0,
+ "desc": "Altura: 166 cm · Peso: 106.k",
+ "rasgos": "",
+ "estados": "",
+ "aliados": "",
+ "notas": "Raza (tirada): 25\nObjetos: x15, x15, x15 (nombres de los objetos no vienen en el texto exportado)"
+}

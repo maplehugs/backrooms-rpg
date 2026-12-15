@@ -1,0 +1,32 @@
+{
+ "player": "Yan",
+ "name": "Yanj",
+ "nivel": 0,
+ "xp": 0,
+ "xpMax": 100,
+ "raza": "",
+ "clases": "",
+ "raiz": "Dual (Fuego, Alquimia)",
+ "faccion": "",
+ "stats": {
+  "FUE": 6,
+  "CON": 8,
+  "AGI": 10,
+  "DES": 10,
+  "INT": 11,
+  "SAB": 13,
+  "CAR": 13
+ },
+ "bonos": [],
+ "cur": {
+  "pv": 56,
+  "pma": 69,
+  "pe": 56
+ },
+ "dinero": 10000,
+ "desc": "Altura: 1.77 cm · Peso: 74 kg",
+ "rasgos": "",
+ "estados": "",
+ "aliados": "",
+ "notas": "Raza (tirada): 39 (sin nombre de raza)\nDinero: 1x Moneda de Oro"
+}

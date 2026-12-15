@@ -1,0 +1,19 @@
+{ "kind": "habilidad", "_art": [0, 45, 590, 655],
+  "nombre": "Inmunidad Biomecánica", "tipo": "efecto", "rareza": "Técnicas", "rango": "4",
+  "pa": 0, "pm": 0, "mana": 0, "energia": 0,
+  "dano_base": "", "dificultad": 0, "golpes": 1,
+  "desde": "cualquiera", "alcanza": "ambas", "lado": "yo", "objetivo": "uno",
+  "elemento": "",
+  "descripcion": "RAC-EXMACHINA-PAS-001. Raza: Ex-Machina. Racial / Pasiva / Inmunidad. Defensiva / Inmunidades múltiples. La estructura biomecánica de los Ex-Machina les permite prescindir de varios procesos biológicos convencionales. Al no depender completamente de un organismo humano, su cuerpo es inmune a determinadas alteraciones biológicas que normalmente afectarían a otras razas. Sus componentes mecánicos, sistemas internos y estructura artificial les permiten resistir hemorragias, toxinas y enfermedades convencionales sin necesidad de recurrir a procesos de recuperación orgánicos. Inmunidad al sangrado: no puede sufrir hemorragias convencionales. Inmunidad al veneno: las toxinas y sustancias venenosas convencionales no producen efectos. Inmunidad a enfermedades: no puede contraer enfermedades infecciosas convencionales (bacterianas y virales). Límite de rango: estas tres inmunidades funcionan contra efectos provocados por habilidades de rango 4 o inferior; las habilidades de rango superior pueden superar estas protecciones y afectarlo normalmente, según sus efectos.",
+  "efectos": [],
+  "pasiva": true,
+  "pasivas": [
+    { "nombre": "Inmunidad Biomecánica", "descripcion": "Inmune a sangrado, veneno y enfermedades (bacterianas y virales) provocados por habilidades de rango 4 o inferior.",
+      "mods": {}, "mult": {},
+      "efectos": [
+        { "cuando": "inicio_turno", "a": "yo", "hacer": [ { "quitar_estado": "Sangrado" }, { "quitar_estado": "Veneno" }, { "quitar_estado": "Enfermedad" } ] }
+      ] }
+  ],
+  "invoca": "", "cantidad": 1,
+  "notas": "Aproximación: al inicio de turno se quitan los estados Sangrado, Veneno y Enfermedad (el motor no tiene inmunidad real ni filtra por rango; estados con otro nombre, p. ej. 'Sangrado Explosivo', no se quitan solos). Las inmunidades solo aplican contra efectos de habilidades de rango 4 o inferior; las de rango superior al rango racial del Ex-Machina las superan. La inmunidad al sangrado no evita el daño físico producido por heridas; únicamente impide que se aplique el estado de sangrado convencional. La inmunidad al veneno no es universal a cualquier sustancia o efecto químico, solo a los venenos convencionales. La inmunidad a enfermedades cubre enfermedades infecciosas convencionales, incluyendo las de origen bacteriano y viral. Activación: pasiva racial / automática. Objetivo: el propio Ex-Machina; área y alcance: personal; duración: permanente. Sin costes; reutilización, límite y recuperación de usos: no aplica. Efectos secundarios y afinidad: no aplica."
+}

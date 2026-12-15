@@ -1,0 +1,64 @@
+{
+  "nombre": "Cristalorath",
+  "apodo": "El Pelufractal de las Cavernas",
+  "tipo": "Entidad / Cristalino",
+  "nivel": 1,
+  "raza": "Cristalino Abisal",
+  "descripcion": "Enorme entidad de aspecto esférico, cubierta de un pelaje blanco y suave, salpicada por múltiples cristales de diversos colores (rojo, azul, verde, café, negro y blanco) que emergen de su cuerpo. Posee un único ojo de mirada vacía y una gran boca circular en su abdomen, repleta de dientes filosos, de la cual emergen tres tentáculos. Se desplaza con múltiples patas óseas de estructura arácnida y tentacular. A pesar de su apariencia adorable, su naturaleza es profundamente anómala.",
+  "peligrosidad": 4,
+  "clasificacion": "Amenazante",
+  "clasificacion_desc": "Representa un riesgo relevante por su poder mágico y naturaleza anómala.",
+  "amenaza": { "hostilidad": 2, "fisica": 2, "magica": 4, "mental": 1, "biologica": 0, "radiologica": 0, "anomala": 0, "ambiental": 0, "espacial": 0, "temporal": 0, "social": 0, "parasitaria": 0 },
+  "fisico": {
+    "tamano": "Grande",
+    "altura": "≈ 3.0 m",
+    "longitud": "≈ 3.0 m",
+    "anchura": "≈ 3.0 m",
+    "peso": "≈ 1,200 – 2,000 kg",
+    "apariencia": "Masa esférica peluda y viscosa de gran tamaño, con un solo ojo, cristales multicolores, múltiples patas óseas tentaculares y una gran boca abdominal con tres tentáculos."
+  },
+  "stats": { "FUE": 45, "CON": 67, "AGI": 33, "DES": 24, "INT": 102, "SAB": 88, "CAR": 92 },
+  "habilidades": [
+    { "nombre": "Rayo cristalino", "tipo": "magico", "pa": 2, "mana": 6, "energia": 0, "dano_base": "1d8", "dificultad": 0, "golpes": 1, "desde": "cualquiera", "alcanza": "ambas", "lado": "enemigo", "objetivo": "uno", "elemento": "Rayos", "descripcion": "Sugerido a partir del comportamiento; revisar." },
+    { "nombre": "Bruma acuática", "tipo": "magico", "pa": 2, "mana": 5, "energia": 0, "dano_base": "1d6", "dificultad": 0, "golpes": 1, "desde": "cualquiera", "alcanza": "ambas", "lado": "enemigo", "objetivo": "fila", "elemento": "Agua", "descripcion": "Sugerido a partir del comportamiento; revisar." }
+  ],
+  "resistencias": ["20% de reducción al daño de Electricidad.", "20% de reducción al daño de Agua.", "20% de reducción al daño de Viento."],
+  "debilidades": ["Fuego"],
+  "inmunidades": [],
+  "efectos_especiales": ["Bono pasivo de recursos: +60% a Vida, Mana y Energía (ya aplicado en la ficha)."],
+  "comportamiento": {
+    "temperamento": "Pasivo.",
+    "hacia_humanos": "Neutral. Generalmente los ignora.",
+    "hacia_criaturas": "Indiferente, salvo que sea provocado.",
+    "inteligencia": "Muy alta.",
+    "en_combate": "Usa magia elemental de Rayos, Agua y Bruma. Puede responder si es atacado o si su entorno es alterado.",
+    "fuera_combate": "Deambula lentamente por las cavernas, emitiendo esporas y energía cristalina."
+  },
+  "domesticacion": { "domesticabilidad": 5, "montura": 6, "observaciones": "Puede ser domado con paciencia y recursos adecuados. Su gran tamaño permite utilizarlo como montura, aunque requiere un vínculo estable y un entorno amplio." },
+  "habitat": {
+    "habitat": "Nivel 8 – Sistema de Cuevas, y niveles cavernosos amplios.",
+    "distribucion": "Poco común.",
+    "frecuencia": "Ocasional.",
+    "organizacion": "Grupos no definidos (1 – 3, raramente más).",
+    "actividad": "Constante."
+  },
+  "loot": [
+    { "objeto": "Tentáculo de Cristalorath", "rareza": "Raro", "cantidad": 1, "probabilidad": 100 },
+    { "objeto": "Cristal rojo de Cristalorath", "rareza": "Superior", "cantidad": 1, "probabilidad": 1 },
+    { "objeto": "Cristal azul de Cristalorath", "rareza": "Superior", "cantidad": 1, "probabilidad": 1 },
+    { "objeto": "Cristal verde de Cristalorath", "rareza": "Superior", "cantidad": 1, "probabilidad": 1 },
+    { "objeto": "Cristal café de Cristalorath", "rareza": "Superior", "cantidad": 1, "probabilidad": 1 },
+    { "objeto": "Cristal blanco de Cristalorath", "rareza": "Superior", "cantidad": 1, "probabilidad": 1 },
+    { "objeto": "Cristal negro de Cristalorath", "rareza": "Superior", "cantidad": 1, "probabilidad": 1 }
+  ],
+  "notas_dm": [
+    "Promedio de nivel de la especie: 1 – 50.",
+    "Ganancia de estadísticas por nivel: +20 puntos de estadística (promedio).",
+    "Utiliza magia elemental de Rayos, Agua y Bruma.",
+    "Criatura de naturaleza pacífica, pero no debe subestimarse por su gran poder mágico.",
+    "Puede ser domesticada (5/10) y utilizada como montura (6/10) con el equipo y condiciones adecuadas.",
+    "Se le considera una entidad cristalino-fúngica de alta presencia anómala en el Nivel 8 y sistemas de cuevas."
+  ],
+  "_art": [6, 41, 355, 283],
+  "_recursos_mult": 1.6
+}

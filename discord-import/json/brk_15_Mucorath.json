@@ -1,0 +1,49 @@
+{
+ "nombre": "Piel de Mucorath",
+ "identificador": "RS-EXT-0412",
+ "descripcion": "Tejido orgánico obtenido del Mucorath. A pesar de sus tonos morados pálidos y su apariencia fúngica, es un material notablemente elástico, resistente y estable. Sus propiedades únicas la convierten en un recurso de alto valor tanto en la fabricación de armaduras como en el desarrollo de ropa médica especializada.",
+ "tipo": "Material",
+ "subtipo": "Producción",
+ "clasificacion": "Componente de armadura / Textil especial",
+ "slot": "",
+ "rareza": "Extraordinario",
+ "rango": "C",
+ "estado": "Estable",
+ "origen": "Mucorath",
+ "obtencion": "Loot de entidad. Frecuencia: Definida por el bestiario (según tabla de loot de Mucorath)",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Otorga bonificaciones elevadas a la defensa del ítem fabricado.",
+ "efectos_secundarios": "Resistencia: +20% de resistencia a efectos de tipo Hongo y Parasitario. Propiedad especial: Propiedades antibacterianas, ideales para ropa médica y equipos de laboratorio.",
+ "propiedades": "Alias: \"Membrana Abisal\". Material de Producción (Armaduras / Medicina). Usos: Fabricación de armaduras, ropa de protección y vestimenta médica especializada. Material de producción / Componente de armadura / Textil médico. Funcionamiento (fabricación): Piel de Mucorath + Materiales de fabricación = ítem con bonificación elevada a la defensa y +20% Resistencia a Hongos y Parasitario.",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "1 (en fabricación)",
+ "recuperacion": "No aplica",
+ "consumible": null,
+ "info": [
+  "Ítem de producción de un solo uso, consumido durante la fabricación.",
+  "Aporta un aumento considerable a la defensa del objeto resultante (la cantidad exacta depende del sistema de fabricación del DM).",
+  "Otorga un 20% de resistencia a efectos de tipo Hongo y Parasitario.",
+  "Muy solicitado en laboratorios, hospitales y áreas médicas por sus propiedades antibacterianas."
+ ],
+ "_art": [
+  16,
+  48,
+  444,
+  372
+ ]
+}

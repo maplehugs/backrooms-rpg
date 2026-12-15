@@ -1,0 +1,51 @@
+{
+ "nombre": "Hilo de Pudercerdo",
+ "identificador": "RS-RAR-0234",
+ "descripcion": "Un hilo orgánico obtenido del interior del Pudercerdo. De textura rugosa y gran elasticidad, es un material muy apreciado en la fabricación de ropa interior para armaduras, ya que se adapta con facilidad a distintas complexiones y tamaños, mejorando la comodidad del usuario.",
+ "tipo": "Material",
+ "subtipo": "Producción / Componente textil",
+ "clasificacion": "Textil especial (Ajustable)",
+ "slot": "",
+ "rareza": "Raro",
+ "rango": "C",
+ "estado": "Estable",
+ "origen": "Pudercerdo",
+ "obtencion": "Recolección interna (del interior del monstruo). Probabilidad: Baja (no siempre).",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Otorga la propiedad de ajuste universal a la armadura fabricada.",
+ "efectos_secundarios": "Beneficio: Incrementa la comodidad del usuario, reduciendo molestias y roces.",
+ "propiedades": "Propiedad clave: Alta elasticidad y adaptabilidad. Característica: Textura rugosa, resistente y duradera.",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "1 (en fabricación)",
+ "recuperacion": "No aplica",
+ "consumible": null,
+ "info": [
+  "Ítem poco común que puede encontrarse al examinar el interior de un Pudercerdo.",
+  "No siempre está presente, por lo que requiere una recolección directa.",
+  "Se utiliza en la fabricación del forro o ropa interior de las armaduras.",
+  "Transfiere la propiedad de ajuste universal al objeto final.",
+  "Mejora significativamente la comodidad y el uso prolongado de la armadura.",
+  "Fabricación: Hilo de Pudercerdo + Forro / Ropa interior de armadura → Armadura con ajuste universal. Propiedad otorgada (Ajuste Universal): la armadura se adapta a casi cualquier tamaño y complexión, brindando mayor comodidad y estabilidad al usuario."
+ ],
+ "_art": [
+  12,
+  52,
+  450,
+  385
+ ]
+}

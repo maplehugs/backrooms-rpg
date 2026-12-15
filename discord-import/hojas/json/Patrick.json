@@ -1,0 +1,68 @@
+{
+ "player": "Patrick",
+ "name": "Vincere",
+ "nivel": 0,
+ "xp": 0,
+ "xpMax": 100,
+ "raza": "Ex-Machina",
+ "clases": "",
+ "raiz": "Primordial (Artillería)",
+ "faccion": "",
+ "stats": {
+  "FUE": 11,
+  "CON": 13,
+  "AGI": 9,
+  "DES": 10,
+  "INT": 15,
+  "SAB": 13,
+  "CAR": 9
+ },
+ "bonos": [
+  {
+   "src": "Raza Ex-Machina",
+   "stat": "FUE",
+   "val": 1
+  },
+  {
+   "src": "Raza Ex-Machina",
+   "stat": "CON",
+   "val": 1
+  },
+  {
+   "src": "Raza Ex-Machina",
+   "stat": "AGI",
+   "val": 1
+  },
+  {
+   "src": "Raza Ex-Machina",
+   "stat": "DES",
+   "val": 1
+  },
+  {
+   "src": "Raza Ex-Machina",
+   "stat": "INT",
+   "val": 2
+  },
+  {
+   "src": "Raza Ex-Machina",
+   "stat": "SAB",
+   "val": 1
+  },
+  {
+   "src": "Raza Ex-Machina",
+   "stat": "CAR",
+   "val": 1
+  }
+ ],
+ "cur": {
+  "pv": 86,
+  "pma": 89,
+  "pe": 68
+ },
+ "dinero": 0,
+ "desc": "Altura: 1.80 cm · Peso: 75 kg",
+ "rasgos": "Debilidad: No puede curarse por medios convencionales.\nVentaja: No necesita alimentarse ni dormir.\nNota: Afinidad con elemento espejo.",
+ "estados": "",
+ "aliados": "",
+ "notas": "Raza (tirada): 20\nObjetos: x15, x15, x15, x1 (nombres de los objetos no vienen en el texto exportado)"
+}

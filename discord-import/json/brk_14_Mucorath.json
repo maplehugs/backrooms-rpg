@@ -1,0 +1,58 @@
+{
+  "nombre": "Mucorath",
+  "apodo": "El Mucor del Abismo",
+  "tipo": "Entidad / Hongo",
+  "nivel": 1,
+  "raza": "Micelia Abisal",
+  "descripcion": "Entidad fúngica de gran tamaño y naturaleza anómala. Se trata de una masa viscosa y flotante de color grisáceo, con un único ojo central y múltiples dientes que levitan a su alrededor. Su cuerpo está surcado por venas rojas brillantes y exuda una viscosidad sumamente incómoda y corrosiva. Es una criatura sumamente agresiva y territorial.",
+  "peligrosidad": 6,
+  "clasificacion": "Depredador",
+  "clasificacion_desc": "Representa una amenaza considerable para exploradores sin preparación.",
+  "amenaza": { "hostilidad": 6, "fisica": 2, "magica": 4, "mental": 3, "biologica": 0, "radiologica": 0, "anomala": 0, "ambiental": 0, "espacial": 0, "temporal": 0, "social": 0, "parasitaria": 3 },
+  "fisico": {
+    "tamano": "Grande",
+    "altura": "≈ 3.0 m",
+    "longitud": "≈ 3.0 m",
+    "anchura": "≈ 3.0 m",
+    "peso": "≈ 800 – 1,200 kg (masa viscosa variable)",
+    "apariencia": "Masa viscosa grisácea con un gran ojo, múltiples dientes flotantes, venas rojas brillantes y pinchos levitantes. De textura fúngica y extremadamente húmeda."
+  },
+  "stats": { "FUE": 18, "CON": 77, "AGI": 27, "DES": 10, "INT": 46, "SAB": 38, "CAR": 27 },
+  "habilidades": [
+    { "nombre": "Descarga de esporas", "tipo": "magico", "pa": 2, "mana": 6, "energia": 0, "dano_base": "1d8", "dificultad": 0, "golpes": 1, "desde": "cualquiera", "alcanza": "ambas", "lado": "enemigo", "objetivo": "fila", "elemento": "Hongo", "descripcion": "Sugerido a partir del comportamiento; revisar." },
+    { "nombre": "Dientes flotantes", "tipo": "fisico", "pa": 1, "mana": 0, "energia": 3, "dano_base": "1d6", "dificultad": 0, "golpes": 1, "desde": "vanguardia", "alcanza": "vanguardia", "lado": "enemigo", "objetivo": "uno", "elemento": "", "descripcion": "Sugerido a partir del comportamiento; revisar." }
+  ],
+  "resistencias": [],
+  "debilidades": ["Fuego"],
+  "inmunidades": [],
+  "efectos_especiales": ["Puede liberar esporas y utilizar habilidades de naturaleza fúngica y mental."],
+  "comportamiento": {
+    "temperamento": "Extremadamente agresivo.",
+    "hacia_humanos": "Hostil. Ataca al detectar presencia.",
+    "hacia_criaturas": "Hostil y territorial.",
+    "inteligencia": "Alta. Utiliza tácticas, ataques mágicos y efectos de contaminación fúngica.",
+    "en_combate": "Ataca con descargas de esporas, su masa viscosa, dientes flotantes y magia de carácter fúngico/mental.",
+    "fuera_combate": "Flota por el sistema de cuevas, liberando esporas y expandiendo su micelio en el entorno."
+  },
+  "domesticacion": { "domesticabilidad": 1, "montura": 1, "observaciones": "Extremadamente difícil de someter. Su naturaleza agresiva, parasitaria y fúngica lo hace poco viable como compañero o montura." },
+  "habitat": {
+    "habitat": "Nivel 8 – Sistema de cuevas (principal), y niveles con ecosistemas fúngicos o subterráneos.",
+    "distribucion": "Común en el Nivel 8.",
+    "frecuencia": "Frecuente.",
+    "organizacion": "Solitaria.",
+    "actividad": "Constante."
+  },
+  "loot": [
+    { "objeto": "Piel de Mucorath", "rareza": "Extraordinario", "cantidad": 1, "probabilidad": 100 },
+    { "objeto": "Núcleo de Mucorath", "rareza": "Superior", "cantidad": 1, "probabilidad": 1 }
+  ],
+  "notas_dm": [
+    "Promedio de nivel de la especie: 1 – 50.",
+    "Ganancia de estadísticas por nivel: +39 puntos de estadística (promedio).",
+    "Posee afinidad natural con el elemento Hongo y capacidades mágicas relacionadas (incluyendo efectos mentales y parasitarios).",
+    "Suelen ser el principal depredador del sistema de cuevas del Nivel 8.",
+    "Puede contaminar el entorno con esporas, generando zonas de riesgo prolongado."
+  ],
+  "_art": [6, 41, 353, 290],
+  "_recursos_mult": 2
+}

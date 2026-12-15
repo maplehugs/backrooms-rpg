@@ -1,0 +1,48 @@
+{
+ "player": "kitsu",
+ "name": "Kitzuri Devil",
+ "nivel": 0,
+ "xp": 0,
+ "xpMax": 100,
+ "raza": "Fukurō",
+ "clases": "",
+ "raiz": "Primordial (Electricidad)",
+ "faccion": "",
+ "stats": {
+  "FUE": 6,
+  "CON": 7,
+  "AGI": 10,
+  "DES": 8,
+  "INT": 14,
+  "SAB": 11,
+  "CAR": 10
+ },
+ "bonos": [
+  {
+   "src": "Raza Fukurō",
+   "stat": "AGI",
+   "val": 2
+  },
+  {
+   "src": "Raza Fukurō",
+   "stat": "INT",
+   "val": 3
+  },
+  {
+   "src": "Raza Fukurō",
+   "stat": "SAB",
+   "val": 3
+  }
+ ],
+ "cur": {
+  "pv": 53,
+  "pma": 89,
+  "pe": 60
+ },
+ "dinero": 0,
+ "desc": "Altura: 1.63cm · Peso: 67.5",
+ "rasgos": "Debilidad: Daños en las alas: las lesiones importantes pueden perjudicar temporalmente su capacidad de vuelo.\nDebilidad: Envergadura: sus alas pueden dificultar determinados movimientos en espacios reducidos.\nDebilidad: Sensibilidad lumínica: las luces extremadamente intensas pueden dificultar temporalmente su percepción visual.\nVentaja: Capacidad natural para volar.\nVentaja: Excelente visión en condiciones de poca iluminación.\nVentaja: Audición desarrollada que facilita la localización de sonidos.\nVentaja: Facilidad para realizar desplazamientos aéreos silenciosos.\nVentaja: Buena percepción de movimientos y alteraciones en el entorno.\nAfinidad: Viento y Oscuridad.",
+ "estados": "",
+ "aliados": "",
+ "notas": "Raza (tirada): 46\nObjetos: x15, x15, x15 (nombres de los objetos no vienen en el texto exportado)"
+}

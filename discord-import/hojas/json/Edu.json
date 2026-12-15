@@ -1,0 +1,32 @@
+{
+ "player": "Edu",
+ "name": "Richard",
+ "nivel": 0,
+ "xp": 0,
+ "xpMax": 100,
+ "raza": "",
+ "clases": "",
+ "raiz": "Primordial (Madera)",
+ "faccion": "",
+ "stats": {
+  "FUE": 7,
+  "CON": 9,
+  "AGI": 13,
+  "DES": 9,
+  "INT": 13,
+  "SAB": 11,
+  "CAR": 10
+ },
+ "bonos": [],
+ "cur": {
+  "pv": 61,
+  "pma": 71,
+  "pe": 67
+ },
+ "dinero": 10000,
+ "desc": "Altura: 197cm · Peso: 80kg",
+ "rasgos": "",
+ "estados": "",
+ "aliados": "",
+ "notas": "Nombre en la hoja: \"Richard (Edu)Nombre oculto\"\nRaza (tirada): 22 (sin nombre de raza)\nDinero: 1x Moneda de Oro"
+}

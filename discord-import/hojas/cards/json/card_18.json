@@ -1,0 +1,25 @@
+{ "kind": "objeto", "_art": [12, 44, 478, 650],
+  "nombre": "Carta del Tarot XVII", "identificador": "IU-MIT-017",
+  "descripcion": "La Estrella — Esperanza. Una carta del tarot proveniente de un nivel enigmático y desconocido. Representa \"La Estrella\", arcano de la esperanza, la guía y la renovación. Al ser utilizada, libera una luz estelar que restaura por completo la vitalidad, la energía mágica y las reservas de energía de todos los aliados cercanos.",
+  "tipo": "Consumible", "subtipo": "Carta de Tarot", "clasificacion": "Ítem de restauración masiva",
+  "slot": "", "rareza": "Mítico", "rango": "?", "estado": "Anómalo (propiedades no completamente comprendidas).",
+  "origen": "Origen: Desconocido. Nivel: Enigmático (no registrado).", "obtencion": "Desconocida.",
+  "dano_base": "", "tipo_dano": "", "critico": "", "peso": "",
+  "coste": { "pa": 0, "pm": 0, "mana": 0, "energia": 0 },
+  "desde": "cualquiera", "alcanza": "ambas", "lado": "aliado", "objetivo": "todos",
+  "efecto_base": "Restaura el 100% de la vida, el maná y la energía de todos los aliados (incluido el usuario) en 5 bloques a la redonda.",
+  "efectos_secundarios": "",
+  "propiedades": "Área de efecto: circular, radio 5 bloques. Afecta: aliados (incluido el usuario). Ítem Especial / Tarot.",
+  "bonificaciones": [], "habilidades": [], "efectos": [], "pasivas": [], "elemento": "",
+  "usos": "3 usos totales, luego desaparece", "recuperacion": "No aplica.",
+  "consumible": { "pv": 9999, "mana": 9999, "energia": 9999 },
+  "info": [
+    "Al tercer uso, la carta se desintegra y desaparece.",
+    "Su origen y método de obtención son desconocidos.",
+    "Se considera un ítem de alto valor por su capacidad de restauración total y en área.",
+    "Su naturaleza anómala indica que puede estar relacionada con otros arcanos o propiedades no registradas.",
+    "«Aún en la oscuridad más profunda, siempre queda una estrella que guía el camino.»",
+    "Nota de importación: consumible 9999 representa \"restaura el 100%\"; el área (todos los aliados) y los 3 usos no los aplica el motor automáticamente."
+  ],
+  "receta": null
+}

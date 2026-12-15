@@ -1,0 +1,55 @@
+{
+ "nombre": "Escudo de Plástico",
+ "identificador": "EQ-RAR-0349",
+ "descripcion": "Un escudo pequeño y compacto fabricado a partir de la tapa de una impresora de oficina. Aunque su apariencia es simple, su estructura de plástico reforzado le otorga una defensa decente y una superficie capaz de desviar ciertos ataques a distancia, tanto físicos como mágicos.",
+ "tipo": "Escudo",
+ "subtipo": "Contraataque",
+ "clasificacion": "Equipo / Escudo de una mano",
+ "slot": "secundaria",
+ "rareza": "Raro",
+ "rango": "C",
+ "estado": "Estable (Equipable).",
+ "origen": "Entidad de origen: Tintimpresor.",
+ "obtencion": "Loot de entidad. Probabilidad: Según tabla del DM.",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "Ligero",
+ "coste": {
+  "pa": 1,
+  "pm": 0,
+  "mana": 0,
+  "energia": 20
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Refuerzo Defensivo: Otorga +6 a la Defensa Física mientras esté equipado.",
+ "efectos_secundarios": "Desvío de Proyectiles: 5% de probabilidad de desviar ataques a distancia. Aplica a armas y habilidades de rareza 2, tanto físicas como mágicas. El ataque desviado no causa daño. Tipo: Contraataque (Pasivo): su diseño ligero y reactivo permite desviar una pequeña cantidad de ataques a distancia, reduciendo la presión del enemigo en combate.",
+ "propiedades": "Defensa física: +6. Defensa mágica: +0. Tipo: Escudo (una mano). Tamaño: Pequeño / Compacto. Durabilidad: Estándar. Afinidad: Físico / Mágico (Deflexión). Clasificación: Equipo defensivo / Escudo / Anti-proyectil.",
+ "bonificaciones": [
+  {
+   "stat": "DEFF",
+   "valor": 6
+  }
+ ],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "Usos ilimitados.",
+ "recuperacion": "Sin tiempo de recarga.",
+ "consumible": null,
+ "info": [
+  "Ítem de Rango C y Rareza Raro (2).",
+  "Escudo de una mano: permite usar otro ítem o arma secundaria.",
+  "Otorga +6 a la Defensa Física.",
+  "5% de probabilidad de desviar ataques a distancia (armas o habilidades de rareza 2, físicas y mágicas).",
+  "Costo de activación: 1 PA y 20 de Energía."
+ ],
+ "_art": [
+  13,
+  52,
+  444,
+  378
+ ]
+}

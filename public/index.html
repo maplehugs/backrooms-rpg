@@ -1,0 +1,1605 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backrooms RPG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0a07; --panel: #15130c; --panel2: #1d1a10; --gold: #e8c547; --gold2: #8a7426; --text: #f1ead2; --muted: #9a927a;
+  --hp: #d9443a; --mp: #3a7bd9; --en: #e6b422; --pa: #9b59ff; --pm: #2d9cff; --ok: #5bd16a; --bad: #e5533d;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 Inter, system-ui, sans-serif; }
+h1, h2, h3, h4, .title { font-family: Cinzel, Georgia, serif; color: var(--gold); margin: 0; letter-spacing: .03em; }
+h3 { font-size: 14px; margin: 14px 0 6px; text-transform: uppercase; }
+h4 { font-size: 12px; margin: 12px 0 4px; text-transform: uppercase; }
+button { font: inherit; color: var(--text); background: var(--panel2); border: 1px solid var(--gold2); border-radius: 6px; padding: 5px 10px; cursor: pointer; white-space: nowrap; }
+button:hover { border-color: var(--gold); background: #2a2515; }
+button.on { background: var(--gold); color: #000; border-color: var(--gold); }
+button.big { background: var(--gold); color: #000; font-weight: 600; border: 0; padding: 8px 16px; }
+button.danger { border-color: #7a2a24; color: #ff9a90; }
+button:disabled { opacity: .4; cursor: default; }
+input, select, textarea { font: inherit; color: var(--text); background: #0f0d08; border: 1px solid #3a3420; border-radius: 5px; padding: 4px 6px; width: 100%; }
+input:focus, select:focus, textarea:focus { outline: 1px solid var(--gold); }
+textarea { font-family: ui-monospace, monospace; font-size: 12px; }
+label { display: block; font-size: 12px; color: var(--muted); margin: 4px 0; }
+.muted { color: var(--muted); font-size: 12px; }
+.row { display: flex; gap: 6px; } .row > * { flex: 1; min-width: 0; }
+.btns { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.box { background: var(--panel); border: 1px solid var(--gold2); border-radius: 8px; box-shadow: 0 0 12px #e8c54715 inset; padding: 12px; }
+.tag { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--gold2); margin: 0 4px 2px 0; }
+[hidden] { display: none !important; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+td { padding: 3px 4px; border-bottom: 1px solid #2a2515; vertical-align: top; }
+td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--gold); }
+td small { color: var(--muted); display: block; font-size: 10px; }
+.port { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--gold); background: var(--c) center/cover; flex: none; display: grid; place-items: center; font: 800 24px Cinzel, serif; color: #000; }
+.bar { position: relative; height: 16px; background: #222; border-radius: 4px; overflow: hidden; margin-top: 4px; }
+.bar i, .bar .g { position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--p)); }
+.bar i { background: var(--b); } .bar .g { background: #ffffffaa; }
+.bar span { position: relative; display: block; line-height: 16px; font-size: 11px; padding-left: 6px; font-weight: 600; text-shadow: 0 1px 2px #000; }
+.pip { width: 13px; height: 13px; transform: rotate(45deg); background: var(--p); border: 1px solid #000; display: inline-block; margin: 0 3px; }
+.pip.off { background: #2a2a2a; } .pip.pm { transform: none; border-radius: 50%; }
+.grid-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.tile { cursor: pointer; padding: 8px; text-align: center; border-left: 4px solid var(--r, var(--gold2)); display: flex; flex-direction: column; align-items: stretch; gap: 2px; }
+.tile > b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.25; min-height: 2.5em; margin-top: 2px; }
+.tile .muted { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .img { aspect-ratio: 1; border-radius: 6px; background: var(--c, #000) center/cover; margin-bottom: 6px; display: grid; place-items: center; font: 800 32px Cinzel; color: var(--gold2); }
+.tile:hover { border-color: var(--gold); }
+
+/* login */
+#login { min-height: 100vh; display: grid; place-items: center; background: radial-gradient(ellipse at center, #2b2410, var(--bg) 70%); padding: 16px; }
+#login { place-items: start center; padding: 40px 16px; }
+#login .pick { width: min(980px, 100%); }
+#login h1 { text-align: center; font-size: 34px; }
+#login p { text-align: center; margin: 4px 0 20px; }
+.roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.pj { position: relative; cursor: pointer; padding: 10px; text-align: center; border-radius: 12px; animation: rise .4s var(--ease-out) backwards; }
+.pj .img { aspect-ratio: 3 / 4; border-radius: 8px; background: var(--c, #222) center/cover; display: grid; place-items: center; font: 800 44px Cinzel; color: #000; margin-bottom: 8px; }
+.pj b { display: block; font: 700 16px Cinzel; color: var(--gold); }
+.pj small { color: var(--muted); }
+.pj .new { position: absolute; top: 14px; right: 14px; background: var(--gold); color: #000; font: 700 10px Inter; padding: 2px 7px; border-radius: 8px; }
+.pj.dmc .img { background: radial-gradient(circle, #5a2bb3, #12091f 70%); color: #e8c547; font-size: 40px; }
+@media (hover: hover) and (pointer: fine) { .pj { transition: transform .15s var(--ease-out), border-color .15s ease; } .pj:hover { transform: translateY(-4px); border-color: var(--gold); } }
+.roster.single { display: block; }
+.passbox { max-width: 360px; margin: 0 auto; text-align: center; animation: rise .35s var(--ease-out); }
+.passbox .img { width: 120px; height: 120px; margin: 0 auto 10px; border-radius: 50%; border: 3px solid var(--gold); background: var(--c, #222) center/cover; display: grid; place-items: center; font: 800 44px Cinzel; color: #000; }
+
+/* app */
+header { display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-bottom: 1px solid var(--gold2); background: linear-gradient(#1d1a10, var(--bg)); position: sticky; top: 0; z-index: 5; flex-wrap: wrap; }
+header .title { font-size: 18px; }
+nav { display: flex; gap: 4px; flex: 1; flex-wrap: wrap; }
+main { padding: 16px; max-width: 1400px; margin: 0 auto; }
+.cols3 { display: grid; grid-template-columns: 300px 1fr 1fr; gap: 14px; align-items: start; }
+.cols2 { display: grid; grid-template-columns: 1fr 340px; gap: 14px; align-items: start; }
+@media (max-width: 1100px) { .cols3 { grid-template-columns: 1fr 1fr; } .cols3 > :first-child { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .cols3, .cols2 { grid-template-columns: 1fr; } main { padding: 10px; } }
+
+/* equipo */
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 5px; }
+.slot { border: 1px dashed #3a3420; border-radius: 6px; padding: 4px 6px; min-height: 44px; font-size: 11px; color: var(--muted); }
+.slot b { display: block; color: var(--text); font-size: 12px; font-weight: 600; }
+.slot.full { border: 1px solid var(--r, var(--gold2)); background: var(--panel2); cursor: pointer; }
+.inv { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-left: 4px solid var(--r); background: var(--panel2); border-radius: 4px; margin-bottom: 4px; cursor: pointer; }
+.inv .grow { flex: 1; }
+.ab { padding: 6px 8px; border: 1px solid #2a2515; border-radius: 6px; margin-bottom: 6px; }
+
+/* pelea */
+.field { display: flex; flex-direction: column; gap: 10px; }
+.side { border-radius: 10px; padding: 8px; }
+.side.foe { background: linear-gradient(#2a0f0c, #160b08); border: 1px solid #5a2620; }
+.side.party { background: linear-gradient(#0d1a24, #0a1016); border: 1px solid #1f4058; }
+.frow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; min-height: 40px; padding: 4px; }
+.frow > .lbl { width: 100%; text-align: center; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+.vs { text-align: center; font: 800 18px Cinzel; color: var(--gold2); }
+.fc { width: 140px; background: var(--panel); border: 2px solid #333; border-radius: 10px; padding: 6px; text-align: center; position: relative; cursor: pointer; transition: transform .12s, box-shadow .12s; }
+.fc .img { height: 84px; border-radius: 6px; background: var(--c, #000) center/cover; display: grid; place-items: center; font: 800 30px Cinzel; color: #000; }
+.fc .nm { font-weight: 600; font-size: 13px; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fc.turn { border-color: var(--gold); box-shadow: 0 0 14px var(--gold); transform: translateY(-3px); }
+.fc.dead { opacity: .35; filter: grayscale(1); }
+.fc.tgt:hover { border-color: var(--bad); box-shadow: 0 0 14px var(--bad); }
+.fc .x { position: absolute; top: 2px; right: 2px; padding: 0 6px; font-size: 11px; }
+.skill { min-width: 104px; display: flex; flex-direction: column; align-items: center; line-height: 1.15; padding: 8px; }
+.skill small { color: var(--muted); font-size: 10px; margin-top: 2px; }
+.skill.on small { color: #333; }
+.skill.off { opacity: .4; }
+.order { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+.order span { font-size: 11px; padding: 2px 8px; border-radius: 10px; border: 1px solid #333; }
+.order span.cur { border-color: var(--gold); color: var(--gold); }
+.order span.foe { color: #ff9a90; }
+#log { max-height: 70vh; overflow-y: auto; font-size: 12px; }
+#log div { padding: 3px 0; border-bottom: 1px solid #2a2515; }
+#log div:last-child { color: var(--gold); }
+.banner { border-color: var(--bad); box-shadow: 0 0 24px #e5533d44; text-align: center; margin-bottom: 10px; }
+
+/* ficha del bestiario (igual a las de la DM) */
+.bc { background: #070604; border: 1px solid #3d3415; border-radius: 6px; padding: 10px; font-size: 13px; }
+.bc-top { display: flex; justify-content: space-between; font: 700 15px Cinzel; color: var(--gold); border-bottom: 2px solid var(--gold); padding-bottom: 4px; margin-bottom: 10px; letter-spacing: .05em; }
+.bc-top span:last-child { color: var(--text); font: 400 14px Inter; }
+.bc-g1 { display: grid; grid-template-columns: 1fr 1.45fr 1.15fr; gap: 10px; }
+.bc-g2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+.bc-g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+@media (max-width: 1100px) { .bc-g1, .bc-g2, .bc-g3 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) { .bc-g1, .bc-g2, .bc-g3 { grid-template-columns: 1fr; } }
+.bc-img { border: 1px solid var(--gold2); border-radius: 6px; background: #111 var(--c) center/cover; min-height: 240px; }
+.bp { border: 1px solid #a98a22; border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; background: #0d0b06; box-shadow: 0 0 10px #e8c54712 inset; }
+.bp > h5 { margin: 0 0 6px; font: 700 13px Inter; text-transform: uppercase; letter-spacing: .06em; color: var(--gold); border-bottom: 1px solid #3d3415; padding-bottom: 4px; }
+.bp table td { border-color: #221d0e; }
+.bp td:first-child { font-weight: 600; color: var(--text); }
+.bp td:last-child { color: var(--text); text-align: left; }
+.bp.num td:last-child { text-align: right; color: var(--gold); font-weight: 700; }
+.bc-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; border-left: 4px solid #7b4dff; padding-left: 10px; }
+.bc-title h1 { font: 800 30px Georgia, serif; color: var(--text); }
+.bc-title i { color: var(--text); }
+.chip { border: 1px solid var(--muted); border-radius: 4px; padding: 2px 12px; font-weight: 600; }
+.chip.green { border-color: #2f7a3a; background: #12301a; }
+.danger-box { display: flex; gap: 12px; align-items: center; border: 1px solid #2f7a3a; background: #0e1f12; border-radius: 6px; padding: 8px; }
+.danger-box b { font: 800 40px Inter; border: 2px solid var(--text); border-radius: 4px; padding: 0 14px; }
+.threat { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; font-size: 12.5px; font-weight: 600; padding: 3px 0; }
+.squares { display: flex; gap: 2px; }
+.squares i { width: 9px; height: 9px; border: 1px solid #666; display: block; }
+.squares i.on { background: var(--q); border-color: var(--q); }
+.bc ul { margin: 0; padding-left: 18px; } .bc li { margin: 2px 0; }
+
+/* modal */
+#modal { position: fixed; inset: 0; background: #000b; z-index: 20; display: grid; place-items: start center; overflow-y: auto; padding: 24px 12px; }
+#mbody { width: min(760px, 100%); }
+#mbody.wide { width: min(1400px, 100%); }
+#toast { position: fixed; left: 50%; top: 66px; transform: translate(-50%, -20px); opacity: 0; transition: .2s; background: #3a1512; border: 1px solid #a33; padding: 8px 16px; border-radius: 6px; z-index: 30; pointer-events: none; max-width: 90vw; }
+#toast.ok { background: #12301a; border-color: #2f7a3a; }
+#toast.on { opacity: 1; transform: translate(-50%, 0); }
+/* ---- movimiento ---- */
+:root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); }
+#fx { position: fixed; inset: 0; pointer-events: none; z-index: 15; overflow: hidden; }
+.pop { position: absolute; font: 800 30px Inter; color: #fff; text-shadow: 0 2px 0 #000, 0 0 14px var(--glow, #000); white-space: nowrap; }
+.pop.dmg { color: #ff6a5a; --glow: #e5533d; } .pop.heal { color: #6dff86; --glow: #2f7a3a; } .pop.dodge { color: #7fe3ff; font-size: 22px; --glow: #2d9cff; }
+.pop.miss { color: #ccc; font-size: 20px; } .pop.ko { color: var(--gold); font: 800 36px Cinzel; } .pop.summon { color: #c9a7ff; font-size: 20px; --glow: #7b4dff; }
+.pop small { display: block; font-size: 12px; text-align: center; color: #ffd0c8; }
+.orb { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: radial-gradient(circle, #fff, var(--o) 55%, transparent 72%); box-shadow: 0 0 20px 6px var(--o); }
+.splash { position: absolute; left: 50%; top: 38%; font: 800 58px Cinzel; color: var(--gold); text-shadow: 0 4px 0 #000, 0 0 30px #e8c54788; white-space: nowrap; }
+.splash.small { top: 84px; font: 700 18px Cinzel; padding: 8px 22px; background: #15130cee; border: 1px solid var(--gold); border-radius: 30px; text-shadow: none; }
+.splash.mine { color: #000; background: var(--gold); }
+.splash.bad { color: var(--bad); text-shadow: 0 4px 0 #000, 0 0 30px #e5533d88; }
+.spark { position: absolute; left: 50%; top: 38%; width: 8px; height: 8px; background: var(--gold); border-radius: 2px; }
+.vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 35%, #5a0d08dd); }
+.fc.turn::before { content: ''; position: absolute; inset: -4px; border-radius: 13px; box-shadow: 0 0 22px var(--gold); opacity: .45; animation: breathe 1.6s ease-in-out infinite; pointer-events: none; }
+@keyframes breathe { 50% { opacity: 1; } }
+.fc.valid { cursor: crosshair; }
+.fc.valid::after { content: ''; position: absolute; inset: -6px; border: 2px solid var(--bad); border-radius: 14px; animation: ring 1s ease-in-out infinite; pointer-events: none; }
+.fc.valid.ally::after { border-color: var(--ok); }
+.fc.aoe::after { animation: none; opacity: 1; border-width: 3px; }
+@keyframes ring { 0%, 100% { opacity: .35; transform: scale(1); } 50% { opacity: 1; transform: scale(1.03); } }
+.fc.invalid { opacity: .3; filter: grayscale(1); cursor: not-allowed; }
+.fc { transition: opacity .15s ease, filter .15s ease; }
+.skill { transition: transform .12s var(--ease-out), opacity .15s ease; }
+.skill:active:not(:disabled) { transform: scale(.97); }
+.skill:disabled { opacity: .38; filter: grayscale(.6); }
+.skill .why { color: #ff9a90; }
+.xs { padding: 1px 8px; font-size: 12px; float: right; }
+.banner { animation: drop .26s var(--ease-out); }
+@keyframes drop { from { opacity: 0; transform: translateY(-10px) scale(.98); } }
+#modal:not([hidden]) { animation: fade .2s ease-out; }
+#modal:not([hidden]) #mbody { animation: rise .24s var(--ease-out); }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+@media (hover: hover) and (pointer: fine) {
+  .tile { transition: transform .15s ease; } .tile:hover { transform: translateY(-3px); }
+  .fc.valid:hover { transform: translateY(-4px); transition: transform .15s ease; }
+}
+.rng { display: inline-flex; align-items: center; gap: 3px; flex-wrap: wrap; }
+.rng i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid #666; display: inline-block; }
+.rng i.on { background: var(--gold); border-color: var(--gold); } .rng i.foe { background: var(--bad); border-color: var(--bad); } .rng i.ally { background: var(--ok); border-color: var(--ok); }
+@media (prefers-reduced-motion: reduce) {
+  .fc.turn::before, .fc.valid::after { animation: none; opacity: 1; }
+  .banner, #modal:not([hidden]) #mbody { animation: fade .2s ease-out; }
+}
+
+/* ---- tema: más luz y profundidad ---- */
+body { background: radial-gradient(ellipse 80% 50% at 50% -10%, #3a3110 0%, transparent 60%), radial-gradient(ellipse 60% 40% at 100% 100%, #1d1530 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+header { backdrop-filter: blur(10px); background: linear-gradient(#1d1a10ee, #0b0a07cc); }
+h2 { background: linear-gradient(180deg, #fff2b3, #e8c547 55%, #b8901e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.box { background: linear-gradient(165deg, #1c1910 0%, #13110b 60%, #100e09 100%); border-color: #5c4d1c; box-shadow: 0 0 0 1px #00000066, 0 10px 30px -12px #000, inset 0 1px 0 #ffffff0d; }
+button { background: linear-gradient(180deg, #2a2516, #1a170e); transition: transform .12s var(--ease-out), border-color .15s ease, background-color .15s ease; }
+button:active:not(:disabled) { transform: scale(.97); }
+button.big { background: linear-gradient(180deg, #ffe27a, #e8c547 45%, #c49a1e); box-shadow: 0 0 18px -4px #e8c547aa, inset 0 1px 0 #fff8; }
+button.on { background: linear-gradient(180deg, #ffe27a, #d8b13a); }
+nav button.on { box-shadow: 0 0 16px -4px #e8c547; }
+@media (hover: hover) and (pointer: fine) { button.big:hover { box-shadow: 0 0 26px -2px #e8c547cc, inset 0 1px 0 #fff8; } }
+.side.foe { background: radial-gradient(ellipse at 50% 0%, #4a161088 0%, #160b0833 70%); }
+.side.party { background: radial-gradient(ellipse at 50% 100%, #10324a88 0%, #0a101633 70%); }
+.arena { background: radial-gradient(ellipse at 50% 50%, #3a301233 0%, #120f0866 55%, #070604cc 100%); box-shadow: inset 0 0 90px #000c; backdrop-filter: blur(1px); }
+.fc { background: linear-gradient(180deg, #1f1b12, #120f09); }
+
+/* ---- transiciones entre pantallas ---- */
+::view-transition-old(root) { animation: vt-out .18s var(--ease-out) both; }
+::view-transition-new(root) { animation: vt-in .32s var(--ease-out) both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-6px) scale(.995); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(10px) scale(.995); } }
+#view.enter .grid-tiles > *, #view.enter .cols3 > *, #view.enter .bc .bp, #view.enter .lgrid > *, #view.enter .igrid > *, #view.enter .slots > *, #view.enter .row > h2 {
+  animation: rise .42s var(--ease-out) backwards; }
+#view.enter :is(.grid-tiles, .cols3, .lgrid, .igrid, .slots) > :nth-child(2), #view.enter .bc .bp:nth-of-type(2) { animation-delay: 40ms; }
+#view.enter :is(.grid-tiles, .cols3, .lgrid, .igrid, .slots) > :nth-child(3), #view.enter .bc .bp:nth-of-type(3) { animation-delay: 80ms; }
+#view.enter :is(.grid-tiles, .cols3, .lgrid, .igrid, .slots) > :nth-child(4) { animation-delay: 120ms; }
+#view.enter :is(.grid-tiles, .cols3, .lgrid, .igrid, .slots) > :nth-child(5) { animation-delay: 160ms; }
+#view.enter :is(.grid-tiles, .cols3, .lgrid, .igrid, .slots) > :nth-child(6) { animation-delay: 200ms; }
+#view.enter :is(.grid-tiles, .cols3, .lgrid, .igrid, .slots) > :nth-child(n+7) { animation-delay: 240ms; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .01s; }
+  #view.enter * { animation: none !important; }
+}
+
+/* ---- inventario: equipo + mochila con arrastrar y soltar ---- */
+.inv-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 6px; }
+.inv-head h3 { margin: 0; }
+.eq-empty { border: 1px dashed #3a3420; border-radius: 8px; padding: 14px; text-align: center; color: var(--muted); font-size: 13px; }
+.slot { position: relative; transition: border-color .15s ease, background-color .15s ease, transform .15s var(--ease-out); }
+.slot .sico { position: absolute; right: 5px; top: 3px; opacity: .35; font-size: 12px; }
+.drop-ok { border-color: var(--gold) !important; background: #e8c54722 !important; transform: scale(1.03); }
+.dropzone.drop-ok { transform: none; outline: 2px dashed var(--gold); outline-offset: 4px; border-radius: 10px; }
+.itile { position: relative; }
+.itile .qa { position: absolute; left: 6px; right: 6px; bottom: 6px; padding: 4px 0; font-size: 12px; font-weight: 700; opacity: 0; transform: translateY(4px); transition: opacity .15s ease, transform .15s var(--ease-out); }
+.itile:hover .qa, .itile:focus-within .qa { opacity: 1; transform: none; }
+@media (hover: none) { .itile .qa { opacity: 1; transform: none; position: static; width: 100%; margin-top: 4px; } }
+.itile[draggable="true"] { cursor: grab; } .itile.dragging { opacity: .4; }
+.slot.full[draggable="true"] { cursor: grab; }
+
+/* ---- fondo del nivel (según la última pelea) ---- */
+#bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--bg); }
+#bg .bgl { position: absolute; inset: -4%; background: var(--c) center/cover; opacity: 0; animation: kenburns 46s ease-in-out infinite alternate; }
+#bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, #0b0a0799 0%, #0b0a07e6 60%, #0b0a07 100%); }
+body.battle #bg::after { background: radial-gradient(ellipse at 50% 45%, #0b0a0755 0%, #0b0a07cc 70%, #0b0a07f2 100%); }
+@keyframes kenburns { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.12) translate(-1.5%, -1%); } }
+body { background: transparent !important; }
+.lvl-thumb { height: 90px; border-radius: 6px; background: #000 var(--c) center/cover; margin: -2px -2px 8px; box-shadow: inset 0 -30px 30px -10px #000; }
+
+/* ---- pantalla de personaje: pestañas + muñeco + mochila + detalle ---- */
+.charlay { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 14px; align-items: start; }
+.ctabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+.story { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; max-width: 1200px; margin: 0 auto; }
+.st-main { display: flex; flex-direction: column; height: calc(100dvh - 110px); padding: 10px; }
+#chat { flex: 1; overflow-y: auto; padding: 6px 8px 12px; display: flex; flex-direction: column; gap: 10px; overscroll-behavior: contain; }
+#chat .empty { margin: auto; text-align: center; max-width: 340px; }
+.msg.nar { font: 16px/1.65 Georgia, 'Times New Roman', serif; color: #efe6cf; background: linear-gradient(180deg, #2a2213ee, #1d180fee); border: 1px solid #e8c15a40; border-left: 3px solid var(--gold, #e8c15a); border-radius: 10px; padding: 12px 16px; }
+.msg.nar p { margin: 0 0 .6em; } .msg.nar p:last-child { margin: 0; } .msg.nar b { color: #ffd97a; }
+.msg.pj { display: flex; gap: 8px; align-items: flex-start; max-width: 85%; } .msg.pj.me { align-self: flex-end; flex-direction: row-reverse; }
+.msg .av { width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--c) center/cover, #333; border: 2px solid #ffffff22; display: grid; place-items: center; }
+.msg .av.dm { background: #3a2c08; color: var(--gold, #e8c15a); }
+.bub { text-align: left; background: #ffffff0f; border: 1px solid #ffffff14; border-radius: 12px; padding: 7px 11px; } .bub > b { display: block; font-size: 12px; color: var(--gold, #e8c15a); } .bub p { margin: 2px 0 0; }
+.msg.pj.ooc { opacity: .62; } .msg.pj.ooc .bub { background: transparent; border-style: dashed; font-size: 13.5px; }
+.msg.pj.me .bub { background: #e8c15a1c; border-color: #e8c15a44; } .msg.pj.dm .bub { border-color: #c77dff66; background: #c77dff14; }
+.msg.act, .msg.sys, .msg.err, .msg.dice { align-self: center; font-size: 12.5px; padding: 3px 12px; border-radius: 99px; background: #ffffff0a; border: 1px solid #ffffff14; color: #cfc6b0; text-align: center; max-width: 92%; }
+.dcbtn { display: inline-block; padding: 12px 26px; border-radius: 10px; background: #5865f2; color: #fff; font-weight: 700; text-decoration: none; margin-top: 10px; }
+.dclogo { display: grid; place-items: center; font-size: 42px; color: #5865f2; }
+.helpbox { white-space: pre-wrap; font-size: 14px; line-height: 1.6; }
+.msg.sys { color: #9fd3ff; border-color: #4fc3f744; } .msg.err { color: #ff8a7a; border-color: #e5533d66; }
+.msg.dice { font-weight: 600; color: #fff; border-color: #ffffff33; } .msg.dice.ok { border-color: #5bd16a99; background: #5bd16a1a; } .msg.dice.no { border-color: #e5533d99; background: #e5533d1a; }
+.msg.dice .d20 { color: var(--gold, #e8c15a); margin-right: 6px; } .msg.dice small { display: block; font-weight: 400; opacity: .6; font-size: 11px; }
+.typing { align-self: flex-start; font-style: italic; color: #cfc6b0; font-size: 13px; } .typing span { animation: blink 1.2s infinite; } .typing span:nth-child(2) { animation-delay: .2s; } .typing span:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 50% { opacity: .2; } }
+.say { display: flex; gap: 8px; align-items: flex-end; margin-top: 8px; } .say textarea { font: inherit; flex: 1; resize: none; min-height: 44px; max-height: 160px; font-size: 16px; } .say button { flex: none; height: 44px; }
+.st-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.pmem { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid #ffffff0f; } .pmem:last-child { border: 0; } .pmem.me b { color: var(--gold, #e8c15a); }
+.pmem .av { width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--c) center/cover, #333; } .pmem small { display: block; color: #bdb39a; font-size: 11.5px; margin-bottom: 3px; }
+.dmbox .btns { flex-wrap: wrap; } .chk { display: flex; gap: 8px; align-items: center; font-size: 14px; } .chk input { width: auto; }
+@media (max-width: 800px) {
+  .story { grid-template-columns: minmax(0, 1fr); }
+  .st-side { display: contents; } .party { order: -1; padding: 8px; } .party h3 { display: none; } .dmbox { order: 1; }
+  .party { display: flex; gap: 10px; overflow-x: auto; } .pmem { border: 0; min-width: 170px; padding: 0; }
+  .st-main { height: calc(100dvh - 190px); padding: 6px; } .msg.pj { max-width: 95%; } .msg.nar { font-size: 15px; padding: 10px 12px; }
+}
+.efx { font-size: 12.5px; margin-top: 4px; padding: 4px 8px; border-left: 2px solid #c77dff; background: #c77dff14; border-radius: 0 6px 6px 0; }
+.efx.pas { border-color: var(--gold, #e8c15a); background: #e8c15a12; } .efx.nota { border-color: #888; background: #ffffff08; color: var(--muted, #aaa); }
+.sts { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; margin-top: 4px; }
+.stc { font-size: 10.5px; padding: 1px 6px; border-radius: 99px; background: #5bd16a26; border: 1px solid #5bd16a88; animation: stin .3s cubic-bezier(.23,1,.32,1); }
+.stc.bad { background: #c77dff26; border-color: #c77dffaa; } .stc small { opacity: .75; }
+@keyframes stin { from { opacity: 0; transform: scale(.9); } }
+.menu.flee { border-color: #8a8a8a; }
+.abs .menu { min-width: 0; } .abs .menu small { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.have { position: absolute; top: 8px; right: 8px; font-size: 11px; padding: 1px 7px; border-radius: 99px; background: #5bd16a; color: #000; font-weight: 700; }
+.tile { position: relative; }
+.rec { display: flex; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #ffffff12; flex-wrap: wrap; } .rec:last-child { border: 0; }
+.rec.ready { background: linear-gradient(90deg, #5bd16a14, transparent); }
+.rec .grow { flex: 1; min-width: 200px; }
+.ing { display: inline-block; padding: 1px 7px; border-radius: 6px; background: #ffffff0d; margin: 2px 0; } .ing.ok { color: #7be08a; } .ing.no { color: #ff8a7a; }
+.rec-box { margin-top: 10px; }
+.ctabs button { font: 700 14px Cinzel; padding: 8px 18px; letter-spacing: .04em; }
+.invlay { display: grid; grid-template-columns: 340px minmax(0, 1fr) 300px; gap: 12px; align-items: start; }
+.doll { display: grid; grid-template-columns: 62px minmax(0, 1fr) 62px; grid-template-areas: "l c r" "b b b"; gap: 8px; }
+.dcol { display: flex; flex-direction: column; gap: 8px; } .dcol.l { grid-area: l; } .dcol.r { grid-area: r; }
+.dcenter { grid-area: c; border-radius: 12px; border: 1px solid #3d3415; background: radial-gradient(ellipse at 50% 35%, #3a3012 0%, #100e09 75%); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; }
+.dport { width: 112px; height: 112px; border-radius: 50%; border: 3px solid var(--gold); background: var(--c) center/cover; display: grid; place-items: center; font: 800 42px Cinzel; color: #000; box-shadow: 0 0 34px -6px var(--gold); }
+.dstats { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 12px; margin-top: 10px; font-size: 11px; width: 100%; color: var(--muted); }
+.dstats b { color: var(--gold); float: right; font-variant-numeric: tabular-nums; }
+.drow { grid-area: b; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.dslot { position: relative; aspect-ratio: 1; border: 1px dashed #4a3f1f; border-radius: 10px; background: #0d0b07; display: grid; place-items: center; cursor: pointer; transition: transform .15s var(--ease-out), border-color .15s ease, box-shadow .15s ease; }
+.dslot .gl { font-size: 20px; opacity: .3; }
+.dslot small { position: absolute; left: 3px; right: 3px; bottom: 3px; font-size: 9px; text-align: center; color: var(--muted); line-height: 1.1; pointer-events: none; }
+.dslot.full { border: 1px solid var(--r); }
+.dslot .art { position: absolute; inset: 3px; border-radius: 8px; background: var(--c) center/cover; }
+.dslot .art.ph { display: grid; place-items: center; font-size: 22px; }
+.dslot.full small { background: #000b; color: var(--text); padding: 1px 0; border-radius: 0 0 7px 7px; }
+.dslot.sel { outline: 2px solid var(--gold); outline-offset: 2px; box-shadow: 0 0 18px -2px var(--gold); }
+.dslot.sm { width: 38px; height: 38px; aspect-ratio: auto; border-radius: 8px; } .dslot.sm .gl { font-size: 14px; }
+@media (hover: hover) and (pointer: fine) { .dslot:hover { transform: translateY(-2px); border-color: var(--gold); } }
+.strips { margin-top: 10px; display: grid; gap: 6px; }
+.strip { display: flex; align-items: center; gap: 8px; } .strip > span { width: 74px; flex: none; font-size: 11px; color: var(--muted); } .strip > div { display: flex; gap: 4px; flex-wrap: wrap; }
+.baghead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.baghead select { width: auto; }
+.forslot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; margin-bottom: 8px; border: 1px solid var(--gold); border-radius: 8px; background: #e8c54714; color: var(--gold); font-size: 13px; animation: drop .2s var(--ease-out); }
+.itile.sel { outline: 2px solid var(--gold); outline-offset: 2px; }
+.idetail { position: sticky; top: 64px; }
+.idetail .dhead { display: flex; gap: 10px; align-items: center; }
+.idetail .dart { width: 92px; height: 92px; flex: none; border-radius: 10px; border: 1px solid var(--r); background: #000 var(--c) center/cover; display: grid; place-items: center; font-size: 34px; color: var(--r); }
+.idetail h3 { margin: 0 0 2px; font-size: 16px; text-transform: none; }
+.cmp { margin-top: 8px; padding: 8px; border-radius: 8px; background: #0d0b07; border: 1px solid #2a2515; font-size: 13px; }
+.cmp div { display: flex; justify-content: space-between; } .cmp .up { color: var(--ok); } .cmp .dn { color: var(--bad); }
+.idetail .desc { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; color: var(--muted); font-size: 12px; margin: 8px 0; }
+.idetail .btns button { flex: 1; }
+@media (max-width: 1250px) { .invlay { grid-template-columns: 320px minmax(0, 1fr); } .invlay .idetail { grid-column: 1 / -1; position: static; } }
+@media (max-width: 900px) { .charlay, .invlay { grid-template-columns: minmax(0, 1fr); } .invlay .idetail { order: -1; } .invlay .dollbox { order: -2; } }
+
+/* ---- rareza: cuanto más raro, más brilla ---- */
+.rar { position: relative; isolation: isolate; }
+.rar-m { box-shadow: 0 0 14px -3px var(--r); }
+.rar-t, .rar-a { overflow: hidden; box-shadow: 0 0 20px -3px var(--r); }
+.rar-t::before { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 38%, color-mix(in srgb, var(--r) 50%, transparent) 50%, transparent 62%);
+  transform: translateX(-110%); animation: sheen 3.4s var(--ease-in-out) infinite; pointer-events: none; z-index: 1; }
+@keyframes sheen { 55%, 100% { transform: translateX(110%); } }
+.rar-a::before { content: ''; position: absolute; inset: -60%; background: conic-gradient(from 0deg, transparent 0 58%, var(--r) 74%, #fff 80%, var(--r) 86%, transparent 100%);
+  animation: spin 3.6s linear infinite; z-index: -2; pointer-events: none; }
+.rar-a::after { content: ''; position: absolute; inset: 2px; background: inherit; border-radius: inherit; z-index: -1; pointer-events: none; }
+@keyframes spin { to { transform: rotate(1turn); } }
+.rar-x b, .rar-x h1, .rar-x .nm { animation: glitch 2.6s steps(1) infinite; }
+@keyframes glitch { 0%, 90%, 100% { transform: none; text-shadow: none; } 91% { transform: translate(2px, -1px); text-shadow: -2px 0 #ff2bd6, 2px 0 #00ffd5; }
+  94% { transform: translate(-2px, 1px); text-shadow: 2px 0 #ff2bd6, -2px 0 #00ffd5; } 97% { transform: translate(1px, 0); text-shadow: none; } }
+.beam { position: absolute; width: 90px; height: 70vh; transform-origin: 50% 100%; background: linear-gradient(to top, var(--o), transparent); filter: blur(8px); }
+.pop.drop { font: 800 22px Cinzel; color: var(--o, var(--gold)); --glow: var(--o, #000); }
+
+/* imagen de reemplazo: degradado del color de la rareza + ícono del tipo */
+.ph { background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--r, #8a7426) 38%, transparent), #050403 72%) !important; color: var(--r, var(--gold)) !important; font: 400 40px/1 Georgia, serif !important; }
+.ic-img.ph { display: grid; place-items: center; font-size: 110px !important; }
+.mini.ph { display: grid; place-items: center; font-size: 15px !important; }
+
+/* ---- inventario ---- */
+.chips { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 6px; }
+.chips button { font-size: 12px; padding: 3px 10px; border-radius: 14px; }
+.igrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.itile { background: var(--panel2); border: 1px solid var(--r); border-radius: 8px; padding: 6px; cursor: pointer; text-align: center; font-size: 12px; line-height: 1.2; }
+.itile .th { aspect-ratio: 1; border-radius: 6px; background: #000 var(--c) center/cover; display: grid; place-items: center; font: 800 26px Cinzel; color: var(--r); margin-bottom: 4px; position: relative; }
+.itile .q { position: absolute; right: 3px; bottom: 3px; background: #000c; color: #fff; font: 700 11px Inter; padding: 0 5px; border-radius: 6px; }
+.itile .eq { position: absolute; left: 3px; top: 3px; background: var(--gold); color: #000; font: 700 10px Inter; padding: 0 5px; border-radius: 6px; }
+.itile b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.itile small { color: var(--r); }
+@media (hover: hover) and (pointer: fine) { .itile { transition: transform .15s ease; } .itile:hover { transform: translateY(-3px); } }
+.slot.full { display: flex; gap: 6px; align-items: center; }
+.slot .mini { width: 30px; height: 30px; border-radius: 5px; background: #000 var(--c) center/cover; flex: none; }
+
+/* ---- pantalla de pelea ---- */
+body.battle header { display: none; }
+body.battle main { max-width: none; padding: 10px 14px 0; }
+.bt-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.bt-back { font-size: 18px; padding: 4px 14px; }
+.bt-title b { font: 800 20px Cinzel; color: var(--gold); display: block; } .bt-title span { font-size: 12px; color: var(--muted); }
+.bt-order { display: flex; gap: 6px; align-items: center; flex: 1; justify-content: center; flex-wrap: wrap; min-width: 0; }
+.oav { width: 34px; height: 34px; border-radius: 50%; background: var(--c) center/cover; border: 2px solid #4fc3f7; display: grid; place-items: center; font: 800 13px Cinzel; color: #000; transition: transform .2s var(--ease-out); flex: none; }
+.oav.foe { border-color: var(--bad); } .oav.cur { transform: scale(1.25); border-color: var(--gold); box-shadow: 0 0 12px var(--gold); } .oav.dead { opacity: .3; filter: grayscale(1); }
+.bt-dm { display: flex; gap: 4px; flex-wrap: wrap; }
+.bt-main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 12px; align-items: start; }
+.bt-main.nolog { grid-template-columns: minmax(0, 1fr); } .bt-main.nolog .bt-log { display: none; }
+.arena { border-radius: 14px; padding: 10px; background: radial-gradient(ellipse at 50% 50%, #2a241033 0%, #0d0b0799 72%); border: 1px solid #3d3415; min-height: 58vh; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
+.arena .side { background: none; border: 0; padding: 0; }
+.side.foe .frow { background: linear-gradient(90deg, transparent, #3a0f0c66, transparent); border-radius: 10px; }
+.side.party .frow { background: linear-gradient(90deg, transparent, #0d2a3a66, transparent); border-radius: 10px; }
+.divider { height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); position: relative; margin: 8px 0; }
+.divider span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #1a1609; padding: 0 12px; font: 800 16px Cinzel; color: var(--gold); }
+.bt-log { position: sticky; top: 10px; max-height: calc(100vh - 40px); display: flex; flex-direction: column; } .bt-log #log { flex: 1; max-height: none; }
+body.battle main { padding-bottom: calc(var(--hudh, 0px) + 14px); }
+.hud { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 10px 16px;
+  background: linear-gradient(#0b0a07e6, #0b0a07); border-top: 1px solid var(--gold); box-shadow: 0 -10px 30px #000; animation: hudin .26s var(--ease-out); }
+@keyframes hudin { from { transform: translateY(30px); opacity: 0; } }
+.hud .who { display: flex; gap: 10px; align-items: center; } .hud .who .bars { width: 170px; }
+.hud .abs { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; min-width: 0; }
+.hud .end { padding: 12px 20px; font-size: 15px; }
+.skill .ico { font-size: 16px; line-height: 1; margin-bottom: 2px; color: var(--gold); }
+.skill.on .ico { color: #000; }
+.skill .bag { font-size: 10px; color: #c9a7ff; }
+.hud .aim { flex-basis: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--gold); font-size: 13px; animation: drop .2s var(--ease-out); }
+.menu { flex: 1 1 0; min-width: 120px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 8px; font: 700 15px Inter; }
+.menu .ico { font-size: 22px; color: var(--gold); line-height: 1; }
+.menu small { color: var(--muted); font: 400 11px Inter; }
+.menu:disabled { opacity: .4; }
+.skill.back { min-width: 56px; }
+.hud .abs.sub > * { animation: slidein .16s var(--ease-out) backwards; }
+.hud .abs.sub > :nth-child(2) { animation-delay: 20ms; } .hud .abs.sub > :nth-child(3) { animation-delay: 40ms; } .hud .abs.sub > :nth-child(n+4) { animation-delay: 60ms; }
+@keyframes slidein { from { opacity: 0; transform: translateX(8px); } }
+.skill .lb { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.banner.mine { position: fixed; left: 8px; right: 8px; bottom: calc(var(--hudh, 0px) + 8px); z-index: 7; max-width: 720px; margin: 0 auto; background: #1d0f0c; }
+.lootp { margin-bottom: 12px; text-align: center; }
+.lgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 8px; }
+.lcard { background: var(--panel2); border: 1px solid var(--r); border-radius: 10px; padding: 8px; }
+.lcard .th { aspect-ratio: 1.4; border-radius: 6px; background: #000 var(--c) center/cover; display: grid; place-items: center; font: 800 30px Cinzel; color: var(--r); margin-bottom: 6px; }
+.lcard small { color: var(--r); display: block; }
+@media (max-width: 900px) {
+  .bt-main { grid-template-columns: minmax(0, 1fr); } .bt-main .bt-log { display: none; } .bt-main.logopen .bt-log { display: flex; position: static; }
+  .arena { min-height: 0; padding: 6px; }
+  .bt-top { gap: 6px; }
+  .bt-title { flex: 1; min-width: 0; } .bt-title b { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bt-order { order: 5; flex-basis: 100%; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; padding: 6px 4px; }
+  .bt-dm button, .bt-top > button { font-size: 12px; padding: 4px 8px; }
+  .hud { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "aim aim" "who eco" "abs abs" "end end"; gap: 6px 10px; padding: 8px 10px; }
+  .hud .who { grid-area: who; min-width: 0; } .hud .who .port { width: 42px; height: 42px; font-size: 16px; border-width: 2px; }
+  .hud .who .bars { width: auto; flex: 1; min-width: 0; } .hud .bar { height: 12px; margin-top: 2px; } .hud .bar span { line-height: 12px; font-size: 10px; }
+  .hud .eco { grid-area: eco; } .hud .pip { width: 10px; height: 10px; margin: 0 2px; }
+  .hud .abs { grid-area: abs; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 2px; }
+  .hud .abs .skill { flex: none; min-width: 92px; max-width: 132px; scroll-snap-align: start; padding: 6px; }
+  .hud .abs .skill .lb { max-width: 118px; }
+  .hud .abs.main { overflow: visible; } .hud .menu { min-width: 0; padding: 8px 4px; font-size: 14px; } .hud .menu small { font-size: 10px; text-align: center; }
+  .hud .end { grid-area: end; padding: 10px; } .hud .aim { grid-area: aim; }
+  .fc { width: 118px; } .fc .img { height: 70px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rar-t::before, .rar-a::before, .rar-x b, .rar-x h1, .rar-x .nm, .hud .abs.sub > * { animation: none; }
+  .hud { animation: none; }
+}
+
+/* ---- ficha de ítem (registro de ítems de la DM) ---- */
+.ic { background: radial-gradient(ellipse at top, #241640, #0c0816 70%); border: 1px solid #5b4691; border-radius: 8px; padding: 12px; color: #1a1030; font-family: Georgia, serif; }
+.ic-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; color: #e9e3ff; margin-bottom: 10px; }
+.ic-top > span { font: 600 13px Cinzel; letter-spacing: .12em; color: #cdbfff; }
+.ic-top h1 { font: 700 34px Georgia, serif; color: #f0eaff; text-align: center; text-shadow: 0 0 18px #9b7bff; letter-spacing: 0; }
+.ic-top .id { text-align: center; font: 15px Georgia; color: #cdbfff; letter-spacing: .1em; }
+.ic-top .kind { text-align: right; font-size: 20px; } .ic-top .kind small { display: block; font-size: 14px; color: #cdbfff; }
+.ic-g { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
+.ic-img { border: 2px solid #7d65c4; border-radius: 6px; background: #120c22 var(--c) center/cover; min-height: 260px; box-shadow: 0 0 20px #7b4dff55 inset; }
+.ic-rows { display: grid; gap: 10px; }
+.ic-r2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .ic-r3 { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 10px; } .ic-b3 { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 10px; margin-top: 10px; }
+.ip { background: linear-gradient(#f5f1fd, #ddd3f2); border: 2px solid #6d55a8; border-radius: 8px; padding: 0 10px 8px; box-shadow: 0 0 12px #7b4dff44; font-size: 14px; }
+.ip.dark { background: linear-gradient(#1e1636, #120c22); color: #eee8ff; }
+.ip > h5 { display: flex; align-items: center; gap: 8px; margin: 0 -10px 8px; padding: 5px 10px; background: #1b1430; color: #f0eaff; font: 600 15px Georgia; letter-spacing: .03em; text-transform: uppercase; border-radius: 6px 6px 0 0; }
+.ip { display: flex; flex-direction: column; }
+.ip table { table-layout: fixed; } .ip td:first-child { width: 42%; white-space: normal; }
+.ip.mid > :not(h5) { margin: auto; text-align: center; }
+.ip.mid .cost { width: 100%; text-align: left; }
+.ic-b3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important; }
+.ic-foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 10px; padding: 10px 12px; border: 1px solid #5b4691; border-radius: 8px; background: #120c22; }
+.ic-foot .give { display: flex; gap: 6px; align-items: center; flex: 1; min-width: 260px; margin: 0; }
+.ic-foot .give b { color: #cdbfff; font: 600 13px Cinzel; white-space: nowrap; } .ic-foot .give input[name=char] { flex: 1; min-width: 0; } .ic-foot .give input[name=cant] { width: 70px; flex: none; }
+.ic-foot .btns { margin: 0; }
+.ip > h5 b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #f0eaff; color: #3a2a6a; font: 700 14px Georgia; }
+.ip table td { border-color: #c9bde6; color: inherit; text-align: left; } .ip.dark table td { border-color: #2e2450; }
+.ip td:first-child { font-weight: 700; white-space: nowrap; }
+.pill { display: inline-block; padding: 0 14px; border-radius: 10px; background: #1b1430; color: #fff; font-family: Inter; font-size: 13px; }
+.cost { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.cost > div { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; border-radius: 8px; background: #ffffff66; border: 1px solid #c9bde6; }
+.cost i { font-style: normal; font-size: 18px; color: #6d55a8; line-height: 1; } .cost span { font-size: 12px; color: #4a3a7a; } .cost b { font: 700 22px Georgia; color: #1a1030; }
+.rngline { margin-top: 8px; padding-top: 6px; border-top: 1px solid #2e2450; font-family: Inter; font-size: 12px; text-align: center; }
+.ic ul { margin: 0; padding-left: 18px; } .ic li { margin: 3px 0; }
+@media (max-width: 900px) { .ic-g, .ic-r2, .ic-r3, .ic-b3, .ic-top { grid-template-columns: 1fr; } .ic-top .kind { text-align: center; } }
+
+.cols2 > *, .cols3 > * { min-width: 0; }
+@media (max-width: 760px) {
+  .cols2, .cols3 { grid-template-columns: minmax(0, 1fr); }
+  .cols3 > :nth-child(3) { order: 2; } .cols3 > :nth-child(2) { order: 3; } /* en celular: ficha, inventario, y luego stats */
+  .skill { min-width: 0; flex: 1 1 40%; white-space: normal; }
+  .fc { width: 128px; }
+  header { padding: 8px 10px; }
+  nav { order: 3; flex-basis: 100%; }
+  #who { margin-left: auto; }
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="pick">
+    <h1>Backrooms RPG</h1>
+    <p class="muted">Elige tu personaje. La primera vez creas tu clave; después solo la escribes.</p>
+    <div id="roster" class="roster"></div>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header><span class="title">Backrooms</span><nav id="nav"></nav><span id="who"></span></header>
+  <main id="view"></main>
+</div>
+<div id="modal" hidden><div id="mbody" class="box"></div></div>
+<div id="bg"></div>
+<div id="toast"></div>
+<div id="fx"></div>
+
+<script type="module">
+import { STATS, money, parseMoney, SLOTS, SLOT_TYPES, RAREZAS, RANGOS, AMENAZA, canFrom, targets, affected, autoTarget, matchItem, coinValue, CREATURE_PROMPT, ITEM_PROMPT, HELP_TXT } from './shared.js';
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const fx = n => Math.round(n * 100) / 100;
+const LBL = { FUE: 'Fuerza', CON: 'Constitución', AGI: 'Agilidad', DES: 'Destreza', INT: 'Inteligencia', SAB: 'Sabiduría', CAR: 'Carisma',
+  PV: 'Vida', PMA: 'Maná', PE: 'Energía', ATKF: 'Ataque físico', ATKM: 'Ataque mágico', DEFF: 'Defensa física', DEFM: 'Defensa mágica',
+  ESQ: 'Esquiva', PREF: 'Precisión física', PREM: 'Precisión mágica', INI: 'Iniciativa', PA: 'Puntos de acción', PM: 'Puntos de movimiento', HAB: 'Ranuras de habilidad' };
+const BONUS = { ATKF: 10, ATKM: 10, DEFF: 10, DEFM: 10, PREF: 10, PREM: 10, INI: 10, ESQ: 20 }; // bonificación = valor / N redondeado abajo
+const COMBAT = ['ATKF', 'ATKM', 'DEFF', 'DEFM', 'ESQ', 'PREF', 'PREM', 'INI'];
+const TIPO = { fisico: 'Físico', magico: 'Mágico', cura: 'Cura', invocacion: 'Invocación', efecto: 'Efecto' };
+const AMZ = { hostilidad: 'Hostilidad', fisica: 'Peligrosidad física', magica: 'Peligrosidad mágica', mental: 'Peligrosidad mental', biologica: 'Peligrosidad biológica',
+  radiologica: 'Peligrosidad radiológica', anomala: 'Peligrosidad anómala', ambiental: 'Peligrosidad ambiental', espacial: 'Peligrosidad espacial',
+  temporal: 'Peligrosidad temporal', social: 'Peligrosidad social', parasitaria: 'Peligrosidad parasitaria' };
+const RCOL = r => { const i = RAREZAS.indexOf(r); return i < 0 ? '#b8b8b8' : i < 4 ? ['#b8b8b8', '#5bd16a', '#4fa3ff', '#b06bff'][i] : i < 9 ? '#e8c547' : i < 14 ? '#ff8a3d' : i < 21 ? '#ff4fa3' : '#00ffd5'; };
+// clase de brillo según la categoría de rareza (básica, maestría, trascendental, absoluta, Error 404)
+const rclass = r => { const i = RAREZAS.indexOf(r); return 'rar ' + (i >= 21 ? 'rar-a rar-x' : i >= 14 ? 'rar-a' : i >= 9 ? 'rar-t' : i >= 4 ? 'rar-m' : ''); };
+const dclass = v => 'rar ' + (v >= 8 ? 'rar-a' : v >= 5 ? 'rar-t' : v >= 3 ? 'rar-m' : ''); // peligrosidad del bestiario
+const glyph = it => it.slot && ['mano', 'dosmanos', 'pesada'].includes(it.slot) ? '⚔' : it.slot === 'secundaria' ? '⛉' : it.consumible ? '✚'
+  : ['anillo', 'pulsera'].includes(it.slot) ? '◯' : ['reliquia', 'talisman', 'foco', 'especial'].includes(it.slot) ? '✦' : it.slot ? '▣' : '◆';
+const LEVEL_COL = v => v <= 1 ? '#5bd16a' : v <= 3 ? '#b5d14f' : v <= 5 ? '#e8c547' : v <= 7 ? '#ff8a3d' : '#e5533d';
+
+
+let navAnim = false, lastView = '', charTab = 'inventario', selSlot = null, selItem = null, invSort = 'rareza', lastRoomSeen = null; // la próxima pintada viene de navegar: animar entrada
+// Cambiar de pantalla con View Transitions (nativo) + entrada escalonada de las cartas
+function nav(fn) { navAnim = true; const run = () => { fn(); render(); }; document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches ? document.startViewTransition(run) : run(); }
+let st = null, me = null, tab = 'historia', roomId = null, charView = null, creatureView = null, pending = null, lastNotif = '';
+
+// ---------- red ----------
+async function api(path, data, headers = { 'content-type': 'application/json' }) {
+  const r = await fetch(path, { method: 'POST', headers, body: headers['content-type'] === 'application/json' ? JSON.stringify(data) : data });
+  const j = await r.json().catch(() => ({ error: 'error de red' }));
+  if (j.error) { toast(j.error); return null; }
+  return j;
+}
+const act = (type, data = {}) => api('/api/act', { ...data, type });
+const upload = async file => (await api('/api/upload', file, { 'content-type': file.type }))?.url;
+function toast(m, ok) { const t = $('#toast'); t.textContent = m; t.className = ok ? 'ok on' : 'on'; clearTimeout(t._t); t._t = setTimeout(() => t.className = '', 4000); }
+async function copy(text, title) {
+  try { await navigator.clipboard.writeText(text); toast('Copiado', true); }
+  catch { modal(`<h3>${esc(title)}</h3><textarea rows="18" onfocus="this.select()">${esc(text)}</textarea><div class="btns"><button data-do="close">Cerrar</button></div>`); }
+}
+
+// Entrada: elegir personaje → clave (la primera vez se crea)
+// Con Discord configurado: botón "Entrar con Discord"; la primera vez, elegir personaje (los ya ligados no salen).
+const ERRS = { sesion: 'Se venció el intento, vuelve a entrar.', discord: 'Discord no dejó entrar, intenta otra vez.' };
+let claimToken = new URLSearchParams(location.search).get('elegir');
+async function showRoster() {
+  $('#roster').classList.remove('single');
+  const err = new URLSearchParams(location.search).get('error'); if (err) { toast(ERRS[err] ?? err); history.replaceState(null, '', '/'); }
+  const r = await (await fetch(`/api/roster${claimToken ? `?elegir=${claimToken}` : ''}`)).json(), last = (() => { try { return localStorage.getItem('pj'); } catch { return null; } })();
+  if (r.discord && !(claimToken && r.nombre)) {
+    claimToken = null; history.replaceState(null, '', '/');
+    $('#login .pick > p').textContent = 'Entra con tu cuenta de Discord. La primera vez eliges tu personaje.';
+    $('#roster').classList.add('single');
+    return void ($('#roster').innerHTML = `<div class="box passbox"><div class="img dclogo">✦</div><a class="big dcbtn" href="/api/auth/discord">Entrar con Discord</a></div>`);
+  }
+  if (claimToken) $('#login .pick > p').textContent = `Hola ${r.nombre}: elige tu personaje. Queda ligado a tu Discord (y el bot también te reconoce).`;
+  const card = (who, name, sub, img, color, claimed, cls = '') => `<div class="box pj ${cls}" data-who="${who}" style="animation-delay:${Math.random() * 120 | 0}ms">
+    <div class="img" style="--c:${img ? `url(${img})` : color ?? '#333'}">${img ? '' : esc(name[0])}</div><b>${esc(name)}</b><small>${esc(sub)}</small>${claimed ? '' : '<span class="new">nuevo</span>'}</div>`;
+  const list = [...r.chars].sort((a, b) => (String(b.id) === last) - (String(a.id) === last) || a.name.localeCompare(b.name));
+  const shown = claimToken ? list.filter(c => !c.linked) : list;
+  $('#roster').innerHTML = shown.map(c => card(c.id, c.name, [c.jugador && `de ${c.jugador}`, c.raza].filter(Boolean).join(' · ') || `Nivel ${c.nivel}`, c.img, c.color, claimToken ? !c.pass : c.claimed).replace('data-who', `data-pass="${c.pass ? 1 : ''}" data-who`)).join('')
+    + (claimToken ? '' : card('dm', 'Dungeon Master', 'La que narra', null, null, r.dm, 'dmc').replace('>D<', '>✦<'));
+}
+$('#roster').onclick = async e => {
+  const el = e.target.closest('[data-who]');
+  if (!el) return;
+  const who = el.dataset.who, isNew = !!el.querySelector('.new'), img = el.querySelector('.img').getAttribute('style'), name = el.querySelector('b').textContent;
+  const claimed = async pass => { if (await api('/api/auth/discord/claim', { token: claimToken, charId: +who, pass })) { claimToken = null; history.replaceState(null, '', '/'); boot(); } };
+  if (claimToken && !el.dataset.pass) return void claimed(); // si se equivoca, la DM lo libera con "Reiniciar clave"
+  $('#roster').classList.add('single');
+  $('#roster').innerHTML = `<form class="box passbox" id="fpass"><div class="img" style="${img}">${el.querySelector('.img').textContent}</div><h2>${esc(name)}</h2>
+    <p class="muted">${claimToken ? 'Este personaje ya tenía clave: escríbela una vez para ligarlo a tu Discord.' : isNew ? 'Primera vez: crea tu clave (mínimo 4). No la olvides; si pasa, la DM la puede reiniciar.' : 'Escribe tu clave.'}</p>
+    <input name="pass" type="password" placeholder="${isNew ? 'Nueva clave' : 'Tu clave'}" autocomplete="${isNew ? 'new-password' : 'current-password'}" required minlength="4" autofocus>
+    ${isNew ? '<input name="pass2" type="password" autocomplete="new-password" placeholder="Repite la clave" required style="margin-top:6px">' : ''}
+    <div class="btns" style="justify-content:center;margin-top:10px"><button class="big">${isNew ? 'Crear clave y entrar' : 'Entrar'}</button><button type="button" id="otherpj">Otro personaje</button></div></form>`;
+  $('#otherpj').onclick = showRoster;
+  $('#fpass').onsubmit = async ev => {
+    ev.preventDefault();
+    const v = Object.fromEntries(new FormData(ev.target));
+    if (isNew && v.pass !== v.pass2) return toast('Las claves no coinciden');
+    if (claimToken) return claimed(v.pass); // personaje que ya tenía clave: se pide una vez para ligarlo a Discord
+    if (await api('/api/login', { who, pass: v.pass })) { try { localStorage.setItem('pj', who); } catch {} boot(); }
+  };
+};
+async function boot() {
+  const r = await fetch('/api/me');
+  if (!r.ok) { $('#login').hidden = false; $('#app').hidden = true; return showRoster(); }
+  me = await r.json();
+  $('#login').hidden = true; $('#app').hidden = false;
+  let last = '';
+  new EventSource('/api/events').onmessage = e => { if (e.data === last) return; last = e.data; st = JSON.parse(e.data); render(); };
+}
+
+// ---------- datos ----------
+const ch = id => st.chars.find(c => c.id === id);
+const mine = () => st.chars.find(c => c.owner === me.name);
+const room = () => st.rooms.find(r => r.id === roomId);
+const entOf = f => f.charId ? ch(f.charId) : f.e;
+const abOf = e => e.allAbilities ?? e.abilities;
+const curF = r => r.status === 'combat' ? r.fighters.find(f => f.fid === r.order[r.turn]) : null;
+const canCtl = f => f && (me.dm || entOf(f)?.owner === me.name);
+const isAlive = f => { const e = entOf(f); return !!e && !e.dead; };
+const equippedUids = c => new Set(Object.values(c.equip));
+
+// ---------- piezas de UI ----------
+const face = (e, cls = 'port') => `<div class="${cls}" style="--c:${e.img ? `url(${e.img})` : e.color ?? '#555'}">${e.img ? '' : esc((e.name ?? e.nombre ?? '?')[0])}</div>`;
+const bar = (n, v, max, color, hide, cls = '') => { const p = max ? Math.max(0, Math.min(1, v / max)) : 0;
+  return `<div class="bar ${cls}" style="--b:${color}" data-p="${p}"><b class="g" style="--p:${p}"></b><i style="--p:${p}"></i><span>${n} ${hide ? `${Math.round(p * 100)}%` : `${fx(v)} / ${fx(max)}`}</span></div>`; };
+const pips = (v, max, cls, color) => Array.from({ length: Math.min(max, 20) }, (_, i) => `<i class="pip ${cls} ${i < v ? '' : 'off'}" style="--p:${color}"></i>`).join('');
+const cost = a => [(a.golpes ?? 1) > 1 && `×${a.golpes}`, a.pa && `${a.pa} PA`, a.pm && `${a.pm} PM`, a.mana && `${a.mana} maná`, a.en && `${a.en} energía`].filter(Boolean).join(' · ') || 'gratis';
+const dots = (on, cls) => `<i class="${on[0] ? cls : ''}"></i><i class="${on[1] ? cls : ''}"></i>`;
+const rowsOf = v => v === 'cualquiera' || v === 'ambas' ? [1, 1] : [v === 'vanguardia', v === 'retaguardia'];
+// "●○ vanguardia → ●● enemigos (ambas filas) · uno"  (puntitos: vanguardia, retaguardia)
+function rangeHtml(a) {
+  if (a.tipo === 'invocacion') return `<span class="rng">invoca ${a.cantidad > 1 ? `${a.cantidad}× ` : ''}${esc(a.invoca || '?')}</span>`;
+  const from = `${dots(rowsOf(a.desde), 'on')} ${a.desde === 'cualquiera' ? 'cualquier fila' : a.desde}`;
+  if (a.lado === 'yo') return `<span class="rng">${from} → a sí mismo</span>`;
+  const obj = { uno: 'uno', fila: 'toda la fila', todos: 'todos', aleatorio: 'al azar' }[a.objetivo];
+  return `<span class="rng">${from} → ${dots(rowsOf(a.alcanza), a.lado === 'aliado' ? 'ally' : 'foe')} ${a.lado === 'aliado' ? 'aliados' : 'enemigos'} (${a.alcanza === 'ambas' ? 'ambas filas' : a.alcanza}) · ${obj}</span>`;
+}
+// "al golpear: Miedo 2t (no puede atacar)" — los efectos en palabras
+const CUANDO_TX = { al_golpear: 'Al golpear', al_usar: 'Al usar', al_recibir_golpe: 'Al recibir un golpe', inicio_turno: 'Al empezar su turno' };
+const stTx = x => [x.por_turno?.dano && x.por_turno.dano !== '0' ? `${x.por_turno.dano} de daño por turno` : '', x.por_turno?.curar && x.por_turno.curar !== '0' ? `cura ${x.por_turno.curar} por turno` : '',
+  ...Object.entries(x.mods ?? {}).map(([k, v]) => `${v >= 0 ? '+' : ''}${v} ${LBL[k] ?? k}`), x.no_ataca && 'no puede atacar', x.pierde_turno && 'pierde el turno', x.no_magia && 'sin magia', x.sin_energia && 'no gasta energía'].filter(Boolean).join(', ');
+const acTx = x => x.dano != null ? `${x.dano} de daño ${x.tipo}` : x.curar != null ? `cura ${x.curar} PV` : x.curar_mana != null ? `+${x.curar_mana} maná` : x.curar_energia != null ? `+${x.curar_energia} energía`
+  : x.quitar_mana != null ? `−${x.quitar_mana} maná` : x.quitar_energia != null ? `−${x.quitar_energia} energía` : x.quitar_estado ? `quita ${x.quitar_estado}`
+  : x.estado ? `<b>${esc(x.estado.nombre)}</b> ${x.estado.turnos} turno${x.estado.turnos > 1 ? 's' : ''}${stTx(x.estado) ? ` (${esc(stTx(x.estado))})` : ''}` : '';
+const efTx = e => `${CUANDO_TX[e.cuando]}${e.si?.objetivo_tiene ? `, si el objetivo tiene ${esc(e.si.objetivo_tiene)}` : ''}${e.si?.yo_tengo ? `, si tiene ${esc(e.si.yo_tengo)}` : ''}${e.si?.vida_objetivo_bajo != null ? `, si el objetivo tiene menos de ${e.si.vida_objetivo_bajo}% de vida` : ''}${e.si?.prob != null ? ` (${e.si.prob}%)` : ''}${e.a === 'yo' ? ', a sí mismo' : ''}: ${e.hacer.map(acTx).join(' · ')}`;
+const efHtml = (efs, pas, notas) => [...(efs ?? []).map(e => `<div class="efx">❂ ${efTx(e)}</div>`),
+  ...(pas ?? []).map(p => `<div class="efx pas">◈ <b>${esc(p.nombre || 'Pasiva')}</b>${p.desc ? `: ${esc(p.desc)}` : ''}${[...Object.entries(p.mods ?? {}).map(([k, v]) => ` ${v >= 0 ? '+' : ''}${v} ${LBL[k] ?? k}`), ...Object.entries(p.mult ?? {}).map(([k, v]) => ` ${LBL[k] ?? k} ×${v}`)].join(',')}${(p.efectos ?? []).map(e => `<div>${efTx(e)}</div>`).join('')}</div>`),
+  notas ? `<div class="efx nota">✎ ${esc(notas)}</div>` : ''].join('');
+const abHtml = (a, extra = '') => `<div class="ab"><b>${esc(a.name)}</b> <span class="tag">${a.pasiva ? 'Pasiva' : TIPO[a.tipo]}</span>${a.elem ? `<span class="tag">${esc(a.elem)}</span>` : ''}${a.rango ? `<span class="tag">${esc(a.rango)}</span>` : ''}${extra}
+  ${a.pasiva ? '' : `<div class="muted">${cost(a)}${a.tipo === 'invocacion' || a.tipo === 'efecto' ? '' : ` · ${a.tipo === 'cura' ? 'cura' : 'daño base'} ${esc(a.base)}${a.dif ? ` · dificultad ${a.dif}` : ''}`}</div>
+  <div class="muted">${rangeHtml(a)}</div>`}${a.desc ? `<div class="muted">${esc(a.desc)}</div>` : ''}${efHtml(a.efectos, a.pasivas, a.notas)}</div>`;
+const subst = (f, d) => f.replace(/\b(FUE|CON|AGI|DES|INT|SAB|CAR|NIVEL)\b/g, m => fx(d[m] ?? 0));
+
+function modal(html, wide) { $('#mbody').innerHTML = html; $('#mbody').className = wide ? 'box wide' : 'box'; $('#modal').hidden = false; }
+const modalWide = html => modal(html, true);
+function confirmBox(html, ok, cb) { confirmCb = cb; modal(`${html}<div class="btns"><button class="big" data-do="confirmOk">${ok}</button><button data-do="close">Cancelar</button></div>`); }
+const closeModal = () => { $('#modal').hidden = true; $('#mbody').innerHTML = ''; };
+$('#modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
+
+// ---------- render ----------
+// Fondo = nivel de la sala que estás viendo, o el de tu última pelea. Fundido suave al cambiar.
+let bgNow = null;
+function updateBg() {
+  const m = (tab === 'personaje' && me.dm && ch(charView)) || mine(); // el personaje que estás viendo
+  const r = room() ?? (m ? [...st.rooms].reverse().find(x => x.fighters.some(f => f.charId === m.id)) : st.rooms.find(x => x.id === lastRoomSeen));
+  const here = m ?? (me.dm ? st.chars.find(c => c.owner && c.nivelId) : null);
+  const lv = st.levels?.find(l => l.id === (room()?.level ?? here?.nivelId ?? r?.level)), url = lv?.img ?? null;
+  if (url === bgNow) return;
+  bgNow = url;
+  const bg = $('#bg'), old = [...bg.children];
+  if (url) {
+    const l = document.createElement('div');
+    l.className = 'bgl'; l.style.setProperty('--c', `url(${url})`); bg.append(l);
+    l.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1200, easing: 'ease-out', fill: 'forwards' });
+  }
+  for (const o of old) o.animate([{ opacity: getComputedStyle(o).opacity }, { opacity: 0 }], { duration: 1200, easing: 'ease-out', fill: 'forwards' }).onfinish = () => o.remove();
+}
+function render() {
+  if (!st) return;
+  const m = mine();
+  if (m?.notif && m.notif !== lastNotif) { lastNotif = m.notif; toast(m.notif, true); act('seen', { id: m.id }); }
+  const tabs = [['historia', 'Historia'], ['personaje', 'Personaje'], ['peleas', 'Peleas'], ['bestiario', 'Bestiario'], ['objetos', 'Objetos'], ...(me.dm ? [['jugadores', 'Jugadores']] : [])];
+  $('#nav').innerHTML = tabs.map(([k, n]) => `<button class="${tab === k ? 'on' : ''}" data-do="tab" data-t="${k}">${n}</button>`).join('')
+    + (me.dm ? `<button data-do="rules">Reglas</button>` : '');
+  $('#who').innerHTML = `<button data-do="logout" title="Cambiar de personaje">${esc(me.dm ? 'DM' : me.name)} ⇄</button>`;
+  const v = { historia: viewStory, personaje: viewChar, peleas: viewFights, bestiario: viewBestiary, objetos: viewItems, jugadores: viewPlayers }[tab];
+  const sb0 = document.activeElement?.classList.contains('qsearch') ? document.activeElement.id : null, caret = document.activeElement?.selectionStart;
+  document.body.classList.toggle('battle', tab === 'peleas' && !!room());
+  const html = v();
+  const ch0 = $('#chat'), stick = !ch0 || ch0.scrollHeight - ch0.scrollTop - ch0.clientHeight < 90, top0 = ch0?.scrollTop;
+  if (html !== lastView || navAnim) { $('#view').innerHTML = html; lastView = html; } // si nada cambió no se redibuja (no parpadea ni pierde el hover)
+  $('#view').classList.toggle('enter', navAnim); navAnim = false;
+  updateBg();
+  afterChar();
+  afterStory(stick, top0);
+  const hud = document.querySelector('.hud');
+  document.body.style.setProperty('--hudh', hud ? `${hud.offsetHeight}px` : '0px');
+  for (const sb of document.querySelectorAll('.qsearch')) { sb.value = Q[sb.id] ?? ''; applySearch(sb.id); if (sb.id === sb0) { sb.focus(); sb.setSelectionRange(caret, caret); } }
+  const r = tab === 'peleas' && room();
+  if (r) afterRoom(r); else openedRoom = null;
+}
+
+// ---------- historia: el chat con el narrador (Gemini) ----------
+// **negritas**, *cursivas* y párrafos; todo lo demás escapado
+const md = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>').split(/\n{2,}/).map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
+const charNamed = n => st.chars.find(c => c.name === n);
+function msgHtml(x) {
+  if (x.tipo === 'narrador') return `<div class="msg nar" data-mid="${x.id}">${md(x.texto)}</div>`;
+  if (x.tipo === 'evento') return me.dm ? `<div class="msg sys" data-mid="${x.id}" title="Solo lo ve la DM">🔒 ${esc(x.texto)}</div>` : '';
+  if (x.tipo === 'jugador' || x.tipo === 'ooc') { const c = charNamed(x.autor), meMsg = (me.dm && x.autor === 'DM') || c?.owner === me.name;
+    return `<div class="msg pj ${meMsg ? 'me' : ''} ${x.autor === 'DM' ? 'dm' : ''} ${x.tipo === 'ooc' ? 'ooc' : ''}" data-mid="${x.id}" ${x.tipo === 'ooc' ? 'title="Fuera de rol"' : ''}>${c ? `<div class="av" style="--c:${c.img ? `url(${c.img})` : c.color}"></div>` : '<div class="av dm">✦</div>'}<div class="bub"><b>${esc(x.autor)}</b>${md(x.texto)}</div></div>`; }
+  if (x.tipo === 'dados') return `<div class="msg dice ${/✔/.test(x.texto) ? 'ok' : /✘/.test(x.texto) ? 'no' : ''}" data-mid="${x.id}"><span class="d20">⬢</span>${esc(x.texto.replace(/  \[.*\]$/, ''))}<small>${esc(/\[(.*)\]$/.exec(x.texto)?.[1] ?? '')}</small></div>`;
+  return `<div class="msg ${x.tipo === 'accion' ? 'act' : x.tipo === 'error' ? 'err' : 'sys'}" data-mid="${x.id}">${esc(x.texto)}</div>`;
+}
+function viewStory() {
+  const m = mine(), party = st.chars.filter(c => c.owner);
+  const pj = c => `<div class="pmem ${c.id === m?.id ? 'me' : ''}"><div class="av" style="--c:${c.img ? `url(${c.img})` : c.color}"></div><div class="grow"><b>${esc(c.name)}</b>
+    <small>📍 ${esc(c.lugar || '¿?')} · día ${c.tiempo?.dia ?? 1}, ${String(c.tiempo?.hora ?? 8).padStart(2, '0')}:00</small>${bar('PV', c.cur.pv, c.der.PV, 'var(--hp)')}${(c.st ?? []).length ? `<div class="sts" style="justify-content:flex-start">${c.st.map(x => `<span class="stc bad">${esc(x.nombre)} <small>${x.turnos}</small></span>`).join('')}</div>` : ''}</div></div>`;
+  const dm = me.dm ? `<div class="box dmbox"><h3 style="margin-top:0">Narrador</h3>
+    <label class="chk"><input type="checkbox" data-do="aiAuto" ${st.ai?.auto ? 'checked' : ''}> Responde solo a cada !r</label>
+    <div class="btns"><button class="big" data-do="narrar" ${st.ai?.busy ? 'disabled' : ''}>Narrar ahora</button><button data-do="deshacer" ${st.ai?.busy ? 'disabled' : ''} title="Vuelve el juego a como estaba antes de su última respuesta">Deshacer su última respuesta</button></div>
+    <div class="btns"><button data-do="aiCfg">Instrucciones y manual</button><button data-do="memView">Memoria (${st.memoria?.length ?? 0})</button><button class="danger" data-do="borrarChat">Borrar historia</button></div></div>` : '';
+  return `<div class="story"><section class="box st-main"><div id="chat">${st.chat.map(msgHtml).join('') || '<div class="muted empty">Aquí empieza la historia.<br>Escribe <b>!r</b> y lo que hace tu personaje para que el narrador responda. Lo que escribas sin <b>!</b> es charla fuera de rol. <b>!help</b> muestra todos los comandos.</div>'}
+      ${st.ai?.busy ? '<div class="typing">El narrador está escribiendo<span>.</span><span>.</span><span>.</span></div>' : ''}</div>
+      ${st.aiOk ? '' : '<div class="box banner" style="margin:8px 0 0">Falta la clave de Gemini en el servidor: el narrador no puede responder.</div>'}
+      <form id="fsay" class="say"><textarea id="chatin" class="qsearch" rows="2" placeholder="${me.dm ? '!r lo que quieres que pase (el narrador te obedece) · !help · sin ! = charla' : m ? `!r lo que hace ${esc(m.name)} · !help para ver comandos · sin ! = charla` : 'Escribe…'}"></textarea><button class="big">Enviar</button></form></section>
+    <aside class="st-side"><div class="box party"><h3 style="margin-top:0">Grupo</h3>${party.map(pj).join('') || '<div class="muted">Nadie ha entrado.</div>'}</div>${dm}</aside></div>`;
+}
+let lastMid = null;
+function afterStory(stick, top0) {
+  const ch = $('#chat'); if (!ch) return;
+  if (stick) ch.scrollTop = ch.scrollHeight; else ch.scrollTop = top0;
+  const ids = [...ch.querySelectorAll('[data-mid]')];
+  if (lastMid != null && !RM.matches) ids.filter(e => +e.dataset.mid > lastMid).forEach((e, i) => e.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: i * 70, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }));
+  lastMid = Math.max(lastMid ?? 0, ...ids.map(e => +e.dataset.mid));
+}
+function aiCfg() {
+  modal(`<h2>Narrador</h2><form id="faicfg"><label>Instrucciones (estilo, tono, qué hacer y qué no)<textarea name="prompt" rows="6">${esc(st.ai?.prompt ?? '')}</textarea></label>
+    <label>Manual del juego: pega aquí las reglas, la tabla de razas, el lore… (el narrador lo lee siempre)<textarea name="manual" rows="12">${esc(st.ai?.manual ?? '')}</textarea></label>
+    <div class="btns"><button class="big">Guardar</button><button type="button" data-do="close">Cancelar</button></div></form>`);
+}
+function memView() {
+  modal(`<h2>Memoria de la campaña</h2><p class="muted">Lo que el narrador nunca olvida: global (de la campaña) y de cada personaje. La va llenando solo; también puedes agregar o borrar.</p>
+    ${(st.memoria ?? []).map(x => `<div class="rec"><div class="grow">#${x.id} <span class="tag">${x.char ? esc(ch(x.char)?.name ?? '¿?') : 'global'}</span> ${esc(x.texto)}</div><button class="xs danger" data-do="memDel" data-id="${x.id}">✕</button></div>`).join('') || '<div class="muted">Vacía.</div>'}
+    <form id="fmem" class="row" style="margin-top:10px"><input name="texto" placeholder="Ej. El NPC Héctor les debe un favor" required><button class="big" style="flex:none">Agregar</button></form>
+    <div class="btns"><button data-do="close">Cerrar</button></div>`);
+}
+document.addEventListener('keydown', e => { if (e.target.id === 'chatin' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); e.target.form.requestSubmit(); } });
+
+// ---------- personaje: ficha, equipo, inventario ----------
+const SLOT_GL = { casco: '⛑', cara: '◐', armadura: '▣', capa: '❖', hombrera: '◢', guantes: '✋', cinturon: '═', piernas: '║', botas: '▙', anillo: '◯', pulsera: '◎', mano: '⚔', pesada: '⚒', secundaria: '⛉', foco: '✧', reliquia: '✦', talisman: '✶', especial: '✪' };
+const DOLL_L = ['casco', 'hombro_i', 'armadura', 'guantes', 'mano1'], DOLL_R = ['cara', 'hombro_d', 'capa', 'cinturon', 'mano2'], DOLL_B = ['pesada', 'secundaria', 'piernas', 'botas', 'foco'];
+const STRIPS = [['Anillos', 'anillo'], ['Pulseras', 'pulsera'], ['Reliquias', 'reliquia'], ['Talismanes', 'talisman'], ['Especiales', 'especial']];
+const charInFight = c => st.rooms.some(r => r.status === 'combat' && r.fighters.some(f => f.charId === c.id));
+function viewChar() {
+  const c = (me.dm && ch(charView)) || mine();
+  if (!c) return `<div class="box">${me.dm ? 'Elige o crea un personaje en <b>Jugadores</b>.' : 'La DM todavía no te creó personaje.'}</div>`;
+  const d = c.der, own = me.dm || c.owner === me.name;
+  const info = [['Lugar', c.lugar], ['Raza', c.raza], ['Clases', c.clases], ['Raíz espiritual', c.raiz], ['Facción', c.faccion], ['Dinero', money(c.dinero)]].filter(([, v]) => v);
+  let a = `<section class="box"><div class="row" style="align-items:center;flex:none">${face(c)}<div><h2>${esc(c.name)}</h2>
+      <span class="tag">Nivel ${c.nivel}</span>${c.owner ? `<span class="tag">${esc(c.owner)}</span>` : ''}</div></div>
+    ${c.xpMax ? bar('XP', c.xp, c.xpMax, '#7b4dff') : ''}
+    ${bar('PV', c.cur.pv, d.PV, 'var(--hp)')}${bar('Maná', c.cur.pma, d.PMA, 'var(--mp)')}${bar('Energía', c.cur.pe, d.PE, 'var(--en)')}`;
+  if (c.muerte) a += `<div class="box banner" style="margin-top:10px"><b>${c.muerte.intentos >= 5 ? 'Muerte definitiva' : `Agonizando · intento ${c.muerte.intentos + 1}/5 · necesita ${90 - 10 * c.muerte.intentos}+ en d100`}</b>
+    ${own && c.muerte.intentos < 5 ? `<div class="btns" style="justify-content:center"><button class="big" data-do="survive" data-id="${c.id}">Tirada de supervivencia</button></div>` : ''}</div>`;
+  a += `<table style="margin-top:8px">${info.map(([k, v]) => `<tr><td>${k}</td><td>${esc(v)}</td></tr>`).join('')}</table>`;
+  for (const [k, n] of [['estados', 'Estados alterados'], ['secuelas', 'Secuelas'], ['rasgos', 'Rasgos y títulos'], ['aliados', 'Aliados y criaturas'], ['desc', 'Descripción'], ['notas', 'Notas']])
+    if (c[k]) a += `<h4>${n}</h4><div class="muted" style="white-space:pre-wrap">${esc(c[k])}</div>`;
+  if (me.dm) a += `<div class="btns"><button class="big" data-do="editChar" data-id="${c.id}">Editar</button><button data-do="restore" data-id="${c.id}">Restaurar</button></div>`;
+  a += `</section>`;
+  const tabs = [['inventario', 'Inventario'], ['ficha', 'Ficha'], ['habilidades', 'Habilidades'], ['recetas', 'Recetas']];
+  const body = charTab === 'ficha' ? statsTab(c) : charTab === 'habilidades' ? `<section class="box">${grimoire(c, own)}</section>` : charTab === 'recetas' ? recipesTab(c, own) : invView(c, own);
+  return `<div class="charlay">${a}<div><div class="ctabs">${tabs.map(([k, n]) => `<button class="${charTab === k ? 'on' : ''}" data-do="ctab" data-t="${k}">${n}</button>`).join('')}</div>${body}</div></div>`;
+}
+function statsTab(c) {
+  const d = c.der, bon = k => c.allBonos.filter(b => b.stat === k), brk = k => bon(k).map(b => `${b.val >= 0 ? '+' : ''}${fx(b.val)} ${esc(b.src || '')}`).join(', ');
+  return `<div class="cols2" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><section class="box"><h3 style="margin-top:0">Estadísticas</h3><table>${STATS.map(s => `<tr><td>${LBL[s]} (${s})${bon(s).length ? `<small>base ${fx(c.stats[s])} · ${brk(s)}</small>` : ''}</td><td>${fx(d[s])}</td></tr>`).join('')}</table>
+      ${c.res || c.deb || c.inm ? `<h3>Resistencias</h3><table><tr><td>Resiste</td><td>${esc(c.res) || '—'}</td></tr><tr><td>Débil a</td><td>${esc(c.deb) || '—'}</td></tr><tr><td>Inmune</td><td>${esc(c.inm) || '—'}</td></tr></table>` : ''}</section>
+    <section class="box"><h3 style="margin-top:0">Combate</h3><table>${COMBAT.map(k => `<tr><td>${LBL[k]}<small>${esc(st.formulas[k] ?? '')}${bon(k).length ? ` · ${brk(k)}` : ''}</small></td><td>${fx(d[k])}<small>+${Math.floor(d[k] / BONUS[k])}${k === 'ESQ' ? ' a esquivar' : ''}</small></td></tr>`).join('')}
+      <tr><td>PA / PM</td><td>${d.PA} / ${d.PM}</td></tr></table></section></div>`;
+}
+// Inventario estilo RPG: muñeco con espacios, mochila que se filtra al tocar un espacio, panel de detalle que compara.
+function invView(c, own) {
+  const eq = equippedUids(c), lock = !own || charInFight(c), d = c.der;
+  if (selItem && !c.inv.some(i => i.uid === selItem)) selItem = null;
+  const slotBox = (k, sm) => { const s = SLOTS.find(x => x.key === k), it = c.inv.find(i => i.uid === c.equip[k]);
+    return `<div class="dslot ${sm ? 'sm' : ''} ${it ? `full ${rclass(it.rareza)}` : ''} ${selSlot === k ? 'sel' : ''}" ${it ? `style="--r:${RCOL(it.rareza)}" data-u="${it.uid}" ${lock ? '' : 'draggable="true"'}` : ''}
+      data-do="pickSlot" data-slot="${k}" data-c="${c.id}" title="${esc(s.label)}${it ? ` · ${esc(it.nombre)}` : ''}">
+      ${it ? `<div class="art ${it.img ? '' : 'ph'}" style="--c:${it.img ? `url(${it.img})` : 'none'}">${it.img ? '' : glyph(it)}</div>` : `<span class="gl">${SLOT_GL[s.type]}</span>`}${sm ? '' : `<small>${esc(s.label)}</small>`}</div>`; };
+  const doll = `<section class="box dollbox"><div class="inv-head"><h3>Equipo</h3><span class="muted">${new Set(Object.values(c.equip)).size} equipado(s)</span></div>
+    <div class="doll"><div class="dcol l">${DOLL_L.map(k => slotBox(k)).join('')}</div>
+      <div class="dcenter">${face(c, 'dport')}<div class="dstats">${[['PV', d.PV], ['PA', d.PA], ['ATKF', d.ATKF], ['ATKM', d.ATKM], ['DEFF', d.DEFF], ['DEFM', d.DEFM], ['ESQ', d.ESQ], ['INI', d.INI]].map(([k, v]) => `<span title="${LBL[k]}">${k}<b>${fx(v)}</b></span>`).join('')}</div></div>
+      <div class="dcol r">${DOLL_R.map(k => slotBox(k)).join('')}</div>
+      <div class="drow">${DOLL_B.map(k => slotBox(k)).join('')}</div></div>
+    <div class="strips">${STRIPS.map(([n, t]) => `<div class="strip"><span>${n}</span><div>${SLOTS.filter(x => x.type === t).map(x => slotBox(x.key, true)).join('')}</div></div>`).join('')}</div>
+    ${lock && own ? '<div class="muted" style="margin-top:8px">En pelea no se puede cambiar el equipo.</div>' : own ? '<div class="muted" style="margin-top:8px">Toca un espacio para ver qué cabe ahí, o arrastra objetos.</div>' : ''}</section>`;
+  const kind = it => it.slot ? 'equipables' : it.consumible ? 'consumibles' : 'otros';
+  const fitsSel = it => it.slot && selSlot && (it.slot === 'dosmanos' ? ['mano1', 'mano2'] : SLOTS.filter(x => x.type === it.slot).map(x => x.key)).includes(selSlot);
+  const sorters = { rareza: (x, y) => RAREZAS.indexOf(y.rareza) - RAREZAS.indexOf(x.rareza) || x.nombre.localeCompare(y.nombre), nombre: (x, y) => x.nombre.localeCompare(y.nombre), tipo: (x, y) => (x.tipo || '').localeCompare(y.tipo || '') || x.nombre.localeCompare(y.nombre) };
+  const items = c.inv.filter(it => selSlot ? fitsSel(it) : invFilter === 'todo' || kind(it) === invFilter).sort(sorters[invSort]);
+  const sl = selSlot && SLOTS.find(x => x.key === selSlot);
+  const bag = `<section class="box"><div class="inv-head"><h3>Mochila</h3><span class="muted">${c.inv.reduce((t, i) => t + i.cant, 0)} objetos · ${money(c.dinero)}</span></div>
+    ${sl ? `<div class="forslot"><span>Para <b>${esc(sl.label)}</b>: ${items.length} ${items.length === 1 ? 'objeto' : 'objetos'}</span><button data-do="pickSlot" data-slot="${selSlot}">Ver todo ✕</button></div>`
+      : `<div class="chips">${[['todo', 'Todo'], ['equipables', 'Equipables'], ['consumibles', 'Consumibles'], ['otros', 'Materiales y otros']].map(([k, n]) =>
+        `<button class="${invFilter === k ? 'on' : ''}" data-do="invf" data-f="${k}">${n} <span class="muted">${c.inv.filter(it => k === 'todo' || kind(it) === k).length}</span></button>`).join('')}</div>`}
+    <div class="baghead">${c.inv.length > 8 ? `<input id="invsearch" class="qsearch" placeholder="Buscar objeto…" autocomplete="off" style="flex:1;min-width:140px">` : '<span style="flex:1"></span>'}
+      <select data-sort="1">${[['rareza', 'Rareza'], ['nombre', 'Nombre'], ['tipo', 'Tipo']].map(([k, n]) => `<option value="${k}" ${invSort === k ? 'selected' : ''}>Ordenar: ${n}</option>`).join('')}</select></div>
+    <div class="igrid dropzone" data-drop="bag" data-c="${c.id}">${items.map(it => `<div class="itile ${rclass(it.rareza)} ${selItem === it.uid ? 'sel' : ''}" style="--r:${RCOL(it.rareza)}" data-do="pickItem" data-c="${c.id}" data-u="${it.uid}"
+        data-in="invsearch" data-s="${esc(`${it.nombre} ${it.rareza} ${it.tipo} ${it.subtipo}`.toLowerCase())}" title="${esc(it.nombre)}" ${own && !lock && it.slot ? 'draggable="true"' : ''}>
+      <div class="th ${it.img ? '' : 'ph'}" style="--c:${it.img ? `url(${it.img})` : 'none'}">${it.img ? '' : glyph(it)}${it.cant > 1 ? `<span class="q">x${it.cant}</span>` : ''}${eq.has(it.uid) ? '<span class="eq">✓</span>' : ''}</div>
+      <b>${esc(it.nombre)}</b><small>${esc(it.rareza)}${it.rango ? ` · ${it.rango}` : ''}</small></div>`).join('')
+      || `<div class="muted" style="grid-column:1/-1">${sl ? `No tienes nada que vaya en ${esc(sl.label.toLowerCase())}.` : 'Vacío'}</div>`}</div></section>`;
+  const cur = (selItem && c.inv.find(i => i.uid === selItem)) || (selSlot && c.inv.find(i => i.uid === c.equip[selSlot]));
+  return `<div class="invlay">${doll}${bag}<section class="box idetail">${cur ? itemDetail(c, cur, own, lock) : `<h3 style="margin-top:0">Detalle</h3><p class="muted">Toca un objeto de la mochila o un espacio del equipo.${own ? ' Doble clic en un objeto lo equipa.' : ''}</p>`}</section></div>`;
+}
+// Panel de detalle: lo esencial del objeto + comparación con lo que tienes puesto en ese espacio.
+function itemDetail(c, it, own, lock) {
+  const on = equippedUids(c).has(it.uid), keys = it.slot ? (it.slot === 'dosmanos' ? ['mano1', 'mano2'] : SLOTS.filter(x => x.type === it.slot).map(x => x.key)) : [];
+  const target = on ? Object.keys(c.equip).find(k => c.equip[k] === it.uid) : keys.includes(selSlot) ? selSlot : keys.find(k => !c.equip[k]) ?? keys[0];
+  const now = !on && target && c.inv.find(i => i.uid === c.equip[target]);
+  const sum = x => { const m = {}; for (const b of x?.bonos ?? []) m[b.stat] = (m[b.stat] ?? 0) + b.val; return m; };
+  const A = sum(it), B = sum(now), diff = [...new Set([...Object.keys(A), ...Object.keys(B)])].map(k => [k, (A[k] ?? 0) - (B[k] ?? 0)]).filter(([, v]) => v);
+  const k = it.coste ?? {}, cons = it.consumible;
+  const lbl = SLOTS.find(x => x.key === target)?.label;
+  return `<div class="dhead"><div class="dart ${it.img ? '' : 'ph'}" style="--r:${RCOL(it.rareza)};--c:${it.img ? `url(${it.img})` : 'none'}">${it.img ? '' : glyph(it)}</div>
+      <div><h3>${esc(it.nombre)}</h3><div style="color:${RCOL(it.rareza)};font-size:12px;font-weight:600">${esc(it.rareza)}${it.rango ? ` · Rango ${it.rango}` : ''}</div>
+      <div class="muted">${esc([it.tipo, it.subtipo].filter(Boolean).join(' / '))}${it.slot ? ` · ${SLOT_TYPES[it.slot]}` : ''}${it.cant > 1 ? ` · x${it.cant}` : ''}</div></div></div>
+    ${it.dano_base ? `<div class="cmp"><div><span>Daño base</span><b>${esc(it.dano_base)}</b></div><div><span>Coste</span><span>${[k.pa && `${k.pa} PA`, k.energia && `${k.energia} en.`, k.mana && `${k.mana} maná`, k.pm && `${k.pm} PM`].filter(Boolean).join(' · ') || 'gratis'}</span></div><div class="muted" style="justify-content:center;margin-top:4px">${rangeHtml(it)}</div></div>` : ''}
+    ${cons && (cons.pv || cons.mana || cons.energia) ? `<div class="cmp"><div><span>Al usarlo</span><b>${[cons.pv && `+${cons.pv} PV`, cons.mana && `+${cons.mana} maná`, cons.energia && `+${cons.energia} energía`].filter(Boolean).join(', ')}</b></div></div>` : ''}
+    ${it.slot && !on && (diff.length || now) ? `<div class="cmp"><div class="muted" style="margin-bottom:4px">${now ? `En vez de <b>${esc(now.nombre)}</b> (${esc(lbl)})` : `En ${esc(lbl)}`}:</div>
+      ${diff.map(([s, v]) => `<div><span>${esc(LBL[s] ?? s)}</span><span class="${v > 0 ? 'up' : 'dn'}">${v > 0 ? '▲ +' : '▼ '}${fx(v)}</span></div>`).join('') || '<div class="muted">Sin cambios en tus stats</div>'}
+      ${now?.dano_base || it.dano_base ? `<div><span>Daño</span><span>${esc(now?.dano_base || '—')} → <b>${esc(it.dano_base || '—')}</b></span></div>` : ''}</div>`
+      : it.bonos.length ? `<div class="cmp">${it.bonos.map(b => `<div><span>${esc(LBL[b.stat] ?? b.stat)}</span><span class="up">+${fx(b.val)}</span></div>`).join('')}</div>` : ''}
+    <div class="desc">${esc(it.descripcion || it.efecto_base)}</div>
+    <div class="btns">
+      ${own && !lock && it.slot && !on ? `<button class="big" data-do="equipTo" data-c="${c.id}" data-u="${it.uid}" data-s="${target}">Equipar${lbl ? ` en ${esc(lbl)}` : ''}</button>` : ''}
+      ${own && !lock && on ? `<button data-do="unequip" data-c="${c.id}" data-s="${target}">Quitar</button>` : ''}
+      ${own && cons && (cons.pv || cons.mana || cons.energia) ? `<button class="big" data-do="confirmUse" data-c="${c.id}" data-u="${it.uid}">Usar</button>` : ''}
+      <button data-do="invItem" data-c="${c.id}" data-u="${it.uid}">Ficha completa</button>
+      ${me.dm ? `<button class="danger" data-do="takeItem" data-c="${c.id}" data-u="${it.uid}">Quitar del inventario</button>` : ''}</div>`;
+}
+
+// Grimorio estilo Dark Souls: se aprenden todas, se equipan en ranuras (HAB), nunca se borran.
+const Q = {}; // texto de cada buscador, por id
+let invFilter = 'todo', logOpen = innerWidth > 900, confirmCb = null;
+function grimoire(c, own) {
+  const eq = c.abilities.filter(a => c.abEquip.includes(a.id)), rest = c.abilities.filter(a => !c.abEquip.includes(a.id));
+  const slots = c.der.HAB != null ? Math.floor(c.der.HAB) : '∞', full = c.der.HAB != null && eq.length >= c.der.HAB;
+  const extra = c.allAbilities.filter(a => !c.abilities.some(x => x.id === a.id)), lock = st.rooms.some(r => r.status === 'combat' && r.fighters.some(f => f.charId === c.id));
+  const btn = (a, on) => own && !lock ? `<button class="xs" data-do="${on ? 'unequipAb' : 'equipAb'}" data-c="${c.id}" data-id="${a.id}" ${!on && full ? 'disabled title="Ranuras llenas"' : ''}>${on ? 'Quitar' : 'Equipar'}</button>` : '';
+  return `<h3>Habilidades equipadas <span class="muted">(${eq.length}/${slots})</span></h3>
+    ${eq.map(a => abHtml(a, btn(a, true))).join('') || '<div class="muted">Ninguna equipada</div>'}
+    ${extra.map(a => abHtml(a, `<span class="tag">${a.item ? 'de objeto' : 'de equipo'}</span>`)).join('')}
+    ${lock ? '<div class="muted">En pelea no se pueden cambiar.</div>' : ''}
+    <h3>Grimorio <span class="muted">(${c.abilities.length})</span></h3>
+    ${c.abilities.length > 4 ? `<input id="absearch" class="qsearch" list="abnames" placeholder="Buscar por nombre, tipo o elemento…" autocomplete="off" style="margin-bottom:6px">
+      <datalist id="abnames">${c.abilities.map(a => `<option value="${esc(a.name)}">`).join('')}</datalist>` : ''}
+    ${rest.map(a => `<div class="gr-row" data-in="absearch" data-s="${esc(`${a.name} ${TIPO[a.tipo]} ${a.elem} ${a.desc}`.toLowerCase())}">${abHtml(a, btn(a, false))}</div>`).join('') || '<div class="muted">Todas están equipadas</div>'}`;
+}
+function applySearch(id) {
+  const q = (Q[id] ?? '').trim().toLowerCase();
+  document.querySelectorAll(`[data-in="${id}"]`).forEach(r => { r.hidden = !!q && !r.dataset.s.includes(q); });
+}
+document.addEventListener('input', e => { if (e.target.classList.contains('qsearch')) { Q[e.target.id] = e.target.value; applySearch(e.target.id); } });
+
+// ficha de ítem: mismo diseño que el "registro de ítems" de la DM
+function itemCard(it) {
+  const ip = (n, t, body, cls = '') => `<div class="ip ${cls}"><h5><b>${n}</b>${t}</h5>${body}</div>`;
+  const kv = rows => `<table>${rows.filter(([, v]) => v != null && v !== '').map(([k, v]) => `<tr><td>${k}:</td><td>${v}</td></tr>`).join('')}</table>`;
+  const tier = RAREZAS.indexOf(it.rareza) + 1, cons = it.consumible, k = it.coste ?? {};
+  const weapon = it.dano_base ? kv([['Daño base', esc(it.dano_base)], ['Tipo de daño', esc(it.tipo_dano)], ['Crítico', esc(it.critico)], ['Peso', esc(it.peso)]]) + `<div class="rngline">${rangeHtml(it)}</div>`
+    : kv([['Peso', esc(it.peso)]]) + (it.bonos.length ? '' : '<span>Sin estadísticas de combate.</span>');
+  const bonos = it.bonos.map(b => `<span class="pill" style="margin:2px">${b.val >= 0 ? '+' : ''}${fx(b.val)} ${esc(LBL[b.stat] ?? b.stat)}</span>`).join('');
+  return `<div class="ic ${rclass(it.rareza)}" style="--r:${RCOL(it.rareza)}">
+    <div class="ic-top"><span>✦ REGISTRO DE ÍTEMS</span><div><h1>${esc(it.nombre)}</h1><div class="id">${esc(it.identificador)}</div></div>
+      <div class="kind">${esc([it.tipo, it.subtipo].filter(Boolean).join(' / '))}<small>${it.slot ? 'Ítem de equipo' : cons ? 'Consumible' : 'Ítem'}</small></div></div>
+    <div class="ic-g"><div class="ic-img ${it.img ? '' : 'ph'}" style="--c:${it.img ? `url(${it.img})` : 'none'}">${it.img ? '' : glyph(it)}</div>
+      <div class="ic-rows">
+        <div class="ic-r2">${ip(1, 'Identificación', kv([['Nombre', esc(it.nombre)], ['Tipo / Subtipo', esc([it.tipo, it.subtipo].filter(Boolean).join(' / '))], ['Clasificación', esc(it.clasificacion)],
+            ['Rango de poder', it.rango && `<span class="pill">${it.rango}</span>`], ['Rareza', `<span class="pill" style="background:${RCOL(it.rareza)};color:#000">${esc(it.rareza)}${tier ? ` (${tier})` : ''}</span>`], ['Identificador', esc(it.identificador)]]))}
+          ${ip(2, 'Descripción', `<p style="margin:0">${esc(it.descripcion) || '—'}</p>`)}</div>
+        <div class="ic-r3">${ip(3, 'Procedencia', kv([['Origen', esc(it.origen) || 'Desconocido'], ['Obtención', esc(it.obtencion)]]))}${ip(4, 'Estado', `<div>${esc(it.estado) || 'Estable.'}</div>`, 'mid')}
+          ${ip(5, 'Clasificación', `<div>${esc(it.clasificacion || [it.tipo, it.subtipo].filter(Boolean).join(' / '))}${it.slot ? `<br><small>Se equipa en: ${esc(SLOT_TYPES[it.slot])}</small>` : ''}</div>`, 'mid')}</div>
+        <div class="ic-r2">${ip(6, 'Estadísticas de combate', weapon + (bonos ? `<div style="margin-top:6px">${bonos}</div>` : ''), 'dark')}
+          ${ip(7, 'Coste de uso', `<div class="cost"><div><i>◆</i><span>PA</span><b>${k.pa ?? 0}</b></div><div><i>⚡</i><span>Energía</span><b>${k.energia ?? 0}</b></div><div><i>✦</i><span>Maná</span><b>${k.mana ?? 0}</b></div><div><i>➤</i><span>PM</span><b>${k.pm ?? 0}</b></div></div>`, 'mid')}</div>
+      </div></div>
+    <div class="ic-b3">${ip(8, 'Efectos y propiedades', kv([['Efecto principal', esc(it.efecto_base) || 'Ninguno.'], ['Efectos secundarios', esc(it.efectos_secundarios) || 'Ninguno.'], ['Propiedades', esc(it.propiedades)],
+        ['Al usarlo', cons && [cons.pv && `+${cons.pv} PV`, cons.mana && `+${cons.mana} maná`, cons.energia && `+${cons.energia} energía`].filter(Boolean).join(', ')], ['Elemento', esc(it.elemento)]])
+        + (it.habilidades.length ? `<div style="font-family:Inter;color:var(--text)">${it.habilidades.map(x => abHtml(x)).join('')}</div>` : ''))}
+      ${ip(9, 'Límite de uso', kv([['Usos', esc(it.usos) || 'Sin límite.'], ['Recuperación', esc(it.recuperacion) || 'No aplica.']]))}
+      ${it.info?.length ? ip(10, 'Información adicional', `<ul>${it.info.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`) : ''}</div></div>`;
+}
+function openInvItem(cid, uidv) {
+  const c = ch(cid), it = c?.inv.find(i => i.uid === uidv);
+  if (!it) return;
+  const on = equippedUids(c).has(it.uid), slot = Object.keys(c.equip).find(k => c.equip[k] === it.uid);
+  modalWide(`${itemCard(it)}<div class="ic-foot"><span class="muted">${it.cant > 1 ? `Tienes ${it.cant}` : ''}${on ? `${it.cant > 1 ? ' · ' : ''}Equipado` : ''}</span><div class="btns">
+    ${it.slot && !on ? `<button class="big" data-do="equip" data-c="${cid}" data-u="${it.uid}">Equipar</button>` : ''}
+    ${on ? `<button data-do="unequip" data-c="${cid}" data-s="${slot}">Desequipar</button>` : ''}
+    ${it.consumible && (it.consumible.pv || it.consumible.mana || it.consumible.energia) ? `<button class="big" data-do="confirmUse" data-c="${cid}" data-u="${it.uid}">Usar</button>` : ''}
+    ${me.dm ? `<button class="danger" data-do="takeItem" data-c="${cid}" data-u="${it.uid}">Quitar del inventario</button>` : ''}
+    <button data-do="close">Cerrar</button></div></div>`);
+}
+
+// ---------- peleas ----------
+const STATUS = { lobby: 'Preparando', combat: 'En pelea', loot: 'Repartiendo botín', end: 'Terminada' };
+function viewFights() {
+  const r = room();
+  if (r) return viewRoom(r);
+  const m = mine();
+  return `<div class="row" style="align-items:center;margin-bottom:12px"><h2>Salas de pelea</h2>${me.dm ? `<button class="big" style="flex:none" data-do="newRoom">+ Sala</button>` : ''}</div>
+    <div class="grid-tiles">${st.rooms.map(r => {
+      const a = r.fighters.filter(f => f.side === 'A').length, b = r.fighters.filter(f => f.side === 'B').length, inIt = m && r.fighters.some(f => f.charId === m.id);
+      const lv = st.levels?.find(l => l.id === r.level);
+      return `<div class="box tile" data-do="room" data-id="${r.id}" style="--r:${r.status === 'combat' ? 'var(--bad)' : r.status === 'end' ? '#444' : 'var(--gold)'}">
+        ${lv ? `<div class="lvl-thumb" style="--c:url(${lv.img})"></div>` : ''}<h3 style="margin:0">${esc(r.name)}</h3>${lv ? `<div class="muted">${esc(lv.nombre)}</div>` : ''}<div class="muted">${STATUS[r.status]}${r.round ? ` · ronda ${r.round}` : ''}</div>
+        <div class="muted">${a} jugadores · ${b} enemigos</div>${inIt ? '<span class="tag">estás aquí</span>' : ''}</div>`;
+    }).join('') || '<div class="muted">No hay salas todavía.</div>'}</div>
+    ${me.dm ? `<div class="row" style="align-items:center;margin:22px 0 10px"><h2>Niveles</h2><button class="big" style="flex:none" data-do="newLevel">+ Nivel</button></div>
+      <p class="muted">Cada sala tiene un nivel: su imagen es el fondo de la pelea y de la página de quienes pelearon ahí.</p>
+      <div class="grid-tiles">${(st.levels ?? []).map(l => `<div class="box tile" style="--r:var(--gold)"><div class="lvl-thumb" style="--c:url(${l.img})"></div><b>${esc(l.nombre)}</b>
+        <div class="btns" style="justify-content:center"><button class="danger" data-do="delLevel" data-id="${l.id}">Borrar</button></div></div>`).join('') || '<div class="muted">Sin niveles.</div>'}</div>` : ''}`;
+}
+function fcard(r, f, cf, valid, ally) {
+  const e = entOf(f);
+  if (!e) return '';
+  const d = e.der, party = f.side === 'A', show = party || me.dm, tgt = valid ? (valid.has(f.fid) ? `valid ${ally ? 'ally' : ''}` : 'invalid') : '';
+  return `<div class="fc ${f === cf ? 'turn' : ''} ${e.dead ? 'dead' : ''} ${tgt}" data-do="fc" data-f="${f.fid}">
+    ${(me.dm || (party && e.owner === me.name)) && r.status === 'lobby' ? `<button class="x" data-do="${me.dm ? 'kick' : 'leave'}" data-f="${f.fid}" title="Sacar">✕</button>` : ''}
+    <div class="img" style="--c:${e.img ? `url(${e.img})` : e.color ?? '#555'}">${e.img ? '' : esc(e.name[0])}</div>
+    <div class="nm">${esc(e.name)}</div>
+    ${bar('PV', e.cur.pv, d.PV, 'var(--hp)', !show, 'hp')}
+    ${show ? bar('Maná', e.cur.pma, d.PMA, 'var(--mp)') + bar('En.', e.cur.pe, d.PE, 'var(--en)') : ''}
+    ${e.summoner ? '<span class="tag" style="border-color:#7b4dff">invocación</span>' : ''}
+    ${(e.st ?? []).length ? `<div class="sts">${e.st.map(x => `<span class="stc ${x.no_ataca || x.pierde_turno || x.no_magia || x.sin_energia || (x.por_turno?.dano && x.por_turno.dano !== '0') ? 'bad' : ''}" title="${esc(stTx(x))}">${esc(x.nombre)} <small>${x.turnos >= 99 ? '∞' : x.turnos}</small></span>`).join('')}</div>` : ''}
+    ${e.muerte ? `<span class="tag" style="border-color:var(--bad)">agonizando ${e.muerte.intentos}/5</span>` : ''}
+    ${r.status === 'lobby' && (me.dm || e.owner === me.name) ? `<div class="btns" style="justify-content:center"><button data-do="row" data-f="${f.fid}">→ ${f.row === 'front' ? 'retaguardia' : 'vanguardia'}</button></div>` : ''}
+  </div>`;
+}
+// por qué no se puede usar una habilidad ahora ('' = sí se puede)
+const stBlock = (e, a) => { const f = k => (e.st ?? []).find(x => x[k]); const m = a.lado === 'enemigo' && a.tipo !== 'invocacion' && f('no_ataca'), n = a.tipo === 'magico' && f('no_magia'), s = a.en > 0 && f('sin_energia');
+  return m ? `${m.nombre}: no puede atacar` : n ? `${n.nombre}: sin magia` : s ? `${s.nombre}: sin energía` : ''; };
+const why = (r, f, e, a) => a.pasiva ? 'Pasiva' : stBlock(e, a) || !canFrom(a, f) ? stBlock(e, a) || `Solo desde la ${a.desde}` : e.cur.pa < a.pa ? 'Faltan PA' : e.cur.pm < a.pm ? 'Faltan PM' : e.cur.pma < a.mana ? 'Falta maná'
+  : e.cur.pe < a.en ? 'Falta energía' : a.tipo !== 'invocacion' && !targets(r.fighters, f, a, isAlive).length ? 'Nadie a su alcance' : '';
+const ICO = { fisico: '⚔', magico: '✦', cura: '✚', invocacion: '◎', efecto: '❂' };
+let hudMenu = null, hudFor = null; // submenú abierto en la barra de pelea: null | 'atacar' | 'objetos'
+// Barra de pelea estilo JRPG: primero Atacar / Objetos / Mover, luego la lista de ese grupo.
+function hudButtons(r, cf, e, cons) {
+  const all = abOf(e).map((a, i) => ({ a, i })), atk = all.filter(x => !x.a.item), itm = all.filter(x => x.a.item);
+  const usable = xs => xs.filter(x => !why(r, cf, e, x.a)).length;
+  const abBtn = ({ a, i }) => { const no = why(r, cf, e, a), it = a.item && e.inv?.find(x => x.uid === a.item);
+    return `<button class="skill ${pending === i ? 'on' : ''}" data-do="ab" data-i="${i}" ${no ? 'disabled' : ''} title="${esc(`${a.name}${no ? ` · ${no}` : a.desc ? ` · ${a.desc}` : ''}`)}"><span class="ico">${ICO[a.tipo]}</span><span class="lb">${esc(a.name)}</span>
+      <small class="${no ? 'why' : ''}">${no || `${cost(a)} · ${{ uno: '1', fila: 'fila', todos: 'todos', aleatorio: 'azar' }[a.objetivo]}`}</small>${it ? `<span class="bag">gasta 1 · quedan ${it.cant}</span>` : ''}</button>`; };
+  const consBtn = it => `<button class="skill" data-do="confirmUse" data-c="${e.id}" data-u="${it.uid}" ${e.cur.pa < 1 ? 'disabled' : ''}><span class="ico">✚</span><span class="lb">${esc(it.nombre)}</span>
+      <small>1 PA</small><span class="bag">quedan ${it.cant}</span></button>`;
+  const back = `<button class="skill back" data-do="hudMenu" data-m="" title="Volver">←<small>volver</small></button>`;
+  if (hudMenu === 'atacar') return back + (atk.map(abBtn).join('') || '<span class="muted">No tiene habilidades equipadas</span>');
+  if (hudMenu === 'objetos') return back + (itm.map(abBtn).join('') + cons.map(consBtn).join('') || '<span class="muted">No tiene objetos para usar</span>');
+  const nItems = itm.length + cons.length;
+  return `<button class="menu" data-do="hudMenu" data-m="atacar"><span class="ico">⚔</span>Atacar<small>${usable(atk)} de ${atk.length} disponibles</small></button>
+    <button class="menu" data-do="hudMenu" data-m="objetos" ${nItems ? '' : 'disabled'}><span class="ico">◈</span>Objetos<small>${nItems ? `${nItems} para usar` : 'nada'}</small></button>
+    <button class="menu" data-do="row" data-f="${cf.fid}" ${e.cur.pm < 1 ? 'disabled' : ''}><span class="ico">⇅</span>Mover<small>a ${cf.row === 'front' ? 'retaguardia' : 'vanguardia'} · 1 PM</small></button>
+    ${cf.side === 'A' ? `<button class="menu flee" data-do="flee"><span class="ico">➶</span>Huir<small>tirada de dado</small></button>` : ''}`;
+}
+function viewRoom(r) {
+  const cf = curF(r), m = mine(), inIt = m && r.fighters.some(f => f.charId === m.id), ctl = canCtl(cf) && !r.pending.length;
+  if (!ctl || cf.fid !== hudFor) { pending = null; hudMenu = null; hudFor = ctl ? cf.fid : null; } // menú nuevo en cada turno
+  const ce = ctl && entOf(cf), pa = pending != null && ce ? abOf(ce)[pending] : null;
+  const valid = pa ? new Set(targets(r.fighters, cf, pa, isAlive).map(f => f.fid)) : null;
+  const side = (s, rows) => rows.map(row => `<div class="frow"><div class="lbl">${row === 'front' ? 'Vanguardia' : 'Retaguardia'}</div>
+    ${r.fighters.filter(f => f.side === s && f.row === row).map(f => fcard(r, f, cf, valid, pa?.lado === 'aliado')).join('')}</div>`).join('');
+  const order = r.status === 'combat' ? r.order.map(fid => { const f = r.fighters.find(x => x.fid === fid), e = f && entOf(f);
+    return e ? `<div class="oav ${f === cf ? 'cur' : ''} ${f.side === 'B' ? 'foe' : ''} ${e.dead ? 'dead' : ''}" title="${esc(e.name)}" style="--c:${e.img ? `url(${e.img})` : e.color ?? '#555'}">${e.img ? '' : esc(e.name[0])}</div>` : ''; }).join('') : '';
+  let h = `<div class="bt-top"><button class="bt-back" data-do="back" title="Salir de la sala">←</button>
+    <div class="bt-title"><b>${esc(r.name)}</b>${me.dm ? `<select data-lvl="${r.id}" title="Nivel (fondo)" style="width:auto;font-size:12px;padding:1px 4px;margin-right:4px"><option value="">Sin nivel</option>${(st.levels ?? []).map(l => `<option value="${l.id}" ${l.id === r.level ? 'selected' : ''}>${esc(l.nombre)}</option>`).join('')}</select>` : ''}<span>${STATUS[r.status]}${r.round ? ` · Ronda ${r.round}` : ''}${r.ia ? ' · IA' : ''}</span></div>
+    <div class="bt-order">${order}</div>
+    ${!me.dm && m && r.status === 'lobby' && !inIt ? `<button class="big" data-do="join">Unirme</button>` : ''}
+    ${me.dm ? `<div class="bt-dm"><button class="${r.ia ? 'on' : ''}" data-do="toggleIA" title="Los enemigos pelean solos">IA: ${r.ia ? 'sí' : 'no'}</button>
+      ${r.status === 'lobby' || r.status === 'combat' ? `<button data-do="addEnemy">+ Enemigos</button>` : ''}
+      ${r.status === 'lobby' ? `<button data-do="addPlayer">+ Jugador</button><button class="big" data-do="start">Empezar</button>` : ''}
+      ${r.status === 'combat' ? `<button data-do="next">Saltar turno</button><button data-do="deshacer" title="Regresa a antes de la última jugada (se puede repetir)">↶ Deshacer jugada</button><button class="danger" data-do="finish">Terminar</button>` : ''}
+      ${r.status === 'loot' ? `<button class="big" data-do="closeLoot">Repartir botín</button>` : ''}
+      <button class="danger" data-do="delRoom">Borrar</button></div>` : ''}
+    <button data-do="toggleLog">${logOpen ? 'Ocultar registro' : 'Registro'}</button></div>`;
+  if (r.pending.length) {
+    const p = r.pending[0], t = r.fighters.find(f => f.fid === p.tgt), a = r.fighters.find(f => f.fid === p.atk), te = entOf(t), ae = a && entOf(a);
+    const mineT = me.dm || te.owner === me.name, meta = ae && te.der.AGI < ae.der.AGI ? p.bruto * 2 : p.bruto;
+    h += `<div class="box banner ${te.owner === me.name || (me.dm && !te.owner) ? 'mine' : ''}"><b>${esc(ae?.name)}</b> ataca a <b>${esc(te.name)}</b> con ${esc(p.ab)}: <b>${p.bruto}</b> de daño bruto ${esc(p.tipo)}<br>
+      ${mineT ? `<div class="btns" style="justify-content:center"><button class="big" data-do="react" data-e="1">Esquivar (${te.dadosEsq}d100 + ${Math.floor(te.der.ESQ / 20)}, necesita más de ${meta})</button>
+        <button data-do="react" data-e="">Recibir ${p.final} (con defensa)</button></div><div class="muted">Si la esquiva falla recibe los ${p.bruto} completos, sin defensa.</div>`
+      : `<span class="muted">Esperando a que ${esc(te.owner || 'la DM')} decida si esquiva…</span>`}
+      ${r.pending.length > 1 ? `<div class="muted">+${r.pending.length - 1} golpes más en cola</div>` : ''}
+      ${me.dm && r.pending.some(x => r.fighters.find(f => f.fid === x.tgt)?.side === 'B') ? `<div class="btns" style="justify-content:center"><button data-do="autoReact">Que los enemigos decidan solos</button></div>` : ''}</div>`;
+  }
+  if (r.status === 'loot') h += `<div class="box lootp"><h2>Botín</h2><p class="muted">Voten lo que quieren. Si más de uno quiere lo mismo, se sortea cuando la DM reparta.</p>
+    <div class="lgrid">${r.loot.map(l => { const voted = m && l.votes.includes(m.id), it = l.item;
+      return `<div class="lcard loot-row ${rclass(it.rareza)}" style="--r:${RCOL(it.rareza)}" data-tier="${RAREZAS.indexOf(it.rareza)}" data-prob="${l.prob ?? 100}" data-name="${esc(it.rareza)}">
+        <div class="th" style="--c:${it.img ? `url(${it.img})` : 'none'}">${it.img ? '' : esc(it.nombre[0])}</div><b>${esc(it.nombre)}</b> x${l.cant}
+        <small>${esc(it.rareza)}${l.prob != null && l.prob < 100 ? ` · ${l.prob}%` : ''}</small>
+        <div class="muted">${l.votes.map(id => esc(ch(id)?.name)).join(', ') || 'nadie lo pidió'}</div>
+        ${l.money ? '<div class="muted" style="margin-top:6px">Se reparte entre todos</div>' : inIt ? `<button class="${voted ? 'on' : ''}" style="width:100%;margin-top:6px" data-do="vote" data-i="${l.uid}">${voted ? 'Lo quiero ✓' : 'Lo quiero'}</button>` : ''}</div>`; }).join('') || '<div class="muted">No soltaron nada.</div>'}</div></div>`;
+  h += `<div class="bt-main ${logOpen ? 'logopen' : 'nolog'}"><div class="arena">
+      <div class="side foe">${side('B', ['back', 'front'])}</div><div class="divider"><span>VS</span></div><div class="side party">${side('A', ['front', 'back'])}</div></div>
+    <aside class="box bt-log"><div class="row" style="align-items:center;flex:none"><h3 style="margin:0">Registro</h3><button style="flex:none" data-do="gpt">Copiar pa GPT</button></div>
+      <div id="log">${r.log.slice(-80).map(l => `<div>${esc(l)}</div>`).join('') || '<div class="muted">Aquí salen las tiradas</div>'}</div></aside></div>`;
+  if (ctl) {
+    const e = ce, d = e.der, cons = cf.charId ? e.inv.filter(i => i.consumible && (i.consumible.pv || i.consumible.mana || i.consumible.energia)) : [];
+    h += `<div class="hud">${pa ? `<div class="aim"><span><b>${esc(pa.name)}</b>: toca a quién (las cartas en gris no se pueden)</span><button data-do="cancelAim">Cancelar</button></div>` : ''}<div class="who">${face(e)}<div class="bars"><b>${esc(e.name)}</b>${bar('PV', e.cur.pv, d.PV, 'var(--hp)')}${bar('Maná', e.cur.pma, d.PMA, 'var(--mp)')}${bar('Energía', e.cur.pe, d.PE, 'var(--en)')}</div></div>
+      <div class="eco"><div><span class="muted">PA</span> ${pips(e.cur.pa, d.PA, '', 'var(--pa)')}</div><div><span class="muted">PM</span> ${pips(e.cur.pm, d.PM, 'pm', 'var(--pm)')}</div></div>
+      <div class="abs ${hudMenu ? 'sub' : 'main'}">${hudButtons(r, cf, e, cons)}</div>
+      <button class="big end" data-do="endTurn">Terminar turno</button></div>`;
+  } else if (r.status === 'combat' && cf && !r.pending.length) h += `<p class="muted" style="text-align:center">Turno de ${esc(entOf(cf).name)}${r.ia && cf.side === 'B' ? ' (IA)' : ''}</p>`;
+  setTimeout(() => { const l = $('#log'); if (l) l.scrollTop = l.scrollHeight; });
+  return h;
+}
+function gptText(r) {
+  const line = f => { const e = entOf(f); return `- ${e.name}${f.side === 'B' ? ' (enemigo)' : ''}: ${e.dead ? (e.muerte ? `a 0 PV, supervivencia ${e.muerte.intentos}/5` : 'caído') : `PV ${e.cur.pv}/${e.der.PV}, Maná ${e.cur.pma}/${e.der.PMA}, Energía ${e.cur.pe}/${e.der.PE}`}${e.estados ? `, estados: ${e.estados.replace(/\n/g, '; ')}` : ''}`; };
+  return [`[Resultado del sistema - usa estos números tal cual, no los cambies]`, `Pelea: ${r.name} · ${STATUS[r.status]}${r.round ? `, ronda ${r.round}` : ''}`,
+    `Participantes:`, ...r.fighters.map(line), `Lo que pasó:`, ...r.log.slice(-20).map(l => `- ${l.replace(/  \[.*\]$/, '')}`)].join('\n');
+}
+
+// ---------- bestiario (misma ficha que las de la DM) ----------
+// criaturas que alguien puede invocar pero no están en el bestiario
+function missingCreatures() {
+  const have = new Set(st.bestiary.map(c => c.nombre.toLowerCase())), m = new Map();
+  const scan = (abs, who) => abs.forEach(a => { if (a.tipo === 'invocacion' && a.invoca && !have.has(a.invoca.toLowerCase())) m.set(a.invoca, who); });
+  st.chars.forEach(c => scan(c.allAbilities, c.name)); st.bestiary.forEach(c => scan(c.habilidades, c.nombre)); st.items.forEach(i => scan(i.habilidades, i.nombre));
+  return m.size ? `<div class="box" style="margin-bottom:12px;border-color:var(--bad)"><h3 style="margin-top:0">Invocaciones por crear</h3>${[...m].map(([n, who]) =>
+    `<div class="inv" style="--r:#7b4dff;cursor:default"><div class="grow"><b>${esc(n)}</b><div class="muted">la invoca ${esc(who)}</div></div><button data-do="createMissingC" data-n="${esc(n)}">Crear</button></div>`).join('')}</div>` : '';
+}
+function viewBestiary() {
+  const c = st.bestiary.find(x => x.id === creatureView);
+  if (c) return `<div class="btns" style="margin:0 0 10px"><button data-do="back">← Bestiario</button>${me.dm ? `<button class="big" data-do="editCreature" data-id="${c.id}">Editar JSON / imagen</button>
+    <button class="danger" data-do="delCreature" data-id="${c.id}">Borrar</button>` : ''}</div>${creatureCard(c)}`;
+  return `<div class="row" style="align-items:center;margin-bottom:12px"><h2>Bestiario</h2>${me.dm ? `<div class="btns" style="flex:none;margin:0">
+    <button data-do="prompt" data-k="c">Copiar prompt pa GPT</button><button class="big" data-do="newCreature">+ Criatura</button></div>` : ''}</div>
+    ${me.dm ? missingCreatures() : ''}
+    <div class="grid-tiles">${st.bestiary.map(c => `<div class="box tile ${dclass(c.peligrosidad)}" data-do="creature" data-id="${c.id}" style="--r:${LEVEL_COL(c.peligrosidad)}">
+      <div class="img" style="--c:${c.img ? `url(${c.img})` : 'none'}">${c.img ? '' : esc(c.nombre[0])}</div><b>${esc(c.nombre)}</b>
+      <div class="muted">${esc(c.tipo)} · Nivel ${c.nivel} · Peligro ${c.peligrosidad}</div></div>`).join('') || '<div class="muted">Vacío. Pídele a GPT una criatura con el prompt y pégala con "+ Criatura".</div>'}</div>`;
+}
+const P = (t, body, cls = '') => `<div class="bp ${cls}"><h5>${t}</h5>${body}</div>`;
+const kv = rows => `<table>${rows.map(([k, v]) => `<tr><td>${k}</td><td>${esc(v) || '—'}</td></tr>`).join('')}</table>`;
+const ul = (xs, empty = 'Ninguno.') => xs.length ? `<ul>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<span class="muted">${empty}</span>`;
+function creatureCard(c) {
+  const d = c.der, f = st.formulas, cp = c.comportamiento, dm = c.domesticacion;
+  const res = ['PV', 'PMA', 'PE'].map(k => `<tr><td>${LBL[k]}<small>${esc(f[k])} = ${esc(subst(f[k], d))}</small></td><td>${fx(d[k])}</td></tr>`).join('');
+  const cmb = COMBAT.map(k => `<tr><td>${LBL[k]}<small>${esc(f[k])}</small></td><td>${fx(d[k])}<small>+${Math.floor(d[k] / BONUS[k])}</small></td></tr>`).join('');
+  return `<div class="bc ${dclass(c.peligrosidad)}" style="--r:${LEVEL_COL(c.peligrosidad)}"><div class="bc-top"><span>BESTIARIO – BACKROOMS (GM)</span><span>Ficha de ${esc(c.tipo)}</span></div>
+  <div class="bc-g1">
+    <div class="bc-img" style="--c:${c.img ? `url(${c.img})` : 'none'}"></div>
+    <div><div class="bc-title"><div><h1>${esc(c.nombre)}</h1>${c.apodo ? `<i>“${esc(c.apodo)}”</i>` : ''}</div><span class="chip green">${esc(c.tipo)}</span><span class="chip">Nivel ${c.nivel}</span></div>
+      ${P('Identificación', kv([['Raza', c.raza], ['Tipo', c.tipo], ['Nivel', c.nivel], ['Descripción', c.descripcion]]))}</div>
+    <div>${P('Clasificación de peligrosidad', `<div class="danger-box" style="border-color:${LEVEL_COL(c.peligrosidad)}"><b>${c.peligrosidad}</b><div><div style="font:700 18px Inter">${esc(c.clasificacion)}</div><div class="muted">${esc(c.clasificacion_desc)}</div></div></div>`)}
+      ${P('Perfil de amenaza (0 – 10)', AMENAZA.map(k => `<div class="threat"><span>${AMZ[k]}</span><span class="squares" style="--q:${LEVEL_COL(c.amenaza[k])}">${Array.from({ length: 10 }, (_, i) => `<i class="${i < c.amenaza[k] ? 'on' : ''}"></i>`).join('')}</span><span>${c.amenaza[k]}/10</span></div>`).join(''))}</div>
+  </div>
+  <div class="bc-g2">
+    <div>${P('Características físicas', kv([['Tamaño', c.fisico.tamano], ['Altura', c.fisico.altura], ['Longitud', c.fisico.longitud], ['Anchura', c.fisico.anchura], ['Peso', c.fisico.peso], ['Apariencia', c.fisico.apariencia]]))}
+      ${P(`Recursos (cálculo${c.recursos_mult && c.recursos_mult !== 1 ? `, ${c.recursos_mult > 1 ? '+' : ''}${Math.round((c.recursos_mult - 1) * 100)}%` : ''})`, `<table>${res}</table>`, 'num')}</div>
+    <div>${P('Estadísticas', `<table>${STATS.map(s => `<tr><td>${LBL[s]} (${s})${c.crecimiento?.[s] ? `<small>+${fx(c.crecimiento[s])} por nivel</small>` : ''}</td><td>${fx(c.stats[s])}</td></tr>`).join('')}</table>`, 'num')}
+      ${P('Economía de acciones', `<table><tr><td>PA (puntos de acción)</td><td>${d.PA}</td></tr><tr><td>PM (puntos de movimiento)</td><td>${d.PM}</td></tr></table>`, 'num')}</div>
+    <div>${P('Parámetros de combate', `<table>${cmb}</table>`, 'num')}</div>
+    <div>${P('Habilidades', c.habilidades.map(a => abHtml(a)).join('') || '<span class="muted">Ninguna.</span>')}</div>
+  </div>
+  <div class="bc-g3">
+    ${P('Comportamiento', kv([['Temperamento', cp.temperamento], ['Hacia humanos', cp.hacia_humanos], ['Hacia otras criaturas', cp.hacia_criaturas], ['Inteligencia', cp.inteligencia], ['En combate', cp.en_combate], ['Fuera del combate', cp.fuera_combate]]))}
+    ${P('Resistencias y debilidades', `<table><tr><td style="color:var(--ok)">Resistencias</td><td>${esc(c.resistencias.join(', ')) || 'Ninguna.'}</td></tr>
+      <tr><td style="color:var(--bad)">Debilidades</td><td>${esc(c.debilidades.join(', ')) || 'Ninguna.'}</td></tr><tr><td>Inmunidades</td><td>${esc(c.inmunidades.join(', ')) || 'Ninguna.'}</td></tr>
+      <tr><td>Efectos especiales</td><td>${esc(c.efectos_especiales.join(', ')) || 'Ninguno.'}</td></tr></table>`)}
+    ${P('Domesticación', `<table><tr><td>${dm.domesticabilidad >= 5 ? '✓' : '✗'} Domesticabilidad</td><td>${dm.domesticabilidad} / 10</td></tr><tr><td>${dm.montura >= 5 ? '✓' : '✗'} Montura</td><td>${dm.montura} / 10</td></tr></table>
+      ${dm.observaciones ? `<p class="muted">${esc(dm.observaciones)}</p>` : ''}`)}
+  </div>
+  <div class="bc-g3">
+    ${P('Hábitat y avistamientos', kv([['Hábitat', c.habitat.habitat], ['Distribución', c.habitat.distribucion], ['Frecuencia de aparición', c.habitat.frecuencia], ['Organización', c.habitat.organizacion], ['Actividad', c.habitat.actividad]]))}
+    ${P(`Loot (${esc(c.tipo)})`, `<table><tr><td>Objeto</td><td>Rareza</td><td>Cant.</td><td>Prob.</td></tr>${c.loot.map(l => `<tr><td>${esc(l.objeto)}</td><td style="color:${RCOL(l.rareza)}">${esc(l.rareza)}</td><td>${l.cantidad}${l.max ? `–${l.max}` : ''}</td><td>${l.probabilidad}%</td></tr>`).join('')}</table>
+      <p class="muted">Cada tirada se realiza de forma individual. Es posible obtener más de un objeto en una misma derrota.</p>`)}
+    ${P('Notas del DM', ul(c.notas_dm, 'Sin notas.'))}
+  </div></div>`;
+}
+
+// ---------- objetos (catálogo de la DM) ----------
+// Loot del bestiario o de inventarios que todavía no tiene ficha
+function missingItems() {
+  const have = new Set(st.items.map(i => i.nombre.toLowerCase())), m = new Map();
+  const add = (n, rareza, from) => { if (have.has(n.toLowerCase())) return; const x = m.get(n) ?? { rareza, from: new Set() }; x.from.add(from); m.set(n, x); };
+  for (const c of st.bestiary) for (const l of c.loot) if (!/^(aleatori|random|tier)/i.test(l.objeto) && !coinValue(l.objeto) && !matchItem(st.items, l.objeto, c.nombre)) add(l.objeto, l.rareza, `lo suelta ${c.nombre}`);
+  for (const c of st.chars) for (const it of c.inv) if (!it.id) add(it.nombre, it.rareza, `en el inventario de ${c.name}`);
+  return m;
+}
+function viewItems() {
+  const miss = me.dm ? [...missingItems()] : [], m = mine(), has = it => m ? m.inv.filter(x => x.id === it.id).reduce((t, x) => t + x.cant, 0) : 0;
+  return `<div class="row" style="align-items:center;margin-bottom:12px"><h2>Objetos</h2>${me.dm ? `<div class="btns" style="flex:none;margin:0">
+    <button data-do="prompt" data-k="i">Copiar prompt pa GPT</button><button class="big" data-do="newItem">+ Objeto</button></div>` : ''}</div>
+    ${miss.length ? `<div class="box" style="margin-bottom:12px;border-color:var(--bad)"><h3 style="margin-top:0">Por crear (${miss.length})</h3>
+      ${miss.map(([n, x]) => `<div class="inv" style="--r:${RCOL(x.rareza)};cursor:default"><div class="grow"><b>${esc(n)}</b><div class="muted">${esc(x.rareza)} · ${esc([...x.from].join(', '))}</div></div>
+        <button data-do="createMissing" data-n="${esc(n)}" data-r="${esc(x.rareza)}">Crear</button></div>`).join('')}</div>` : ''}
+    ${itemFilters()}
+    <div class="grid-tiles">${st.items.filter(itemMatch).sort((x, y) => RAREZAS.indexOf(y.rareza) - RAREZAS.indexOf(x.rareza) || x.nombre.localeCompare(y.nombre)).map(it => `<div class="box tile ${rclass(it.rareza)}" data-do="item" data-id="${it.id}" style="--r:${RCOL(it.rareza)}"
+      data-in="itemsearch" data-s="${esc(`${it.nombre} ${it.tipo} ${it.subtipo} ${it.descripcion}`.toLowerCase())}">
+      <div class="img ${it.img ? '' : 'ph'}" style="--c:${it.img ? `url(${it.img})` : 'none'}">${it.img ? '' : glyph(it)}</div><b>${esc(it.nombre)}</b>
+      <div class="muted" style="color:${RCOL(it.rareza)}">${esc(it.rareza)}${it.rango ? ` · ${it.rango}` : ''}</div><div class="muted">${esc(SLOT_TYPES[it.slot] ?? (it.consumible ? 'Consumible' : it.tipo))}</div>
+      ${has(it) ? `<span class="have">tienes ${has(it)}</span>` : ''}</div>`).join('')
+      || `<div class="muted">${st.items.length ? 'Nada con esos filtros.' : 'Vacío todavía.'}</div>`}</div>
+    ${me.dm ? recipesAdmin() : ''}`;
+}
+// filtros del catálogo: tipo, dónde se equipa, si se gasta, rareza (+ buscador)
+const itemF = { tipo: '', slot: '', uso: '', rareza: '' };
+const itemMatch = it => (!itemF.tipo || it.tipo === itemF.tipo) && (!itemF.rareza || it.rareza === itemF.rareza)
+  && (!itemF.slot || (itemF.slot === '-' ? !it.slot : it.slot === itemF.slot))
+  && (!itemF.uso || (itemF.uso === 'gasta') === !!it.consumible);
+function itemFilters() {
+  if (st.items.length < 2) return '';
+  const uniq = xs => [...new Set(xs.filter(Boolean))];
+  const sel = (k, label, opts) => `<label>${label}<select data-if="${k}"><option value="">Todos</option>${opts.map(([v, n]) => `<option value="${esc(v)}" ${itemF[k] === v ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
+  const shown = st.items.filter(itemMatch).length;
+  return `<div class="box" style="margin-bottom:12px"><div class="row" style="flex-wrap:wrap;align-items:end">
+    <label style="flex:2;min-width:180px">Buscar<input id="itemsearch" class="qsearch" placeholder="Nombre, tipo o descripción…" autocomplete="off"></label>
+    ${sel('tipo', 'Tipo', uniq(st.items.map(i => i.tipo)).sort().map(t => [t, t]))}
+    ${sel('slot', 'Se equipa en', [['-', 'No se equipa'], ...uniq(st.items.map(i => i.slot)).map(k => [k, SLOT_TYPES[k]])])}
+    ${sel('uso', 'Uso', [['gasta', 'Se gasta (consumible)'], ['no', 'No se gasta']])}
+    ${sel('rareza', 'Rareza', uniq(st.items.map(i => i.rareza)).sort((a, b) => RAREZAS.indexOf(a) - RAREZAS.indexOf(b)).map(r => [r, r]))}
+    ${Object.values(itemF).some(Boolean) ? `<button style="flex:none" data-do="clearItemF">Limpiar</button>` : ''}</div>
+    <div class="muted" style="margin-top:4px">${shown} de ${st.items.length}</div></div>`;
+}
+document.addEventListener('change', e => {
+  const k = e.target.dataset?.if; if (k) { itemF[k] = e.target.value; render(); }
+  if (e.target.dataset?.lvl) act('setRoomLevel', { room: +e.target.dataset.lvl, level: +e.target.value || null });
+  if (e.target.dataset?.sort) { invSort = e.target.value; render(); }
+});
+function openCatalogItem(id) {
+  const it = st.items.find(i => i.id === id);
+  if (!it) return;
+  if (!me.dm) return modalWide(`${itemCard(it)}${recipesFor(it)}<div class="ic-foot"><div class="btns"><button data-do="close">Cerrar</button></div></div>`);
+  modalWide(`${itemCard(it)}${recipesFor(it)}<div class="ic-foot">
+    <form id="fgive" class="give"><input type="hidden" name="item" value="${it.id}"><b>Enviar a</b>
+      <input name="char" list="dl-ch" placeholder="Buscar jugador…" autocomplete="off" required><datalist id="dl-ch">${st.chars.map(c => `<option value="${esc(c.name)}">${esc(c.owner)}</option>`).join('')}</datalist>
+      <input type="number" name="cant" value="1" min="1" title="Cantidad"><button class="big">Enviar</button></form>
+    <div class="btns"><button data-do="editItem" data-id="${it.id}">Editar JSON / imagen</button><button class="danger" data-do="delItem" data-id="${it.id}">Borrar</button><button data-do="close">Cerrar</button></div></div>`);
+}
+
+// ---------- recetas ----------
+// cuántos tiene de un ingrediente (mismo emparejado de nombres que el server)
+const haveOf = (c, name) => c.inv.filter(i => matchItem([i], name)).reduce((t, i) => t + i.cant, 0);
+const recLine = (x, c) => `${x.ingredientes.map(g => { const n = c ? haveOf(c, g.objeto) : null;
+  return `<span class="ing ${n == null ? '' : n >= g.cant ? 'ok' : 'no'}">${g.cant}× ${esc(g.objeto)}${n == null ? '' : ` <small>${n}/${g.cant}</small>`}</span>`; }).join(' + ')} → <b>${x.resultado.cant}× ${esc(x.resultado.objeto)}</b>`;
+// las recetas donde sale este objeto (como ingrediente o resultado); la DM ve todas, cada jugador las que conoce
+function recipesFor(it) {
+  const m = mine(), xs = st.recipes.filter(x => (me.dm || m?.recetas.includes(x.id)) && [x.resultado.objeto, ...x.ingredientes.map(g => g.objeto)].some(n => matchItem([it], n)));
+  return xs.length ? `<div class="box rec-box"><h3 style="margin-top:0">Recetas</h3>${xs.map(x => `<div class="rec">${recLine(x, m)}</div>`).join('')}</div>` : '';
+}
+function recipesTab(c, own) {
+  const known = st.recipes.filter(x => c.recetas.includes(x.id)), fight = charInFight(c);
+  const can = x => x.ingredientes.every(g => haveOf(c, g.objeto) >= g.cant);
+  let h = `<section class="box"><h3 style="margin-top:0">Recetas que conoce <span class="muted">(${known.length})</span></h3>
+    ${known.map(x => `<div class="rec ${can(x) ? 'ready' : ''}"><div class="grow"><b>${esc(x.nombre)}</b><div>${recLine(x, c)}</div>${x.notas ? `<div class="muted">${esc(x.notas)}</div>` : ''}</div>
+      ${own ? `<button class="${can(x) ? 'big' : ''}" data-do="craft" data-c="${c.id}" data-id="${x.id}" ${can(x) && !fight ? '' : 'disabled'} title="${fight ? 'En pelea no se fabrica' : can(x) ? 'Gasta los ingredientes' : 'Te faltan ingredientes'}">Fabricar</button>` : ''}
+      ${me.dm ? `<button class="xs danger" data-do="forgetRecipe" data-c="${c.id}" data-id="${x.id}" title="Olvidar">✕</button>` : ''}</div>`).join('') || '<div class="muted">Todavía no conoce ninguna. Las recetas se aprenden en el juego: la DM te las enseña.</div>'}</section>`;
+  const rest = st.recipes.filter(x => !c.recetas.includes(x.id));
+  if (me.dm && rest.length) h += `<section class="box" style="margin-top:10px"><h3 style="margin-top:0">Enseñarle una receta</h3>${rest.map(x => `<div class="rec"><div class="grow"><b>${esc(x.nombre)}</b><div>${recLine(x)}</div></div><button data-do="teachRecipe" data-c="${c.id}" data-id="${x.id}">Enseñar</button></div>`).join('')}</section>`;
+  return h;
+}
+function recipesAdmin() {
+  return `<div class="row" style="align-items:center;margin:22px 0 10px"><h2>Recetas</h2><button class="big" style="flex:none" data-do="newRecipe">+ Receta</button></div>
+    <div class="box">${st.recipes.map(x => `<div class="rec"><div class="grow"><b>${esc(x.nombre)}</b><div>${recLine(x)}</div>
+      <div class="muted">La conocen: ${esc(st.chars.filter(c => c.recetas.includes(x.id)).map(c => c.name).join(', ') || 'nadie')}</div></div>
+      <button data-do="editRecipe" data-id="${x.id}">Editar</button><button class="danger" data-do="delRecipe" data-id="${x.id}">Borrar</button></div>`).join('') || '<div class="muted">No hay recetas.</div>'}</div>`;
+}
+function recipeForm(x) {
+  x ??= { nombre: '', ingredientes: [], resultado: { objeto: '', cant: 1 }, notas: '' };
+  modal(`<h2>${x.id ? 'Editar' : 'Nueva'} receta</h2><form id="frecipe"><input type="hidden" name="id" value="${x.id ?? ''}">
+    <label>Nombre<input name="nombre" value="${esc(x.nombre)}" placeholder="Flechas perforantes"></label>
+    <label>Ingredientes (uno por línea: cantidad × objeto)<textarea name="ing" rows="4" placeholder="1 x Diente de Archivoro&#10;3 x Pelusa de Viruta">${esc(x.ingredientes.map(g => `${g.cant} x ${g.objeto}`).join('\n'))}</textarea></label>
+    <div class="row"><label style="flex:3">Da<input name="res" list="dl-it" value="${esc(x.resultado.objeto)}" required></label><label>Cantidad<input type="number" name="rescant" min="1" value="${x.resultado.cant}"></label></div>
+    <datalist id="dl-it">${st.items.map(i => `<option value="${esc(i.nombre)}">`).join('')}</datalist>
+    <label>Notas<input name="notas" value="${esc(x.notas)}"></label>
+    <div class="btns"><button class="big">Guardar</button><button type="button" data-do="close">Cancelar</button></div></form>`);
+}
+
+// ---------- jugadores (DM) ----------
+function viewPlayers() {
+  return `<div class="row" style="align-items:center;margin-bottom:12px"><h2>Jugadores</h2><button class="big" style="flex:none" data-do="newChar">+ Personaje</button></div>
+    <div class="grid-tiles">${st.chars.map(c => `<div class="box tile" data-do="openChar" data-id="${c.id}">
+      <div class="img" style="--c:${c.img ? `url(${c.img})` : c.color}">${c.img ? '' : esc(c.name[0])}</div><b>${esc(c.name)}</b>
+      <div class="muted">${c.owner && st.users.includes(c.owner) ? 'con clave' : 'sin clave todavía'} · Nivel ${c.nivel}</div>${bar('PV', c.cur.pv, c.der.PV, 'var(--hp)')}
+      ${c.owner && st.users.includes(c.owner) ? `<div class="btns" style="justify-content:center"><button data-do="resetPass" data-id="${c.id}" title="Si olvidó la clave o la tomó otra persona">Reiniciar clave</button></div>` : ''}</div>`).join('') || '<div class="muted">Nadie todavía.</div>'}</div>`;
+}
+const sel = (k, label, v, opts) => `<label>${label}<select data-k="${k}">${opts.map(([o, n]) => `<option value="${o}" ${o === v ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`;
+const abRow = (a = { id: '', name: 'Ataque básico', tipo: 'fisico', pa: 1, pm: 0, mana: 0, en: 2, base: '5', dif: 0, golpes: 1, desde: 'vanguardia', alcanza: 'vanguardia', lado: 'enemigo', objetivo: 'uno', invoca: '', cantidad: 1, elem: '', desc: '' }) => `<div class="ab abrow">
+  <input type="hidden" data-k="id" value="${esc(a.id ?? '')}"><div class="row"><input data-k="name" value="${esc(a.name)}" placeholder="Nombre">${sel('tipo', '', a.tipo, Object.entries(TIPO))}<input data-k="elem" value="${esc(a.elem)}" placeholder="Elemento"></div>
+  <div class="row"><label>PA<input type="number" data-k="pa" value="${a.pa}"></label><label>PM<input type="number" data-k="pm" value="${a.pm}"></label><label>Maná<input type="number" data-k="mana" value="${a.mana}"></label>
+    <label>Energía<input type="number" data-k="en" value="${a.en}"></label><label>Golpes<input type="number" data-k="golpes" value="${a.golpes ?? 1}" min="1"></label></div>
+  <div class="row">${sel('desde', 'Desde', a.desde, [['vanguardia', 'Vanguardia'], ['retaguardia', 'Retaguardia'], ['cualquiera', 'Cualquiera']])}${sel('alcanza', 'Alcanza', a.alcanza, [['vanguardia', 'Vanguardia'], ['retaguardia', 'Retaguardia'], ['ambas', 'Ambas filas']])}
+    ${sel('lado', 'A quién', a.lado, [['enemigo', 'Enemigos'], ['aliado', 'Aliados'], ['yo', 'Sí mismo']])}${sel('objetivo', 'Objetivo', a.objetivo, [['uno', 'Uno'], ['fila', 'Toda la fila'], ['todos', 'Todos'], ['aleatorio', 'Al azar (por golpe)']])}</div>
+  <div class="row"><label>Daño base / cura<input data-k="base" value="${esc(a.base)}" title="Número, dados (3d4) o fórmula"></label><label>Dificultad (0 = acierta sola)<input type="number" data-k="dif" value="${a.dif}"></label></div>
+  <div class="row"><label>Invoca (criatura del bestiario)<input data-k="invoca" value="${esc(a.invoca ?? '')}"></label><label>Cantidad<input type="number" data-k="cantidad" value="${a.cantidad ?? 1}" min="1"></label></div>
+  <label>Descripción <input data-k="desc" value="${esc(a.desc)}"></label>
+  <label>Efectos, pasiva y notas (JSON, formato en el prompt pa GPT)<textarea data-k="extra" rows="2" spellcheck="false">${esc(JSON.stringify({ efectos: a.efectos ?? [], pasiva: !!a.pasiva, pasivas: a.pasivas ?? [], notas: a.notas ?? '', rareza: a.rareza ?? '', rango: a.rango ?? '' }))}</textarea></label>
+  <button type="button" class="danger" data-do="rmAb">Quitar</button></div>`;
+function charForm(c) {
+  c ??= { name: 'Nuevo personaje', owner: '', color: '#4fc3f7', img: '', nivel: 0, xp: 0, xpMax: 100, raza: '', clases: '', raiz: '', faccion: '', dinero: 0, dadosEsq: 1,
+    stats: Object.fromEntries(STATS.map(s => [s, 10])), bonos: [], abilities: [], res: '', deb: '', inm: '', desc: '', rasgos: '', estados: '', secuelas: '', aliados: '', notas: '' };
+  modal(`<form id="fchar"><h3 style="margin-top:0">${c.id ? 'Editar personaje' : 'Nuevo personaje'}</h3><input type="hidden" name="id" value="${c.id ?? ''}"><input type="hidden" name="img" value="${esc(c.img)}">
+    <div class="row"><label>Nombre <input name="name" value="${esc(c.name)}"></label><label>Jugador(a) <input name="jugador" value="${esc(c.jugador ?? '')}"></label><label>Cuenta <select name="owner"><option value="">—</option>${st.users.map(u => `<option ${c.owner === u ? 'selected' : ''}>${esc(u)}</option>`).join('')}</select></label></div>
+    <div class="row"><label>Color <input type="color" name="color" value="${c.color}"></label><label>Imagen <input type="file" accept="image/*" data-up="fchar"></label></div>
+    <div class="row"><label>Nivel <input type="number" name="nivel" value="${c.nivel}"></label><label>XP <input type="number" name="xp" value="${c.xp}"></label><label>XP para subir <input type="number" name="xpMax" value="${c.xpMax}"></label></div>
+    <div class="row"><label>Raza <input name="raza" value="${esc(c.raza)}"></label><label>Clases (máx. 3) <input name="clases" value="${esc(c.clases)}"></label></div>
+    <div class="row"><label>Raíz espiritual <input name="raiz" value="${esc(c.raiz)}"></label><label>Facción <input name="faccion" value="${esc(c.faccion)}"></label></div>
+    <h4>Estadísticas base <button type="button" data-do="roll3d6">Tirar 3d6</button></h4>
+    <div class="row" style="flex-wrap:wrap">${STATS.map(s => `<label style="min-width:70px">${s}<input type="number" step="any" name="st_${s}" value="${c.stats[s]}"></label>`).join('')}</div>
+    <label>Bonos de raza, clase, pactos…: uno por línea <code>de dónde; STAT; valor</code> (lo equipado suma solo)
+      <textarea name="bonos" rows="3" placeholder="Raza Tora; AGI; 3">${esc(c.bonos.map(b => `${b.src}; ${b.stat}; ${b.val}`).join('\n'))}</textarea></label>
+    <div class="row"><label>Dinero <input name="dinero" value="${money(c.dinero)}" title="ej. 2 O 50 P 30 C"></label><label>Dados de esquiva <input type="number" name="dadosEsq" value="${c.dadosEsq}"></label></div>
+    ${c.cur ? `<div class="row"><label>PV actual <input type="number" step="any" name="cur_pv" value="${c.cur.pv}"></label><label>Maná actual <input type="number" step="any" name="cur_pma" value="${c.cur.pma}"></label><label>Energía actual <input type="number" step="any" name="cur_pe" value="${c.cur.pe}"></label></div>` : ''}
+    <div class="row"><label>Resiste <input name="res" value="${esc(c.res)}"></label><label>Débil a <input name="deb" value="${esc(c.deb)}"></label><label>Inmune <input name="inm" value="${esc(c.inm)}"></label></div>
+    <h4>Habilidades propias</h4><div id="abs">${c.abilities.map(abRow).join('')}</div><button type="button" data-do="addAb">+ Habilidad</button>
+    ${[['desc', 'Descripción'], ['rasgos', 'Rasgos y títulos'], ['estados', 'Estados alterados / bonus temporales'], ['secuelas', 'Secuelas'], ['aliados', 'Aliados y criaturas'], ['notas', 'Notas']]
+      .map(([k, n]) => `<label>${n} <textarea name="${k}" rows="2">${esc(c[k])}</textarea></label>`).join('')}
+    <div class="btns"><button class="big">Guardar</button><button type="button" data-do="close">Cancelar</button>${c.id ? `<button type="button" class="danger" data-do="delChar" data-id="${c.id}">Borrar personaje</button>` : ''}</div></form>`);
+}
+function jsonForm(kind, x, pre) {
+  const data = x ? Object.fromEntries(Object.entries(x).filter(([k]) => !['id', 'img', 'der'].includes(k))) : pre ?? null;
+  modal(`<form id="fjson" data-kind="${kind}"><h3 style="margin-top:0">${x ? 'Editar' : 'Nueva'} ${kind === 'c' ? 'criatura' : 'objeto'}</h3>
+    <input type="hidden" name="id" value="${x?.id ?? ''}"><input type="hidden" name="img" value="${esc(x?.img ?? '')}">
+    <label>Imagen <input type="file" accept="image/*" data-up="fjson"></label>
+    <label>JSON (el que te da GPT) <textarea name="json" rows="20">${data ? esc(JSON.stringify(data, null, 2)) : ''}</textarea></label>
+    <div class="btns"><button class="big">Guardar</button><button type="button" data-do="prompt" data-k="${kind}">Copiar prompt</button><button type="button" data-do="close">Cancelar</button></div></form>`);
+}
+const rulesForm = () => modal(`<form id="frules"><h3 style="margin-top:0">Fórmulas de la ficha</h3>
+  <p class="muted">Una por línea: <code>CLAVE = fórmula</code>. Puedes usar ${STATS.join(' ')}, NIVEL, las claves de arriba, <code>d(100)</code> para dados y <code>min max round floor ceil abs</code>. PV, PMA, PE, PA y PM son obligatorias.</p>
+  <textarea name="formulas" rows="14">${esc(Object.entries(st.formulas).map(([k, v]) => `${k} = ${v}`).join('\n'))}</textarea>
+  <h3>Reglas de combate</h3>
+  <p class="muted"><b>A</b> = quien ataca, <b>B</b> = objetivo (ej. <code>A.PREF</code>). <b>BASE</b> = daño base, <b>DMG</b> = daño bruto, <b>DIF</b> = dificultad.
+  iniciativa = velocidad de cada ronda · golpe = ¿acierta? (solo si la habilidad tiene dificultad) · bruto = daño antes de defensa · reduc = daño si no esquiva · esquiva = tirada de esquiva · esquivaMeta = lo que hay que superar.</p>
+  <textarea name="rules" rows="9">${esc(Object.entries(st.rules).map(([k, v]) => `${k} = ${v}`).join('\n'))}</textarea>
+  <div class="btns"><button class="big">Guardar</button><button type="button" data-do="close">Cerrar</button></div></form>`);
+const fromLines = t => Object.fromEntries(t.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const i = l.indexOf('='); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }));
+
+// ---------- animaciones de pelea ----------
+// El server manda eventos con id (r.fx); cada uno se reproduce una sola vez sobre las cartas recién pintadas.
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const EO = 'cubic-bezier(0.23, 1, 0.32, 1)', EIO = 'cubic-bezier(0.77, 0, 0.175, 1)';
+const card = fid => document.querySelector(`.fc[data-f="${fid}"]`);
+// En WAAPI el easing de las opciones curva TODA la línea de tiempo y corre los offsets; con 3+ pasos va en cada tramo.
+function A(el, frames, o) {
+  if (frames.length > 2 && o.easing) { frames = frames.map(f => ({ easing: o.easing, ...f })); o = { ...o, easing: 'linear' }; }
+  return el.animate(frames, o);
+}
+const center = el => { const b = el.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2, b]; };
+const hpMem = {}, fxSeen = {};
+let openedRoom = null;
+function afterRoom(r) {
+  const first = openedRoom !== r.id;
+  openedRoom = r.id;
+  if (first && !RM.matches) document.querySelectorAll('.fc').forEach((el, i) =>
+    el.animate([{ opacity: 0, transform: 'translateY(12px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: i * 45, easing: EO, fill: 'backwards' }));
+  // la vida baja desde el valor anterior y deja una barra fantasma que la sigue
+  for (const el of document.querySelectorAll('.fc[data-f]')) {
+    const b = el.querySelector('.bar.hp'), fid = el.dataset.f;
+    if (!b) continue;
+    const p = +b.dataset.p, old = hpMem[fid];
+    hpMem[fid] = p;
+    if (first || old == null || old === p) continue;
+    b.querySelector('i').animate([{ transform: `scaleX(${old})` }, { transform: `scaleX(${p})` }], { duration: 380, easing: EO });
+    if (p < old) A(b.querySelector('.g'), [{ transform: `scaleX(${old})` }, { transform: `scaleX(${old})`, offset: .45 }, { transform: `scaleX(${p})` }], { duration: 950, easing: EIO });
+  }
+  const last = fxSeen[r.id], top = r.fx?.at(-1)?.id ?? 0;
+  fxSeen[r.id] = top;
+  if (first || last == null) return; // al entrar no se repite lo que ya pasó
+  let t = 0;
+  for (const e of (r.fx ?? []).filter(e => e.id > last)) { setTimeout(() => runFx(e, r), t); t += { attack: 340, round: 650 }[e.t] ?? (e.t === 'turn' ? 0 : 110); }
+}
+function pop(el, html, cls, dy = 0, color) {
+  if (!el?.isConnected) return;
+  const [x, , b] = center(el), s = document.createElement('div');
+  s.className = `pop ${cls}`; s.innerHTML = html;
+  if (color) s.style.setProperty('--o', color);
+  s.style.left = `${x + (Math.random() * 30 - 15)}px`; s.style.top = `${b.top + 18 + dy}px`;
+  $('#fx').append(s);
+  A(s, RM.matches ? [{ opacity: 0, transform: 'translateX(-50%)' }, { opacity: 1, transform: 'translateX(-50%)', offset: .2 }, { opacity: 0, transform: 'translateX(-50%)' }]
+    : [{ opacity: 0, transform: 'translate(-50%, 0) scale(.6)' }, { opacity: 1, transform: 'translate(-50%, -18px) scale(1.18)', offset: .16 },
+       { opacity: 1, transform: 'translate(-50%, -36px) scale(1)', offset: .7 }, { opacity: 0, transform: 'translate(-50%, -54px) scale(1)' }], { duration: 1050, easing: EO }).onfinish = () => s.remove();
+}
+function shake(el, px = 7, ms = 320) {
+  if (el?.isConnected && !RM.matches) el.animate([0, -px, px, -px * .6, px * .4, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: ms, easing: 'ease-out' });
+}
+function flash(el, color) {
+  if (!el?.isConnected) return;
+  const f = document.createElement('div');
+  f.style.cssText = `position:absolute;inset:0;border-radius:10px;background:${color};pointer-events:none`;
+  el.append(f);
+  f.animate([{ opacity: .75 }, { opacity: 0 }], { duration: 320, easing: 'ease-out' }).onfinish = () => f.remove();
+}
+function splash(text, cls = '', ms = 1100) {
+  const s = document.createElement('div');
+  s.className = `splash ${cls}`; s.textContent = text;
+  $('#fx').append(s);
+  const k = (sc, o) => ({ opacity: o, transform: `translate(-50%, -50%) scale(${RM.matches ? 1 : sc})` });
+  A(s, [k(.9, 0), { ...k(1, 1), offset: .15 }, { ...k(1.02, 1), offset: .8 }, k(1.04, 0)], { duration: ms, easing: EO }).onfinish = () => s.remove();
+}
+function orb(from, to, color) {
+  if (!from?.isConnected || !to?.isConnected || RM.matches) return;
+  const [x1, y1] = center(from), [x2, y2] = center(to), o = document.createElement('div');
+  o.className = 'orb'; o.style.setProperty('--o', color); o.style.left = `${x1}px`; o.style.top = `${y1}px`;
+  $('#fx').append(o);
+  A(o, [{ transform: 'translate(0, 0) scale(.5)', opacity: 0 }, { opacity: 1, offset: .15 }, { transform: `translate(${x2 - x1}px, ${y2 - y1}px) scale(1.25)`, opacity: 1 }], { duration: 340, easing: EIO }).onfinish = () => o.remove();
+}
+function burst(n = 34, x, y, color, spread = 240) {
+  if (RM.matches) return;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('div'), a = Math.random() * Math.PI * 2, d = spread / 2 + Math.random() * spread;
+    s.className = 'spark'; if (i % 3 === 0) s.style.background = '#fff'; else if (color) s.style.background = color;
+    if (x != null) { s.style.left = `${x}px`; s.style.top = `${y}px`; }
+    $('#fx').append(s);
+    s.animate([{ transform: 'translate(0, 0) rotate(0deg)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d + 80}px) rotate(${Math.random() * 600}deg) scale(.4)`, opacity: 0 }],
+      { duration: 900 + Math.random() * 600, easing: EO }).onfinish = () => s.remove();
+  }
+}
+const ELEM_COL = { fuego: '#ff7a2e', hielo: '#8fe3ff', agua: '#3a9bff', electricidad: '#ffe14a', rayo: '#ffe14a', sangre: '#d1203a', veneno: '#7bd13a', luz: '#fff3a0', oscuridad: '#7b4dff' };
+// botín muy raro (rareza legendaria en adelante o probabilidad ≤ 5 %): columna de luz + chispas del color de la rareza
+function epicDrop(el, i) {
+  if (!el?.isConnected) return;
+  const tier = +el.dataset.tier, prob = +el.dataset.prob, color = getComputedStyle(el).getPropertyValue('--r').trim() || '#e8c547';
+  const epic = tier >= 9 || prob <= 5, great = epic || tier >= 4 || prob <= 20;
+  if (!great) return;
+  setTimeout(() => {
+    const [x, y, b] = center(el);
+    if (epic && !RM.matches) {
+      const beam = document.createElement('div');
+      beam.className = 'beam'; beam.style.left = `${x - 45}px`; beam.style.top = `calc(${b.top + 20}px - 70vh)`; beam.style.setProperty('--o', color);
+      $('#fx').append(beam);
+      A(beam, [{ transform: 'scaleY(0)', opacity: 0 }, { transform: 'scaleY(1)', opacity: 1, offset: .25 }, { transform: 'scaleY(1)', opacity: 0 }], { duration: 1700, easing: EO }).onfinish = () => beam.remove();
+    }
+    flash(el, color);
+    if (!RM.matches) A(el, [{ transform: 'scale(.92)' }, { transform: `scale(${epic ? 1.08 : 1.04})`, offset: .45 }, { transform: 'none' }], { duration: 520, easing: EO });
+    burst(epic ? 40 : 14, x, y, color, epic ? 160 : 70);
+    if (epic) pop(el, tier >= 9 ? `¡${esc(el.dataset.name).toUpperCase()}!` : `¡Rarísimo! ${prob}%`, 'drop', -10, color);
+  }, 900 + i * 160);
+}
+function runFx(e, r) {
+  const el = card(e.to);
+  switch (e.t) {
+    case 'attack': {
+      const a = card(e.from), first = card(e.to[0]), col = ELEM_COL[e.elem] ?? (e.kind === 'cura' ? '#5bd16a' : '#b07bff');
+      if (a && first && a !== first && !RM.matches) {
+        const [x1, y1] = center(a), [x2, y2] = center(first), dx = (x2 - x1) * .3, dy = (y2 - y1) * .3, k = Math.min(1, 70 / (Math.hypot(dx, dy) || 1));
+        A(a, e.kind === 'fisico' ? [{ transform: 'none' }, { transform: `translate(${dx * k}px, ${dy * k}px) scale(1.06)`, offset: .4 }, { transform: 'none' }]
+          : [{ transform: 'none' }, { transform: 'translateY(-8px) scale(1.05)', offset: .4 }, { transform: 'none' }], { duration: 400, easing: EIO });
+      }
+      if (e.kind !== 'fisico') e.to.forEach((t, i) => setTimeout(() => orb(a, card(t), col), i * 60));
+      break;
+    }
+    case 'hit': shake(el, e.big ? 12 : 7); flash(el, '#e5533d'); pop(el, `-${e.v}${e.raw ? '<small>¡sin defensa!</small>' : ''}`, 'dmg');
+      if (e.big) shake(document.querySelector('.field'), 5, 280); break;
+    case 'heal': flash(el, '#5bd16a'); pop(el, `+${e.v}`, 'heal'); break;
+    case 'dodge': if (el && !RM.matches) A(el, [{ transform: 'none' }, { transform: 'translateX(28px) rotate(4deg)', offset: .35 }, { transform: 'none' }], { duration: 420, easing: EIO });
+      pop(el, '¡Esquiva!', 'dodge'); break;
+    case 'miss': pop(el, 'Falla', 'miss'); break;
+    case 'down': pop(el, 'K.O.', 'ko', 34);
+      if (el && !RM.matches) el.animate([{ transform: 'none', opacity: 1, filter: 'none' }, { transform: 'translateY(8px) rotate(-5deg)', opacity: .35, filter: 'grayscale(1)' }], { duration: 650, easing: EO }); break;
+    case 'summon': for (const t of e.to) { const c = card(t); if (!c) continue; flash(c, '#7b4dff'); pop(c, '¡Invocado!', 'summon');
+      if (!RM.matches) c.animate([{ opacity: 0, transform: 'scale(.9) translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: EO }); } break;
+    case 'row': if (el && !RM.matches) el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EO }); break;
+    case 'turn': { const f = r.fighters.find(x => x.fid === e.to), en = f && entOf(f); if (!en) break;
+      const mineT = en.owner === me.name; splash(mineT ? '¡Tu turno!' : `Turno de ${en.name}`, mineT ? 'small mine' : 'small', 1300); break; }
+    case 'round': splash(`Ronda ${e.n}`, '', 950); break;
+    case 'status': flash(el, '#c77dff'); pop(el, esc(e.name), 'status'); break;
+    case 'flee': splash(`${esc(e.name)} huye`, 'small', 1300); break;
+    case 'victory': splash('¡Victoria!', '', 2300); burst();
+      document.querySelectorAll('.loot-row').forEach((x, i) => { x.animate([{ opacity: 0, transform: 'translateY(14px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 340, delay: 600 + i * 110, easing: EO, fill: 'backwards' }); epicDrop(x, i); }); break;
+    case 'defeat': { const v = document.createElement('div'); v.className = 'vignette'; $('#fx').append(v);
+      A(v, [{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 1, offset: .8 }, { opacity: 0 }], { duration: 2800 }).onfinish = () => v.remove();
+      splash('Derrota', 'bad', 2500); break; }
+  }
+}
+
+// ---------- clics ----------
+const D = el => el.dataset;
+const H = {
+  tab: el => nav(() => { tab = D(el).t; roomId = null; creatureView = null; pending = null; }),
+  logout: async () => { await api('/api/logout', {}); location.reload(); },
+  close: closeModal,
+  back: () => nav(() => { roomId = null; creatureView = null; pending = null; }),
+  rules: rulesForm,
+  prompt: el => copy(D(el).k === 'c' ? CREATURE_PROMPT : ITEM_PROMPT, 'Prompt pa GPT'),
+  // personaje
+  invItem: el => openInvItem(+D(el).c, D(el).u),
+  equip: async el => { if (await act('equip', { charId: +D(el).c, uid: D(el).u })) closeModal(); },
+  unequip: async el => { if (await act('unequip', { charId: +D(el).c, slot: D(el).s })) { closeModal(); } },
+  useItem: async el => { if (await act('useItem', { charId: +D(el).c, uid: D(el).u })) closeModal(); },
+  takeItem: async el => { if (await act('takeItem', { charId: +D(el).c, uid: D(el).u })) { closeModal(); selItem = null; } },
+  survive: el => act('sobrevivir', { id: +D(el).id }),
+  restore: el => act('restore', { id: +D(el).id }),
+  resetPass: el => { if (el.dataset.armed) act('resetPass', { id: +D(el).id }); else { el.dataset.armed = 1; el.textContent = '¿Seguro? clic otra vez'; } },
+  editChar: el => charForm(structuredClone(ch(+D(el).id))),
+  newChar: () => charForm(),
+  openChar: el => nav(() => { charView = +D(el).id; tab = 'personaje'; }),
+  delChar: async el => { if (el.dataset.armed) { if (await act('delChar', { id: +D(el).id })) { closeModal(); charView = null; } } else { el.dataset.armed = 1; el.textContent = '¿Seguro? clic otra vez'; } },
+  addAb: () => $('#abs').insertAdjacentHTML('beforeend', abRow()),
+  rmAb: el => el.closest('.abrow').remove(),
+  roll3d6: () => STATS.forEach(s => { $(`#fchar [name=st_${s}]`).value = [0, 0, 0].reduce(t => t + 1 + Math.floor(Math.random() * 6), 0); }),
+  // bestiario y objetos
+  creature: el => nav(() => { creatureView = +D(el).id; }),
+  newCreature: () => jsonForm('c'),
+  editCreature: el => jsonForm('c', st.bestiary.find(c => c.id === +D(el).id)),
+  delCreature: async el => { if (el.dataset.armed) { if (await act('delCreature', { id: +D(el).id })) { creatureView = null; render(); } } else { el.dataset.armed = 1; el.textContent = '¿Seguro? clic otra vez'; } },
+  item: el => openCatalogItem(+D(el).id),
+  newItem: () => jsonForm('i'),
+  editItem: el => jsonForm('i', st.items.find(i => i.id === +D(el).id)),
+  delItem: async el => { if (el.dataset.armed) { if (await act('delItem', { id: +D(el).id })) closeModal(); } else { el.dataset.armed = 1; el.textContent = '¿Seguro? clic otra vez'; } },
+  // peleas
+  room: el => nav(() => { roomId = +D(el).id; lastRoomSeen = roomId; pending = null; }),
+  newRoom: () => modal(`<form id="froom"><h3 style="margin-top:0">Nueva sala de pelea</h3><label>Nombre <input name="name" value="Campo de entrenamiento"></label>
+    <label>Nivel (fondo) <select name="level"><option value="">Sin nivel</option>${(st.levels ?? []).map(l => `<option value="${l.id}">${esc(l.nombre)}</option>`).join('')}</select></label>
+    <div class="btns"><button class="big">Crear</button><button type="button" data-do="close">Cancelar</button></div></form>`),
+  newLevel: () => modal(`<form id="flevel"><h3 style="margin-top:0">Nuevo nivel</h3><input type="hidden" name="img"><label>Nombre <input name="nombre" placeholder="Nivel 0 - El Lobby" required></label>
+    <label>Imagen <input type="file" accept="image/*" data-up="flevel"></label><div class="btns"><button class="big">Guardar</button><button type="button" data-do="close">Cancelar</button></div></form>`),
+  delLevel: el => { if (el.dataset.armed) act('delLevel', { id: +D(el).id }); else { el.dataset.armed = 1; el.textContent = '¿Seguro?'; } },
+  addEnemy: () => modal(`<form id="fenemy"><h3 style="margin-top:0">Añadir enemigos</h3>
+    <label>Criatura <input name="creature" list="dl-cr" placeholder="Buscar criatura…" autocomplete="off" required><datalist id="dl-cr">${st.bestiary.map(c => `<option value="${esc(c.nombre)}">Nivel ${c.nivel} · ${esc(c.tipo)}</option>`).join('')}</datalist></label>
+    <div class="row"><label>Cuántos <input type="number" name="n" value="1" min="1" max="20"></label><label>Nivel <input type="number" name="nivel" min="0" placeholder="el suyo"></label><label>Fila <select name="row"><option value="front">Vanguardia</option><option value="back">Retaguardia</option></select></label></div>
+    <div class="btns"><button class="big">Añadir</button><button type="button" data-do="close">Cancelar</button></div></form>`),
+  addPlayer: () => { const r = room(), free = st.chars.filter(c => !r.fighters.some(f => f.charId === c.id));
+    modal(`<form id="fplayer"><h3 style="margin-top:0">Añadir jugador</h3><label>Personaje <input name="char" list="dl-fr" placeholder="Buscar personaje…" autocomplete="off" required><datalist id="dl-fr">${free.map(c => `<option value="${esc(c.name)}">`).join('')}</datalist></label>
+    <label>Fila <select name="row"><option value="front">Vanguardia</option><option value="back">Retaguardia</option></select></label>
+    <div class="btns"><button class="big">Añadir</button><button type="button" data-do="close">Cancelar</button></div></form>`); },
+  join: () => act('join', { room: roomId }),
+  leave: () => act('leave', { room: roomId }),
+  kick: el => act('kick', { room: roomId, fid: D(el).f }),
+  row: el => act('row', { room: roomId, fid: D(el).f }),
+  start: () => act('start', { room: roomId }),
+  next: () => act('next', { room: roomId }),
+  finish: () => act('finish', { room: roomId }),
+  closeLoot: () => act('closeLoot', { room: roomId }),
+  delRoom: async el => { if (el.dataset.armed) { if (await act('delRoom', { room: roomId })) { roomId = null; render(); } } else { el.dataset.armed = 1; el.textContent = '¿Seguro? clic otra vez'; } },
+  vote: el => act('vote', { room: roomId, item: D(el).i }),
+  ab: el => {
+    const r = room(), cf = curF(r), e = entOf(cf), i = +D(el).i, a = abOf(e)[i];
+    const go = () => {
+      if (a.tipo === 'invocacion' || autoTarget(a)) { pending = null; hudMenu = null; return act('use', { room: roomId, ab: i, target: cf.fid }); }
+      pending = pending === i ? null : i; render();
+    };
+    if (!a.item || pending === i) return go();
+    // los objetos se gastan: preguntar antes
+    const it = e.inv.find(x => x.uid === a.item), who = targets(r.fighters, cf, a, isAlive).map(f => entOf(f).name);
+    confirmBox(`<h3 style="margin-top:0">¿Usar ${esc(a.name)}?</h3><p>Se gasta 1 <b>${esc(it?.nombre)}</b> (te quedan ${it?.cant ?? 0}).</p>
+      ${abHtml(a)}${a.objetivo === 'aleatorio' ? `<p class="muted">Los ${a.golpes ?? 1} golpes caen al azar entre: ${esc(who.join(', '))}</p>` : ''}`, a.objetivo === 'aleatorio' || autoTarget(a) ? 'Usar' : 'Elegir objetivo', go);
+  },
+  confirmOk: () => { const cb = confirmCb; confirmCb = null; closeModal(); cb?.(); },
+  toggleLog: () => { logOpen = !logOpen; render(); },
+  cancelAim: () => { pending = null; render(); },
+  hudMenu: el => { hudMenu = D(el).m || null; pending = null; render(); },
+  invf: el => { invFilter = D(el).f; render(); },
+  ctab: el => { charTab = D(el).t; selSlot = null; selItem = null; navAnim = true; render(); },
+  pickSlot: el => { if (drag) return; const k = D(el).slot; selSlot = selSlot === k ? null : k; selItem = null; render(); },
+  pickItem: el => { selItem = selItem === D(el).u ? null : D(el).u; render(); },
+  equipTo: async el => { if (await act('equip', { charId: +D(el).c, uid: D(el).u, slot: D(el).s || undefined })) { selItem = null; } },
+  unequipU: el => { const c = ch(+D(el).c), slot = Object.keys(c.equip).find(k => c.equip[k] === D(el).u); if (slot) act('unequip', { charId: c.id, slot }); },
+  clearItemF: () => { for (const k in itemF) itemF[k] = ''; Q.itemsearch = ''; render(); },
+  confirmUse: el => { const c = ch(+D(el).c), it = c.inv.find(i => i.uid === D(el).u), k = it.consumible;
+    const fight = st.rooms.some(r => r.status === 'combat' && r.fighters.some(f => f.charId === c.id));
+    confirmBox(`<h3 style="margin-top:0">¿Usar ${esc(it.nombre)}?</h3><p>${[k.pv && `+${k.pv} PV`, k.mana && `+${k.mana} maná`, k.energia && `+${k.energia} energía`].filter(Boolean).join(', ')}${fight ? ' · cuesta 1 PA' : ''} · te quedan ${it.cant}</p>`,
+      'Usar', () => { hudMenu = null; act('useItem', { charId: c.id, uid: it.uid }); }); },
+  autoReact: () => act('autoReact', { room: roomId }),
+  equipAb: el => act('equipAb', { charId: +D(el).c, id: D(el).id }),
+  unequipAb: el => act('unequipAb', { charId: +D(el).c, id: D(el).id }),
+  toggleIA: () => act('toggleIA', { room: roomId }),
+  createMissing: el => jsonForm('i', null, { nombre: D(el).n, rareza: D(el).r }),
+  createMissingC: el => jsonForm('c', null, { nombre: D(el).n }),
+  fc: el => {
+    const r = room(), f = r?.fighters.find(x => x.fid === D(el).f);
+    if (!f) return;
+    if (pending != null) {
+      if (!el.classList.contains('valid')) return shake(el, 4, 200); // no llega ahí
+      const ab = pending; pending = null; hudMenu = null; render(); return act('use', { room: roomId, ab, target: f.fid });
+    }
+    if (me.dm && f.e) { const c = st.bestiary.find(x => x.id === f.e.creature); if (c) modal(creatureCard(c) + `<div class="btns"><button data-do="close">Cerrar</button></div>`, true); }
+  },
+  endTurn: () => { pending = null; act('endTurn', { room: roomId }); },
+  flee: () => confirmBox('<h3>¿Huir de la pelea?</h3><p class="muted">Se tira el dado. Si sale, tu personaje sale de la pelea (sin botín). Si no, pierde el turno.</p>', 'Intentar huir', () => { pending = null; act('flee', { room: roomId }); }),
+  craft: el => act('craft', { charId: +D(el).c, id: +D(el).id }),
+  teachRecipe: el => act('teachRecipe', { charId: +D(el).c, id: +D(el).id }),
+  forgetRecipe: el => act('forgetRecipe', { charId: +D(el).c, id: +D(el).id }),
+  newRecipe: () => recipeForm(),
+  editRecipe: el => recipeForm(structuredClone(st.recipes.find(x => x.id === +D(el).id))),
+  delRecipe: el => { if (el.dataset.armed) act('delRecipe', { id: +D(el).id }); else { el.dataset.armed = 1; el.textContent = '¿Seguro?'; } },
+  narrar: () => act('narrar'),
+  aiAuto: el => act('aiConfig', { ...st.ai, auto: el.checked }),
+  deshacer: el => { if (el.dataset.armed) act('deshacer'); else { el.dataset.armed = 1; el.textContent = '¿Seguro? clic otra vez'; } },
+  borrarChat: el => { if (el.dataset.armed) act('borrarChat'); else { el.dataset.armed = 1; el.textContent = '¿Borrar TODO el chat?'; } },
+  aiCfg, memView,
+  memDel: async el => { if (await act('memDel', { id: +D(el).id })) setTimeout(memView, 150); },
+  react: el => act('react', { room: roomId, esquivar: !!D(el).e }),
+  gpt: () => copy(gptText(room()), 'Resumen pa GPT'),
+};
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-do]');
+  if (!el || !H[el.dataset.do]) return;
+  e.preventDefault(); e.stopPropagation();
+  H[el.dataset.do](el);
+});
+document.addEventListener('mouseover', e => {
+  const el = e.target.closest('.fc.valid');
+  document.querySelectorAll('.fc.aoe').forEach(x => x.classList.remove('aoe'));
+  if (!el || pending == null) return;
+  const r = room(), cf = curF(r), a = abOf(entOf(cf))[pending], valid = targets(r.fighters, cf, a, isAlive), t = valid.find(x => x.fid === el.dataset.f);
+  if (t) for (const x of affected(valid, t, a)) card(x.fid)?.classList.add('aoe');
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#modal').hidden) closeModal(); else if (pending != null) { pending = null; render(); } else if (hudMenu) { hudMenu = null; render(); } } });
+
+// ---------- arrastrar y soltar en el inventario ----------
+let drag = null;
+document.addEventListener('dblclick', e => {
+  const el = e.target.closest('.itile[data-u]');
+  if (!el) return;
+  const c = ch(+el.dataset.c), it = c?.inv.find(i => i.uid === el.dataset.u);
+  if (it?.slot && !equippedUids(c).has(it.uid)) act('equip', { charId: c.id, uid: it.uid, slot: selSlot && (it.slot === 'dosmanos' ? ['mano1', 'mano2'] : SLOTS.filter(x => x.type === it.slot).map(x => x.key)).includes(selSlot) ? selSlot : undefined });
+});
+document.addEventListener('dragstart', e => {
+  const el = e.target.closest?.('[draggable="true"][data-u]');
+  if (!el) return;
+  drag = { c: +el.dataset.c, u: el.dataset.u, from: el.dataset.slot ? 'equip' : 'bag' };
+  e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', el.dataset.u);
+  el.classList.add('dragging');
+});
+document.addEventListener('dragend', () => { drag = null; document.querySelectorAll('.dragging, .drop-ok').forEach(x => x.classList.remove('dragging', 'drop-ok')); });
+const dropTarget = e => drag && (e.target.closest(drag.from === 'bag' ? '.dslot[data-slot], .dollbox' : '[data-drop="bag"]'));
+document.addEventListener('dragover', e => {
+  const t = dropTarget(e);
+  document.querySelectorAll('.drop-ok').forEach(x => x !== t && x.classList.remove('drop-ok'));
+  if (!t) return;
+  e.preventDefault(); t.classList.add('drop-ok');
+});
+document.addEventListener('drop', e => {
+  const t = dropTarget(e);
+  if (!t) return;
+  e.preventDefault();
+  const { c, u, from } = drag, c0 = ch(c);
+  if (from === 'bag') act('equip', { charId: c, uid: u, slot: t.dataset.slot || undefined });
+  else { const slot = Object.keys(c0.equip).find(k => c0.equip[k] === u); if (slot) act('unequip', { charId: c, slot }); }
+});
+// al equipar algo nuevo, su espacio "aterriza" con un pequeño rebote
+let eqMem = {};
+function afterChar() {
+  const c = tab === 'personaje' && ((me.dm && ch(charView)) || mine());
+  if (!c) return;
+  const now = new Set(Object.values(c.equip)), before = eqMem[c.id];
+  eqMem[c.id] = now;
+  if (!before || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (const el of document.querySelectorAll('.dslot.full[data-u]')) if (!before.has(el.dataset.u))
+    A(el, [{ transform: 'scale(.85)', opacity: 0 }, { transform: 'scale(1.06)', opacity: 1, offset: .6 }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+}
+
+// ---------- formularios ----------
+const byName = (list, k, v) => list.find(x => x[k].toLowerCase() === String(v).trim().toLowerCase());
+document.addEventListener('change', async e => {
+  const f = e.target.dataset.up;
+  if (!f || !e.target.files[0]) return;
+  const url = await upload(e.target.files[0]);
+  if (url) { $(`#${f} [name=img]`).value = url; toast('Imagen subida', true); }
+});
+document.addEventListener('submit', async e => {
+  const f = e.target, v = Object.fromEntries(new FormData(f));
+  if (f.id === 'fpass') return;
+  e.preventDefault();
+  let r;
+  if (f.id === 'fjson') {
+    let data;
+    try { data = JSON.parse(v.json.replace(/^```(json)?|```$/gm, '')); } catch (err) { return toast(`El JSON está mal: ${err.message}`); }
+    r = await act(f.dataset.kind === 'c' ? 'saveCreature' : 'saveItem', { data, img: v.img, id: +v.id || undefined });
+    if (r && f.dataset.kind === 'c') { creatureView = r.id; tab = 'bestiario'; }
+  } else if (f.id === 'fchar') {
+    const old = v.id ? ch(+v.id) : null;
+    r = await act('saveChar', { char: {
+      id: +v.id || undefined, ...Object.fromEntries(['name', 'jugador', 'owner', 'color', 'img', 'nivel', 'xp', 'xpMax', 'raza', 'clases', 'raiz', 'faccion', 'dadosEsq', 'res', 'deb', 'inm', 'desc', 'rasgos', 'estados', 'secuelas', 'aliados', 'notas'].map(k => [k, v[k]])),
+      dinero: parseMoney(v.dinero), stats: Object.fromEntries(STATS.map(s => [s, v['st_' + s]])),
+      bonos: v.bonos.split('\n').map(l => l.split(';').map(x => x.trim())).filter(l => l[1]).map(([src, stat, val]) => ({ src, stat, val })),
+      abilities: [...f.querySelectorAll('.abrow')].map(row => { const { extra, ...o } = Object.fromEntries([...row.querySelectorAll('[data-k]')].map(i => [i.dataset.k, i.value]));
+        try { return { ...o, ...JSON.parse(extra || '{}') }; } catch { throw toast(`Efectos de ${o.name}: el JSON está mal escrito`), Error('json'); } }),
+      cur: old && { pv: v.cur_pv, pma: v.cur_pma, pe: v.cur_pe },
+    } });
+    if (r) { charView = r.id; tab = 'personaje'; }
+  } else if (f.id === 'fsay') {
+    const t = Q.chatin?.trim(); if (!t) return;
+    if (/^!(help|ayuda|comandos)$/i.test(t)) { Q.chatin = ''; f.querySelector('textarea').value = ''; return modal(`<div class="helpbox">${esc(HELP_TXT.replace('en la página', 'en las pestañas Peleas y Personaje'))}</div><div class="btns"><button data-do="close">Cerrar</button></div>`); }
+    Q.chatin = ''; f.querySelector('textarea').value = '';
+    if (!await act('say', { texto: t })) Q.chatin = t;
+    return;
+  } else if (f.id === 'faicfg') r = await act('aiConfig', { prompt: v.prompt, manual: v.manual, auto: st.ai?.auto ?? true });
+  else if (f.id === 'fmem') { if (await act('memAdd', { texto: v.texto })) setTimeout(memView, 150); return; }
+  else if (f.id === 'frecipe') {
+    const ingredientes = v.ing.split('\n').map(l => /^\s*(\d+)\s*[x×*]?\s*(.+)$/i.exec(l.trim()) ?? [, 1, l.trim()]).filter(m => m[2]).map(([, cant, objeto]) => ({ objeto: objeto.trim(), cant: +cant }));
+    r = await act('saveRecipe', { id: +v.id || undefined, receta: { nombre: v.nombre, notas: v.notas, ingredientes, resultado: { objeto: v.res, cant: +v.rescant } } });
+  } else if (f.id === 'frules') r = await act('saveRules', { formulas: fromLines(v.formulas), rules: fromLines(v.rules) });
+  else if (f.id === 'fgive') { const c = byName(st.chars, 'name', v.char); if (!c) return toast('No encuentro a ese jugador');
+    r = await act('giveItem', { charId: c.id, itemId: +v.item, cant: +v.cant }); if (r) toast(`Enviado a ${c.name}`, true); }
+  else if (f.id === 'froom') { r = await act('createRoom', { name: v.name, level: +v.level || null }); if (r) { roomId = r.id; lastRoomSeen = r.id; tab = 'peleas'; } }
+  else if (f.id === 'flevel') { if (!v.img) return toast('Falta subir la imagen'); r = await act('saveLevel', { nombre: v.nombre, img: v.img }); }
+  else if (f.id === 'fenemy') { const c = byName(st.bestiary, 'nombre', v.creature); if (!c) return toast('No encuentro esa criatura en el bestiario'); r = await act('addEnemy', { room: roomId, creature: c.id, n: +v.n, row: v.row, nivel: +v.nivel || undefined }); }
+  else if (f.id === 'fplayer') { const c = byName(st.chars, 'name', v.char); if (!c) return toast('No encuentro a ese personaje'); r = await act('addPlayer', { room: roomId, charId: c.id, row: v.row }); }
+  if (r) { closeModal(); render(); }
+});
+
+boot();
+</script>
+</body>
+</html>

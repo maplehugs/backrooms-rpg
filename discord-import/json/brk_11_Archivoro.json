@@ -1,0 +1,49 @@
+{
+ "nombre": "Ojo de Archivoro",
+ "identificador": "RS-SUP-0564",
+ "descripcion": "El ojo de un Archivoro, un órgano altamente sensible capaz de leer, procesar y replicar información de habilidades. Al ser utilizado con un libro de habilidades, permite encriptar dicha habilidad en un arma, inscribiéndola en su estructura de forma permanente.",
+ "tipo": "Material",
+ "subtipo": "Impronta",
+ "clasificacion": "Catalizador de habilidades",
+ "slot": "",
+ "rareza": "Superior",
+ "rango": "C",
+ "estado": "Estable",
+ "origen": "Archivoro",
+ "obtencion": "Recurso muy raro (baja probabilidad)",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Permite encriptar una habilidad en un arma.",
+ "efectos_secundarios": "Restricción: Solo funciona con libros de habilidades de rareza Superior (5) o inferiores. Resultado: La habilidad se inscribe en el arma de forma permanente.",
+ "propiedades": "Material de producción / Encriptación de habilidades. Funcionamiento (impronta de habilidades): Libro de Habilidad (≤ Superior 5) + Ojo de Archivoro + Arma (objetivo) = Arma con Habilidad Encriptada.",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "1 (único uso)",
+ "recuperacion": "No aplica",
+ "consumible": null,
+ "info": [
+  "Recurso extremadamente raro de los Archivoros.",
+  "Permite encriptar en un arma una habilidad contenida en un libro de habilidades de rareza Superior (5) o inferior.",
+  "Para su uso, el ojo debe estar apuntando directamente al arma al momento de la acción.",
+  "Se consume tras completar la encriptación y desaparece."
+ ],
+ "_art": [
+  14,
+  42,
+  484,
+  394
+ ]
+}

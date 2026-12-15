@@ -1,0 +1,13 @@
+{ "kind": "habilidad", "_art": [0, 160, 590, 330],
+  "nombre": "Arte Secreta: Danza de las Siete Garras", "tipo": "fisico", "rareza": "Técnicas", "rango": "4",
+  "pa": 2, "pm": 0, "mana": 10, "energia": 10,
+  "dano_base": "1d6*10", "dificultad": 0, "golpes": 1,
+  "desde": "vanguardia", "alcanza": "vanguardia", "lado": "enemigo", "objetivo": "fila",
+  "elemento": "Bestia",
+  "descripcion": "RAC-TORA-ACT-002. Racial / Activa / Transformación parcial. Ofensiva / Daño físico / Sangrado. Los Tora liberan su instinto depredador y transforman temporalmente sus manos en extremidades animales, manifestando enormes garras similares a las de un tigre. Mediante movimientos rápidos y consecutivos, ejecutan una serie de zarpazos frontales cuya cantidad depende de su instinto y capacidad de combate. Cada impacto provoca profundas heridas y existe la posibilidad de generar un Sangrado Explosivo que continúa dañando al enemigo durante varios turnos. Al activar la habilidad se tira 1d6: el resultado es la cantidad de zarpazos consecutivos. Cada zarpazo inflige 10 de daño físico y tiene un 30% de probabilidad de provocar Sangrado Explosivo (4 turnos, daño por turno igual al 10% del daño del zarpazo que lo aplicó).",
+  "efectos": [
+    { "cuando": "al_golpear", "si": { "prob": 30 }, "hacer": [ { "estado": { "nombre": "Sangrado Explosivo", "turnos": 4, "por_turno": { "dano": "1" } } } ] }
+  ],
+  "pasiva": false, "pasivas": [], "invoca": "", "cantidad": 1,
+  "notas": "Regla real: 1d6 zarpazos separados de 10 de daño físico cada uno, cada uno con su propia probabilidad del 30% de Sangrado Explosivo; el motor lo aproxima como un solo golpe de 1d6*10 con una sola tirada de 30%. Sangrado Explosivo: 10% del daño del zarpazo que lo aplicó por turno (10% de 10 = 1) durante 4 turnos. Área: dirección frontal, alcance de 2 bloques; objetivo: enemigos frente al Tora. Activación: habilidad activa / transformación parcial (manos en garras de tigre, temporal). Duración: instantánea (el sangrado dura 4 turnos). Tiempo de reutilización, límite de usos y recuperación de usos: no aplica. Bonificaciones: no aplica."
+}

@@ -1,0 +1,49 @@
+{
+ "nombre": "Patas de Pudercerdo",
+ "identificador": "RS-COM-0107",
+ "descripcion": "Patas de un Pudercerdo, compuestas por madera porosa y resistente. Su estructura es ligera, duradera y altamente absorbente, lo que las convierte en un material ideal para la fabricación de flechas, especialmente aquellas diseñadas para transportar líquidos como venenos, sustancias alquímicas o combustibles.",
+ "tipo": "Material",
+ "subtipo": "Producción / Componente de munición",
+ "clasificacion": "Material orgánico (Madera)",
+ "slot": "",
+ "rareza": "Común",
+ "rango": "C",
+ "estado": "Estable",
+ "origen": "Pudercerdo",
+ "obtencion": "Loot garantizado (100%) al derrotarlo",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Componente para la fabricación de flechas.",
+ "efectos_secundarios": "Propiedad clave: Alta absorbabilidad de líquidos (venenos, combustibles, alquímicos, etc.).",
+ "propiedades": "Características: Ligera, resistente y fácil de trabajar. Usos: Fabricación de flechas estándar, envenenadas o incendiarias. Material de Producción (Munición / Alquimia). Material de producción / Componente de flechas. Funcionamiento (producción): Patas de Pudercerdo + Sustancia (veneno / combustible) = Flechas especializadas (envenenadas / incendiarias).",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "1 (en fabricación)",
+ "recuperacion": "No aplica",
+ "consumible": null,
+ "info": [
+  "Ítem común que siempre sueltan los Pudercerdos al ser derrotados.",
+  "Se consume durante la fabricación de flechas.",
+  "Su principal valor es su alta capacidad de absorción de líquidos, lo que permite crear flechas con efectos adicionales como veneno o fuego.",
+  "Es un material básico, pero muy solicitado por fabricantes y exploradores."
+ ],
+ "_art": [
+  16,
+  56,
+  442,
+  386
+ ]
+}

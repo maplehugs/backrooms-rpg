@@ -1,0 +1,651 @@
+﻿________________
+
+
+Hoja de Personaje - Backrooms
+________________
+
+
+Información General
+  
+
+________________
+
+
+Nombre del Personaje: Kitzuri Devil
+
+
+Altura: 1.63cm
+Peso: 67.5
+________________
+
+
+Nivel: 0
+Experiencia: 0/100
+________________
+
+
+Raíz espiritual: Primordial (Electricidad)
+Facción: 
+________________
+
+
+Raza(Max. 1): 
+* Raza 46: Fukurō
+
+
+________________
+
+
+Clases (Max. 3):
+* * * 
+
+
+
+________________
+
+
+Estadísticas
+
+
+♥️Vida (Hp): 53/53
+
+
+♥️Vida 
+(Hp) Total:
+	Base 
+	Estadísticas
+3(Con) + 2(fue)
+	Pasivas 
+	Items
+	Bendición
+Pactos
+	53
+	20
+	21+12
+	
+
+	
+
+	
+
+	
+
+💙Maná (Mp): 89/89
+
+
+💙Maná 
+(Mp) Total:
+	Base
+	Estadísticas
+3(Int) + 2(Sab)
+	Pasivas
+	Items
+	Bendición 
+Pactos 
+	89
+	10
+	51+28
+	
+
+	
+
+	
+
+	
+
+💛Energía (Ep): 60/60
+
+
+💛Energía
+(Ep) Total:
+	Base
+	Estadísticas 
+3(Agi) + 2(Con)
+	Pasivas
+	Items 
+	Bendición 
+Pactos
+	60
+	10
+	36+14
+	
+
+	
+
+	
+
+	
+
+________________
+
+
+
+
+Debilidades
+
+
+Daños en las alas: las lesiones importantes pueden perjudicar temporalmente su capacidad de vuelo.
+Envergadura: sus alas pueden dificultar determinados movimientos en espacios reducidos.
+Sensibilidad lumínica: las luces extremadamente intensas pueden dificultar temporalmente su percepción visual.
+
+
+Ventajas fuera del combate
+
+
+Capacidad natural para volar.
+Excelente visión en condiciones de poca iluminación.
+Audición desarrollada que facilita la localización de sonidos.
+Facilidad para realizar desplazamientos aéreos silenciosos.
+Buena percepción de movimientos y alteraciones en el entorno.
+
+
+Afinidad: Viento y Oscuridad.
+
+
+
+
+
+
+
+
+Puntos de Estadística
+
+
+Estadísticas
+	Total 
+	Base
+	Niveles
+	Raza 
+	Clases
+	Ítems y Otras fuentes
+	Fuerza
+	6
+	6
+	
+
+	
+
+	
+
+	
+
+	Constitución 
+	7
+	7
+	
+
+	
+
+	
+
+	
+
+	Agilidad 
+	12
+	10
+	
+
+	+2(2)
+	
+
+	
+
+	Destreza 
+	8
+	8
+	
+
+	
+
+	
+
+	
+
+	Inteligencia 
+	17
+	14
+	
+
+	+3(3)
+	
+
+	
+
+	Sabiduría 
+	14
+	11
+	
+
+	+3(3)
+	
+
+	
+
+	Carisma 
+	10
+	10
+	
+
+	
+
+	
+
+	
+
+	________________
+
+
+Acciones por turno
+	Puntos disponibles 
+	Puntos de acción (PA)
+	4 PA Base. 
+	Puntos de movimiento (PM)
+	5 PM Base.
+	________________
+
+
+Estadísticas derivadas: 
+
+
+⚔️ Ataque físico
+1(Fue)+.5(Des)/10
+	🪄Ataque mágico
+1(Int)+.5(Sab)/10
+	🛡️ Defensa física 
+1(Con)+.5(Fue)/10
+	⚜️ Defensa Mágica
+1(Sab)+.5(int)/10
+	
+
+	
+
+	
+
+	
+
+	🕺Esquiva
+1(Agi)+.5(Des)/10
+	Precisión física
+1(Des)+.25(Fue)/10
+	Precisión mágica
+1(Int)+.25(Sab)/10
+	✨Iniciativa 
+1(Agi) + .25 (Sab)
+	
+
+	
+
+	
+
+	
+
+	
+
+________________
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+________________
+
+
+Habilidades
+________________
+
+
+
+
+🪄 Habilidades Mágicas: 
+(Hechizos y habilidades relacionadas con el uso de magia)
+  
+
+  
+
+
+
+________________
+
+
+
+
+💪 Habilidad Física: 
+(Ataques, técnicas de combate cuerpo a cuerpo, etc.)
+
+
+
+
+________________
+
+
+
+
+♾️ Habilidad Pasiva: 
+(Bonificaciones que no requieren activación)
+  
+
+  
+
+
+
+________________
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+________________
+
+
+Rasgos y Títulos
+________________
+
+
+(Rasgos raciales, características únicas o títulos obtenidos a lo largo de la historia)
+
+
+________________
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+________________
+
+
+Inventario
+________________
+
+
+
+
+Equipamiento Activo:
+ (Armas, armaduras, objetos equipados)
+  
+
+
+
+Objetos:
+¿? (Pociones, herramientas, llaves, etc.)
+
+
+x15
+  
+
+
+
+x15
+
+
+  
+
+X15
+  
+
+
+
+Revivir: 
+(Indicar si hay objetos/habilidades que permiten resucitar)
+
+
+________________
+
+
+
+
+Inventario 
+
+
+🛡️Armaduras🛡️
+¿?
+
+
+🗡️Armas🗡️
+¿?
+
+
+👓Accesorios👓
+¿?
+
+
+💲Dinero💲
+¿?
+
+
+🌳Frutas especiales 🌳
+¿?
+
+
+🔘Otros🔘
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+
+
+🔮fragmento🔮
+¿?
+
+
+🦕 Monturas 🦕
+¿?
+
+
+🧩Especiales🧩
+¿?
+
+
+
+
+
+
+________________
+
+
+Bonificaciones/Penalizaciones Temporales
+________________
+
+
+
+
+(Indicar efectos temporales que alteran las estadísticas o habilidades)
+
+
+
+
+
+
+________________
+
+
+Estados Alterados
+
+
+
+
+
+
+
+
+________________
+
+
+Logros y Metas
+________________
+
+
+
+
+
+
+(Objetivos personales, logros obtenidos durante la aventura)
+
+
+
+
+
+
+________________
+
+
+Aliados o Criaturas Domésticas: 
+________________
+
+
+
+
+(Aliados o criaturas bajo control del jugador)
+
+
+
+
+________________
+
+
+Otros Comentarios:
+________________

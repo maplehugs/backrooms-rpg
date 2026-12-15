@@ -1,0 +1,49 @@
+{
+ "nombre": "Diente de Archivoro",
+ "identificador": "RS-EXT-0329",
+ "descripcion": "Un diente afilado y resistente perteneciente al Archivoro. Su estructura es ligera, dura y de gran capacidad de corte, lo que lo convierte en un material altamente valorado para la fabricación de flechas, dagas y otras armas ligeras.",
+ "tipo": "Material",
+ "subtipo": "Producción",
+ "clasificacion": "Componente de fabricación",
+ "slot": "",
+ "rareza": "Extraordinario",
+ "rango": "C",
+ "estado": "Estable",
+ "origen": "Archivoro",
+ "obtencion": "100% (al derrotarlo)",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Al fabricar un ítem, otorga el rasgo Perforante.",
+ "efectos_secundarios": "Bonificación: +5% de perforación al resultado final del ítem.",
+ "propiedades": "Usos comunes: Fabricación de flechas, dagas y armas ligeras. Valor: Material de alta demanda en el mercado. Material de producción / Componente de arma. Funcionamiento (fabricación): Diente de Archivoro + Materiales de fabricación = Ítem resultante (con rasgo Perforante), Perforación +5%.",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "Ilimitados",
+ "recuperacion": "No aplica",
+ "consumible": null,
+ "info": [
+  "Se obtiene siempre al derrotar a un Archivoro.",
+  "Es un material muy útil y cotizado en el mercado.",
+  "Su principal uso es la fabricación de flechas, dagas y armas ligeras.",
+  "El ítem creado adquiere el rasgo Perforante, con una bonificación del 5% de perforación."
+ ],
+ "_art": [
+  14,
+  42,
+  484,
+  398
+ ]
+}

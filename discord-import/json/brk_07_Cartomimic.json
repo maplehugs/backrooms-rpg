@@ -1,0 +1,53 @@
+{
+ "nombre": "Libro de Habilidad",
+ "identificador": "IU-EXT-0408",
+ "descripcion": "Un libro antiguo que contiene el conocimiento fragmentado de una habilidad. Al utilizarlo, transfiere una habilidad aleatoria directamente a la mente del usuario mediante un método poco convencional, pero altamente efectivo.",
+ "tipo": "Consumible",
+ "subtipo": "Adquisición",
+ "clasificacion": "Libro de habilidad",
+ "slot": "",
+ "rareza": "Extraordinario",
+ "rango": "C",
+ "estado": "Estable",
+ "origen": "Entidades poco comunes",
+ "obtencion": "Loot raro",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Enseña una habilidad aleatoria al usuario.",
+ "efectos_secundarios": "Tipo de habilidad: Aleatoria (acorde al sistema del GM). Restricciones: No se puede elegir la habilidad. Depende del resultado del sistema. Efectos adicionales: Ninguno.",
+ "propiedades": "Ítem de adquisición / Enseñanza de habilidad. Funcionamiento (uso): 1. Se toma el libro. 2. Se golpea en la cabeza (con firmeza). 3. El conocimiento de una habilidad se transfiere a la mente del usuario. 4. El libro desaparece.",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "1 (único uso)",
+ "recuperacion": "No aplica",
+ "consumible": {
+  "pv": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "info": [
+  "Otorga una habilidad aleatoria del listado disponible del sistema.",
+  "El tipo, elemento y efecto de la habilidad son determinados al momento del uso.",
+  "Suele ser un loot raro de entidades poco comunes.",
+  "Es un objeto muy buscado por exploradores y coleccionistas de habilidades."
+ ],
+ "_art": [
+  14,
+  42,
+  494,
+  394
+ ]
+}

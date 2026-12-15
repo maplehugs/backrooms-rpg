@@ -1,0 +1,51 @@
+{
+ "nombre": "Polvo de Micelunara",
+ "identificador": "RS-EXC-0557",
+ "descripcion": "Polvo fino y bioluminiscente, obtenido de las esporas de la entidad Micelunara. Es un material alquímico de alta pureza, con una estructura fúngica estable y propiedades de adaptación biológica, lo que lo convierte en un ingrediente clave para la producción de la poción de subida de rango de raza (de Rango 4 a 5).",
+ "tipo": "Material",
+ "subtipo": "Producción / Ingrediente alquímico",
+ "clasificacion": "Componente de mejora racial",
+ "slot": "",
+ "rareza": "Excepcional",
+ "rango": "C",
+ "estado": "Estable",
+ "origen": "Micelunara",
+ "obtencion": "Loot de entidad. Probabilidad: 100%. Cantidad: 100 g.",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "100 g",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Ingrediente esencial para la Poción de Subida de Rango de Raza (de Rango 4 a 5).",
+ "efectos_secundarios": "Propiedad: Estabiliza y potencia el proceso de evolución racial. Importancia: Es 1 de los 5 ingredientes clave requeridos en la fórmula.",
+ "propiedades": "Usos: Producción alquímica avanzada (mejora de raza). Afinidad: Hongo / Biológico / Adaptación.",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "1 (en fabricación)",
+ "recuperacion": "No aplica",
+ "consumible": null,
+ "info": [
+  "Presentación: 100 gramos (100 g).",
+  "Es uno de los 5 ingredientes clave para la subida de rango de raza.",
+  "Material de producción de uso exclusivamente alquímico.",
+  "No otorga mejoras directas al consumirse.",
+  "Su disponibilidad hace de este material un recurso muy valioso en la Alquimia Avanzada y el desarrollo racial.",
+  "Uso principal (producción): Poción de Subida de Rango de Raza (Rango 4 → Rango 5). Fórmula base (5 ingredientes clave): Polvo de Micelunara (100 g) + Ingrediente clave 2 + Ingrediente clave 3 + Ingrediente clave 4 + Ingrediente clave 5 (no revelados en la carta). Resultado: permite la evolución de una raza de Rango 4 a Rango 5."
+ ],
+ "_art": [
+  12,
+  48,
+  448,
+  390
+ ]
+}

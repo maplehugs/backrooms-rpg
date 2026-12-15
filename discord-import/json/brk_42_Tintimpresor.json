@@ -1,0 +1,62 @@
+{
+  "nombre": "Heptaclípso",
+  "apodo": "El Engrapador Bifronte",
+  "tipo": "Entidad",
+  "nivel": 1,
+  "raza": "Clíptica Anómala",
+  "descripcion": "Entidad mecánica amorfa compuesta por cientos de clips de oficina, cables y restos de papelería. Posee un cuerpo robusto de forma irregular, con extremidades tipo cangrejo/oso y manos formadas por engrapadoras. En su cabeza destacan dos cuernos metálicos asimétricos: uno con forma de \"6\" y otro de \"7\". Al atacar, emite el grito \"Six Seven\".",
+  "peligrosidad": 6.7,
+  "clasificacion": "Alta amenaza",
+  "clasificacion_desc": "Entidad extremadamente agresiva, con gran capacidad física y mágica.",
+  "amenaza": { "hostilidad": 3, "fisica": 6, "magica": 7, "mental": 0, "biologica": 0, "radiologica": 0, "anomala": 0, "ambiental": 0, "espacial": 0, "temporal": 0, "social": 0, "parasitaria": 0 },
+  "fisico": {
+    "tamano": "Mediano",
+    "altura": "≈ 50 – 100 cm",
+    "longitud": "≈ 70 – 140 cm",
+    "anchura": "≈ 60 – 120 cm",
+    "peso": "≈ 30 – 95 kg",
+    "apariencia": "Criatura de clips, cables y piezas de oficina, con cuerpo amorfo y robusto, manos de engrapadoras, múltiples conexiones metálicas y dos cuernos con forma de \"6\" y \"7\"."
+  },
+  "stats": { "FUE": 67, "CON": 67, "AGI": 67, "DES": 67, "INT": 67, "SAB": 67, "CAR": 67 },
+  "habilidades": [
+    { "nombre": "Engrapado \"Six Seven\"", "tipo": "fisico", "pa": 2, "mana": 0, "energia": 5, "dano_base": "1d8", "dificultad": 0, "golpes": 1, "desde": "vanguardia", "alcanza": "vanguardia", "lado": "enemigo", "objetivo": "uno", "elemento": "", "descripcion": "Sugerido a partir del comportamiento; revisar." },
+    { "nombre": "Descarga de cables", "tipo": "magico", "pa": 2, "mana": 6, "energia": 0, "dano_base": "1d8", "dificultad": 0, "golpes": 1, "desde": "cualquiera", "alcanza": "ambas", "lado": "enemigo", "objetivo": "uno", "elemento": "Electricidad", "descripcion": "Sugerido a partir del comportamiento; revisar." }
+  ],
+  "resistencias": ["6% de reducción al daño físico.", "7% de reducción al daño mágico."],
+  "debilidades": ["Daño perforante."],
+  "inmunidades": [],
+  "efectos_especiales": [],
+  "comportamiento": {
+    "temperamento": "Agresivo.",
+    "hacia_humanos": "Hostil, ataca en cuanto detecta movimiento.",
+    "hacia_criaturas": "Territorial.",
+    "inteligencia": "Media – alta.",
+    "en_combate": "Ataca con sus engrapadoras, embistes y descargas eléctricas de sus cables. Siempre grita \"Six Seven\" al atacar.",
+    "fuera_combate": ""
+  },
+  "domesticacion": { "domesticabilidad": 0, "montura": 0, "observaciones": "No es posible domesticarlo ni utilizarlo como montura. Su comportamiento es inestable y altamente agresivo." },
+  "habitat": {
+    "habitat": "Niveles con aparatos descompuestos.",
+    "distribucion": "Común.",
+    "frecuencia": "Frecuente.",
+    "organizacion": "Solitario.",
+    "actividad": "Constante."
+  },
+  "loot": [
+    { "objeto": "Chatarra", "rareza": "Común", "cantidad": "1 – 4", "probabilidad": 100 },
+    { "objeto": "Caja de 67 de munición de pistolagrapadora", "rareza": "Excepcional", "cantidad": 1, "probabilidad": 10 },
+    { "objeto": "Pistograpadora Six", "rareza": "Extraordinario", "cantidad": 1, "probabilidad": 6 },
+    { "objeto": "Pistograpadora Seven", "rareza": "Extraordinario", "cantidad": 1, "probabilidad": 7 },
+    { "objeto": "Collar Heptaclípso de la suerte", "rareza": "Superior", "cantidad": 1, "probabilidad": 1 }
+  ],
+  "notas_dm": [
+    "Promedio de nivel de la especie: 1 – 67.",
+    "Ganancia de estadísticas por nivel: +100 puntos (totales).",
+    "Entidad común en niveles con equipos de oficina descompuestos (impresoras, fotocopiadoras, archivadores, etc.).",
+    "Siempre grita \"Six Seven\" al iniciar un ataque.",
+    "Sus cuernos con forma de \"6\" y \"7\" son un rasgo distintivo de la especie.",
+    "Peligrosidad general de la especie: 6.7 / 10."
+  ],
+  "_art": [8, 33, 358, 297],
+  "_recursos_mult": 1.3
+}

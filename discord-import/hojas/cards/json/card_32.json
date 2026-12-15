@@ -1,0 +1,15 @@
+{ "kind": "habilidad", "_art": [0, 140, 770, 480],
+  "nombre": "Sueño Reparador del Búho", "tipo": "efecto", "rareza": "Técnica", "rango": "4",
+  "pa": 0, "pm": 0, "mana": 0, "energia": 0,
+  "dano_base": "", "dificultad": 0, "golpes": 1,
+  "desde": "cualquiera", "alcanza": "ambas", "lado": "yo", "objetivo": "uno",
+  "elemento": "Viento / Oscuridad",
+  "descripcion": "RAC-FUKURO-PAS-002 (梟の修復の眠り). Raza: Fukurō. Racial / Pasiva / Recuperación. Viento / Oscuridad / Regeneración. Los Fukurō poseen un metabolismo adaptado al descanso profundo. Al dormir, su cuerpo y energía espiritual entran en un estado de recuperación extraordinario, permitiéndoles restaurar sus reservas a una velocidad muy superior a la de otras razas. Descanso reparador: mientras el Fukurō duerme, recupera el triple de la cantidad habitual de Vida, Maná y Energía. Ejemplo: recuperación habitual durante el sueño +100 Vida, +80 Maná, +60 Energía → con Sueño Reparador del Búho +300 Vida, +240 Maná, +180 Energía.",
+  "efectos": [],
+  "pasiva": true,
+  "pasivas": [
+    { "nombre": "Sueño Reparador del Búho", "descripcion": "La recuperación natural de Vida, Maná y Energía durante el sueño se multiplica por 3.", "mods": {}, "mult": {}, "efectos": [] }
+  ],
+  "invoca": "", "cantidad": 1,
+  "notas": "Fuera de combate: la recuperación de Vida, Maná y Energía al dormir se multiplica por 3 (el motor no modela el sueño/descanso; aplicar a mano). Funciona exclusivamente durante el sueño; no proporciona recuperación adicional mientras el Fukurō permanece despierto. Multiplica la recuperación que normalmente obtendría al dormir; no establece una cantidad fija (los valores +100/+80/+60 son solo un ejemplo). Método de activación: pasiva automática. Objetivo: propio; área: no aplica. Duración: permanente. Sin costes; alcance, reutilización, límite y recuperación de usos: no aplica."
+}

@@ -1,0 +1,49 @@
+{
+ "nombre": "Chatarra",
+ "identificador": "MAT-COM-0107",
+ "descripcion": "Conjunto de piezas, fragmentos y objetos metálicos deteriorados, rotos o en desuso. Es un recurso común y abundante en muchos niveles, ampliamente utilizado en procesos de producción, fundición, reforzamiento y construcción.",
+ "tipo": "Material",
+ "subtipo": "Producción / Reciclaje",
+ "clasificacion": "Componente metálico / Recurso base",
+ "slot": "",
+ "rareza": "Común",
+ "rango": "C",
+ "estado": "Estable.",
+ "origen": "Diversos niveles.",
+ "obtencion": "Drop de entidades, exploración y hallazgos ambientales. Probabilidad: Alta.",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Material base para la fabricación de lingotes de metal.",
+ "efectos_secundarios": "Usos: Producción, reforzamiento de estructuras y fabricación de diversos objetos.",
+ "propiedades": "Características: Económico, versátil y de amplia disponibilidad. Afinidad: Producción / Metal / Construcción. Principales utilidades: Fabricación de lingotes de metal; Reforzamiento de estructuras; Diversas utilidades de producción. Ejemplos de uso: Fundición de lingotes; Refuerzo de muros y barreras; Fabricación de herramientas básicas; Construcción y mantenimiento de instalaciones; Componente en múltiples recetas de producción.",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "Usos ilimitados (como material).",
+ "recuperacion": "No se consume hasta su utilización en una receta.",
+ "consumible": null,
+ "info": [
+  "Ítem común (1) y de Rango C.",
+  "Se obtiene en gran cantidad en múltiples niveles.",
+  "Su principal utilidad es la producción de lingotes y el reforzamiento de estructuras.",
+  "Es un recurso básico en la mayoría de los sistemas de producción."
+ ],
+ "_art": [
+  15,
+  57,
+  441,
+  383
+ ]
+}

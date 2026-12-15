@@ -1,0 +1,53 @@
+{
+ "nombre": "Libro de Clases",
+ "identificador": "IU-SUP-0679",
+ "descripcion": "Un libro misterioso que contiene el conocimiento fundamental de una clase. Al utilizarlo, transfiere directamente a la mente del usuario una clase y todas sus habilidades correspondientes. Su contenido se mantiene en un estado enigmático hasta el momento de su activación.",
+ "tipo": "Consumible",
+ "subtipo": "Libro / Aprendizaje de Clase",
+ "clasificacion": "Ítem de aprendizaje",
+ "slot": "",
+ "rareza": "Superior",
+ "rango": "C",
+ "estado": "Estable",
+ "origen": "Monstruos poco comunes",
+ "obtencion": "Loot muy raro (probabilidad extremadamente baja)",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Enseña una clase y sus habilidades correspondientes.",
+ "efectos_secundarios": "Efecto alternativo: Si el usuario ya posee su clase al máximo, revela su clase actual y elimina el estado de \"misterioso\".",
+ "propiedades": "Transfiere conocimiento de forma directa e instantánea. Restricciones: Un único uso. Consumible. Consumible / Enseñanza de clase. Funcionamiento (aprendizaje de clase): Libro de Clases (estado misterioso) + Uso: golpear al usuario en la cabeza = Resultado: se aprende una clase y sus habilidades. Si el usuario ya tiene su clase al máximo: revela la clase que posee.",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "1 (único uso)",
+ "recuperacion": "No aplica",
+ "consumible": {
+  "pv": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "info": [
+  "Ítem extremadamente raro.",
+  "Otorga una clase completa junto con sus habilidades base.",
+  "El tipo de clase que otorga es determinado por el sistema del DM (o mediante una tabla de clases).",
+  "Es un consumible y desaparece tras su uso."
+ ],
+ "_art": [
+  14,
+  42,
+  490,
+  412
+ ]
+}

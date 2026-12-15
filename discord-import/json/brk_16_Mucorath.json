@@ -1,0 +1,51 @@
+{
+ "nombre": "Núcleo de Mucorath",
+ "identificador": "RS-SUP-0413",
+ "descripcion": "Una extraña gema de origen fúngico, con una estructura cristalina en forma de estrella, que contiene la esencia regenerativa del Mucorath. Es un material excepcionalmente raro, utilizado para impregnar armaduras y otorgar la habilidad de Regeneración Fúngica.",
+ "tipo": "Material",
+ "subtipo": "Producción / Impronta",
+ "clasificacion": "Catalizador de habilidad (Armadura)",
+ "slot": "",
+ "rareza": "Superior",
+ "rango": "C",
+ "estado": "Estable",
+ "origen": "Mucorath",
+ "obtencion": "Loot raro (baja probabilidad)",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Otorga la habilidad Regeneración Fúngica al objeto fabricado (armadura).",
+ "efectos_secundarios": "Efecto de la habilidad: En heridas profundas, genera un hongo que cierra la herida y detiene el sangrado. Características: Regeneración de emergencia, no estética. El hongo puede ser retirado por equipo especializado.",
+ "propiedades": "Catalizador biológico, con alta capacidad regenerativa. Material de producción / Catalizador de habilidad. Funcionamiento (fabricación y habilidad): Núcleo de Mucorath + Armadura (base) = Armadura con Regeneración Fúngica. Regeneración Fúngica (habilidad otorgada): Al recibir una herida profunda (daño grave), se genera un hongo regenerativo que cierra la herida y detiene el sangrado. Puede ser retirado posteriormente con equipo especializado.",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "1 (en fabricación)",
+ "recuperacion": "No aplica",
+ "consumible": null,
+ "info": [
+  "Ítem extremadamente raro.",
+  "Se utiliza para impregnar armaduras y otorgar la habilidad Regeneración Fúngica.",
+  "El hongo regenerativo detiene el sangrado y cierra heridas profundas.",
+  "Su apariencia es invasiva y poco agradable.",
+  "El hongo puede ser retirado con equipo médico o herramientas especializadas.",
+  "Se consume completamente durante el proceso de fabricación."
+ ],
+ "_art": [
+  14,
+  46,
+  446,
+  372
+ ]
+}

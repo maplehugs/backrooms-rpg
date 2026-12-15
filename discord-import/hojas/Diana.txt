@@ -1,0 +1,661 @@
+﻿________________
+
+
+Hoja de Personaje - Backrooms
+________________
+
+
+Información General
+  
+
+________________
+
+
+Nombre del Personaje: Shiro Lin.
+
+
+Altura: 1.53 cm
+Peso: 45 Kg
+________________
+
+
+Nivel: 0
+Experiencia: 15/100
+________________
+
+
+Raíz espiritual: Arcoiris (Joyeria, Armamento, Invocación, Tierra, agua, Oscuridad)
+Facción: 
+________________
+
+
+Raza(Max. 1): 
+* Raza 33: Buki 
+
+
+________________
+
+
+Clases (Max. 3):
+* * * 
+
+
+
+________________
+
+
+Estadísticas
+
+
+♥️Vida (Hp): 45/68
+
+
+♥️Vida 
+(Hp) Total:
+	Base 
+	Estadísticas
+3(Con) + 2(fue)
+	Pasivas 
+	Items
+	Bendición
+Pactos
+	68
+	20
+	30+18
+	
+
+	
+
+	
+
+	
+
+💙Maná (Mp): 81/81
+
+
+💙Maná 
+(Mp) Total:
+	Base
+	Estadísticas
+3(Int) + 2(Sab)
+	Pasivas
+	Items
+	Bendición 
+Pactos 
+	81
+	10
+	45+26
+	
+
+	
+
+	
+
+	
+
+💛Energía (Ep): 54/54
+
+
+💛Energía
+(Ep) Total:
+	Base
+	Estadísticas 
+3(Agi) + 2(Con)
+	Pasivas
+	Items 
+	Bendición 
+Pactos
+	54
+	10
+	24+20
+	
+
+	
+
+	
+
+	
+
+________________
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Puntos de Estadística
+
+
+Estadísticas
+	Total 
+	Base
+	Niveles
+	Raza 
+	Clases
+	Ítems y Otras fuentes
+	Fuerza
+	9
+	7
+	
+
+	+2(2)
+	
+
+	
+
+	Constitución 
+	10
+	10
+	
+
+	
+
+	
+
+	
+
+	Agilidad 
+	8
+	6
+	
+
+	+2(2)
+	
+
+	
+
+	Destreza 
+	11
+	8
+	
+
+	+3(3)
+	
+
+	
+
+	Inteligencia 
+	15
+	14
+	
+
+	+1(1)
+	
+
+	
+
+	Sabiduría 
+	13
+	13
+	
+
+	
+
+	
+
+	
+
+	Carisma 
+	12
+	12
+	
+
+	
+
+	
+
+	
+
+	________________
+
+
+Acciones por turno
+	Puntos disponibles 
+	Puntos de acción (PA)
+	4 PA Base. 
+	Puntos de movimiento (PM)
+	5 PM Base.
+	________________
+
+
+Estadísticas derivadas: 
+
+
+⚔️ Ataque físico
+1(Fue)+.5(Des)/10
+	🪄Ataque mágico
+1(Int)+.5(Sab)/10
+	🛡️ Defensa física 
+1(Con)+.5(Fue)/10
+	⚜️ Defensa Mágica
+1(Sab)+.5(int)/10
+	
+
+	
+
+	
+
+	
+
+	🕺Esquiva
+1(Agi)+.5(Des)/10
+	Precisión física
+1(Des)+.25(Fue)/10
+	Precisión mágica
+1(Int)+.25(Sab)/10
+	✨Iniciativa 
+1(Agi) + .25 (Sab)
+	
+
+	
+
+	
+
+	
+
+	
+
+________________
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+________________
+
+
+Habilidades
+________________
+
+
+
+
+🪄 Habilidades Mágicas: 
+(Hechizos y habilidades relacionadas con el uso de magia)
+  
+
+  
+
+
+
+________________
+
+
+
+
+💪 Habilidad Física: 
+
+
+
+
+(Ataques, técnicas de combate cuerpo a cuerpo, etc.)
+
+
+
+
+________________
+
+
+
+
+♾️ Habilidad Pasiva: 
+(Bonificaciones que no requieren activación)
+  
+
+  
+
+
+
+________________
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+________________
+
+
+Rasgos y Títulos
+________________
+
+
+(Rasgos raciales, características únicas o títulos obtenidos a lo largo de la historia)
+
+
+________________
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+________________
+
+
+Inventario
+________________
+
+
+
+
+Equipamiento Activo:
+ (Armas, armaduras, objetos equipados)
+  
+
+
+
+Objetos:
+¿? (Pociones, herramientas, llaves, etc.)
+
+
+x15
+  
+
+x15
+  
+
+x15
+  
+
+
+
+Revivir: 
+(Indicar si hay objetos/habilidades que permiten resucitar)
+
+
+________________
+
+
+
+
+Inventario 
+
+
+🛡️Armaduras🛡️
+¿?
+
+
+🗡️Armas🗡️
+¿?
+
+
+👓Accesorios👓
+¿?
+
+
+💲Dinero💲
+¿?
+
+
+🌳Frutas especiales 🌳
+¿?
+
+
+🔘Otros🔘
+  
+  
+  
+  
+
+¿?
+
+
+🔮fragmento🔮
+x2
+  
+
+
+
+🦕 Monturas 🦕
+¿?
+
+
+🧩Especiales🧩
+¿?
+
+
+
+
+
+
+________________
+
+
+Bonificaciones/Penalizaciones Temporales
+________________
+
+
+
+
+(Indicar efectos temporales que alteran las estadísticas o habilidades)
+
+
+
+
+
+
+________________
+
+
+Estados Alterados
+
+
+
+
+
+
+
+
+________________
+
+
+Logros y Metas
+________________
+
+
+
+
+
+
+(Objetivos personales, logros obtenidos durante la aventura)
+
+
+
+
+
+
+________________
+
+
+Aliados o Criaturas Domésticas: 
+________________
+
+
+
+
+(Aliados o criaturas bajo control del jugador)
+
+
+
+
+________________
+
+
+Otros Comentarios:
+________________

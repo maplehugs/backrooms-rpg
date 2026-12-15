@@ -1,0 +1,60 @@
+{
+  "nombre": "Cartomimic",
+  "apodo": "Mimic de Oficina",
+  "tipo": "Entidad",
+  "nivel": 1,
+  "raza": "Mimético (Objeto)",
+  "descripcion": "Entidad mimética que adopta la forma de una caja de cartón de oficina común. Permanece inmóvil y pasa desapercibida hasta que una presa se aproxima, momento en el que se abre violentamente para devorarla con su lengua y fauces internas.",
+  "peligrosidad": 3,
+  "clasificacion": "Peligroso",
+  "clasificacion_desc": "Puede herir o incapacitar a una persona desprevenida.",
+  "amenaza": { "hostilidad": 3, "fisica": 2, "magica": 2, "mental": 0, "biologica": 0, "radiologica": 0, "anomala": 0, "ambiental": 0, "espacial": 0, "temporal": 0, "social": 0, "parasitaria": 0 },
+  "fisico": {
+    "tamano": "Pequeño",
+    "altura": "≈ 25 – 30 cm",
+    "longitud": "≈ 35 – 40 cm",
+    "anchura": "≈ 25 – 30 cm",
+    "peso": "≈ 1.5 – 3 kg",
+    "apariencia": "Caja de cartón de oficina estándar, con tapa y etiquetas de archivo. Al revelarse, muestra una gran boca con múltiples dientes y una lengua resistente y musculosa."
+  },
+  "stats": { "FUE": 16, "CON": 14, "AGI": 9, "DES": 16, "INT": 7, "SAB": 10, "CAR": 6 },
+  "habilidades": [
+    { "nombre": "Mordida", "tipo": "fisico", "pa": 2, "mana": 0, "energia": 4, "dano_base": "1d8", "dificultad": 0, "golpes": 1, "desde": "vanguardia", "alcanza": "vanguardia", "lado": "enemigo", "objetivo": "uno", "elemento": "", "descripcion": "Sugerido a partir del comportamiento; revisar." },
+    { "nombre": "Latigazo de lengua", "tipo": "fisico", "pa": 1, "mana": 0, "energia": 3, "dano_base": "1d6", "dificultad": 0, "golpes": 1, "desde": "vanguardia", "alcanza": "vanguardia", "lado": "enemigo", "objetivo": "uno", "elemento": "", "descripcion": "Sugerido a partir del comportamiento; revisar." }
+  ],
+  "resistencias": ["Resistencia a la magia: 10%.", "Resistencia a los ataques físicos: 10%."],
+  "debilidades": [],
+  "inmunidades": [],
+  "efectos_especiales": [],
+  "comportamiento": {
+    "temperamento": "Agresivo.",
+    "hacia_humanos": "Hostil. Ataca al detectar cercanía.",
+    "hacia_criaturas": "Hostil o territorial.",
+    "inteligencia": "Media. Utiliza el sigilo y la imitación para emboscar.",
+    "en_combate": "Ataca con su lengua y mordida, intenta inmovilizar y devorar a su presa.",
+    "fuera_combate": "Permanece inmóvil, imitando una caja común para pasar desapercibido."
+  },
+  "domesticacion": { "domesticabilidad": 1, "montura": 0, "observaciones": "Extremadamente difícil de domesticar debido a su naturaleza mimética y agresiva." },
+  "habitat": {
+    "habitat": "Niveles con temática de oficina (oficinas, cubículos, áreas de archivo, almacenes y suministros).",
+    "distribucion": "Común en niveles de oficina.",
+    "frecuencia": "Frecuente.",
+    "organizacion": "Solitaria.",
+    "actividad": "Constante (emboscadora)."
+  },
+  "loot": [
+    { "objeto": "Lengua de Cartomimic", "rareza": "Excepcional", "cantidad": 1, "probabilidad": 100 },
+    { "objeto": "Monedas de plata", "rareza": "Común", "cantidad": "1 – 20", "probabilidad": 15 },
+    { "objeto": "Ojo de Cartomimic", "rareza": "Excepcional", "cantidad": 1, "probabilidad": 10 },
+    { "objeto": "Joya de Cartomimic", "rareza": "Extraordinario", "cantidad": 1, "probabilidad": 1 },
+    { "objeto": "Libro de habilidades", "rareza": "Extraordinario", "cantidad": 1, "probabilidad": 1 }
+  ],
+  "notas_dm": [
+    "Promedio de nivel de la especie: 1 (inicial).",
+    "Ganancia de estadísticas por nivel: +4 a +16 puntos de estadística (promedio).",
+    "Suele confundirse fácilmente con una caja común de oficina.",
+    "Su principal amenaza radica en el sigilo y el factor sorpresa.",
+    "Puede existir variaciones de tamaño o forma según el nivel del entorno."
+  ],
+  "_art": [6, 43, 353, 285]
+}

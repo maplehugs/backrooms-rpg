@@ -1,0 +1,49 @@
+{
+ "nombre": "Lengua de Archivoro",
+ "identificador": "RS-SUP-0563",
+ "descripcion": "La lengua de un Archivoro, una estructura muscular altamente resistente y rica en compuestos biológicos inusuales. Es un material extremadamente valioso en el campo de la alquimia, especialmente en fórmulas de evolución racial de alto rango.",
+ "tipo": "Material",
+ "subtipo": "Alquímico / Producción",
+ "clasificacion": "Componente de evolución racial",
+ "slot": "",
+ "rareza": "Superior",
+ "rango": "C",
+ "estado": "Estable",
+ "origen": "Archivoro",
+ "obtencion": "Loot raro (poca probabilidad)",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Ingrediente clave en la elaboración de pociones de evolución racial (de rango 5 a 6).",
+ "efectos_secundarios": "Valor: Material de altísima demanda en alquimia.",
+ "propiedades": "Componente biológico de alta pureza y estabilidad alquímica. Material de producción / Componente alquímico. Uso en alquimia (evolución racial): Lengua de Archivoro + Fórmula de Evolución (5 → 6) = Evolución Racial (Rango 5 → 6).",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "1 (en fabricación)",
+ "recuperacion": "No aplica",
+ "consumible": null,
+ "info": [
+  "Ítem con baja probabilidad de obtención.",
+  "Material esencial en la alquimia de evolución racial del rango 5 al 6.",
+  "Suele ser difícil de conseguir, pero tiene un valor muy alto en el mercado alquímico.",
+  "Se consume en el proceso de fabricación de la poción o fórmula correspondiente."
+ ],
+ "_art": [
+  14,
+  42,
+  494,
+  396
+ ]
+}

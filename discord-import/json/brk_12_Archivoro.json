@@ -1,0 +1,49 @@
+{
+ "nombre": "Joya de Archivoro",
+ "identificador": "RS-SUP-0565",
+ "descripcion": "Una enigmática joya de origen Archivoro, sumamente rara y codiciada por su inusual capacidad de manipular el espacio. Al ser trabajada en un anillo, crea un espacio de almacenamiento dimensional estable, con una capacidad extraordinaria para guardar objetos.",
+ "tipo": "Material",
+ "subtipo": "Producción (Joyería)",
+ "clasificacion": "Componente de anillo",
+ "slot": "",
+ "rareza": "Superior",
+ "rango": "C",
+ "estado": "Estable",
+ "origen": "Archivoro",
+ "obtencion": "Loot poco común (muy baja probabilidad)",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Al ser usada en la fabricación de un anillo, otorga un espacio de almacenamiento dimensional.",
+ "efectos_secundarios": "Capacidad: 500 espacios. Límite por espacio: Hasta 500 ítems iguales (stack).",
+ "propiedades": "Alto valor comercial y gran demanda en el mercado. Material de producción / Componente de joyería. Funcionamiento (fabricación): Joya de Archivoro + Anillo (base) = Anillo de Almacenamiento Dimensional (Espacio Dimensional: 500 espacios; stacks de hasta 500 ítems).",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "1 (en fabricación)",
+ "recuperacion": "No aplica",
+ "consumible": null,
+ "info": [
+  "Ítem poco común, con una probabilidad de obtención muy baja.",
+  "Se utiliza en la fabricación de anillos de almacenamiento dimensional.",
+  "Otorga 500 espacios de inventario, con un límite de hasta 500 ítems iguales por espacio.",
+  "Es extremadamente cotizada por comerciantes, coleccionistas y exploradores."
+ ],
+ "_art": [
+  14,
+  42,
+  494,
+  394
+ ]
+}

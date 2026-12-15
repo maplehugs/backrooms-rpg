@@ -1,0 +1,51 @@
+{
+ "nombre": "Núcleo de Mantisporax",
+ "identificador": "RS-EXC-0322",
+ "descripcion": "Un pequeño núcleo orgánico de tono morado intenso, extraído del Mantisporax. Contiene una alta concentración de energía bioactiva, capaz de potenciar el flujo energético de un objeto durante su fabricación. Se utiliza para infundir un Bono de Energía Extra en armaduras, accesorios, herramientas y otros equipamientos.",
+ "tipo": "Material",
+ "subtipo": "Producción / Catalizador de infusión",
+ "clasificacion": "Componente de mejora",
+ "slot": "",
+ "rareza": "Excepcional",
+ "rango": "C",
+ "estado": "Estable",
+ "origen": "Mantisporax",
+ "obtencion": "Loot de entidad (baja probabilidad)",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Permite infundir un Bono de Energía Extra al objeto fabricado.",
+ "efectos_secundarios": "Bonificación: Aumento de la Energía máxima (PE) del objeto final.",
+ "propiedades": "Propiedad: Catalizador energético de origen fúngico. Usos: Fabricación y mejora de armaduras, accesorios y equipamiento general.",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "1 (en fabricación)",
+ "recuperacion": "No aplica",
+ "consumible": null,
+ "info": [
+  "Ítem de rareza Excepcional (3).",
+  "Se obtiene en baja probabilidad al derrotar un Mantisporax.",
+  "Se consume durante la fabricación o infusión del objeto.",
+  "Otorga un Bono de Energía Extra (aumento de la Energía máxima).",
+  "Puede aplicarse en armaduras, accesorios, herramientas y otros equipamientos, según las reglas de fabricación del sistema.",
+  "Producción: Núcleo de Mantisporax + Objeto en fabricación → Objeto con Bono de Energía Extra. Bono de Energía Extra: otorga un aumento adicional a la Energía máxima (PE) del objeto fabricado; la cantidad exacta del bono depende del sistema de fabricación del DM."
+ ],
+ "_art": [
+  12,
+  48,
+  450,
+  395
+ ]
+}

@@ -1,0 +1,15 @@
+{ "kind": "habilidad", "_art": [0, 140, 615, 340],
+  "nombre": "Duelo Justo", "tipo": "efecto", "rareza": "Técnicas", "rango": "4",
+  "pa": 0, "pm": 0, "mana": 0, "energia": 0,
+  "dano_base": "", "dificultad": 0, "golpes": 1,
+  "desde": "cualquiera", "alcanza": "ambas", "lado": "enemigo", "objetivo": "uno",
+  "elemento": "Bestia",
+  "descripcion": "RAC-TORA-PAS-002 (一騎打ち). Racial / Pasiva / Potenciación. Ofensiva / Potenciación. Los Tora poseen un instinto depredador que les permite concentrar toda su capacidad de combate en un único adversario. Cuando se enfrentan directamente a un enemigo, su rendimiento aumenta considerablemente, permitiéndoles desarrollar todo su potencial durante un duelo individual. Esta habilidad recompensa el enfrentamiento directo contra un único oponente, potenciando enormemente la eficacia de sus habilidades mientras mantienen su atención en él. 1) Enfoque individual: el Tora selecciona a un enemigo como objetivo principal de su enfrentamiento; mientras combate exclusivamente contra ese enemigo, la eficacia de todas sus habilidades se triplica (+200% de eficacia). 2) Ruptura del duelo: si el Tora golpea a un enemigo diferente al objetivo seleccionado, pierde inmediatamente la potenciación; una vez perdido el bono, solo se recupera al eliminar a los enemigos extra atacados.",
+  "efectos": [],
+  "pasiva": true,
+  "pasivas": [
+    { "nombre": "Duelo Justo", "descripcion": "+200% de eficacia (triplica) en todas las habilidades mientras el Tora combata exclusivamente contra el enemigo elegido como objetivo de duelo. Golpear a otro enemigo rompe el bono hasta eliminar a los enemigos extra atacados.", "mods": {}, "mult": {}, "efectos": [] }
+  ],
+  "invoca": "", "cantidad": 1,
+  "notas": "Condicional, el motor no lo aplica solo: mientras dure el duelo, la eficacia de todas las habilidades del Tora se triplica (+200%). El Tora solo puede mantener un objetivo de duelo. Atacar a otro enemigo rompe la potenciación y bloquea su recuperación hasta que ambos sean eliminados. Método de activación: pasiva / enfoque automático. Objetivo: un único enemigo. Área: no aplica. Alcance: no aplica. Duración: mientras se mantenga el enfrentamiento individual. Tiempo de reutilización: hasta la eliminación de ambos combatientes si se rompe el duelo. Límite de usos: un objetivo por duelo. Recuperación de usos: tras la eliminación de ambos combatientes. Sin costes."
+}

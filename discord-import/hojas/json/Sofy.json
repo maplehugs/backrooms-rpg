@@ -1,0 +1,32 @@
+{
+ "player": "Sofy",
+ "name": "Sakury",
+ "nivel": 0,
+ "xp": 0,
+ "xpMax": 100,
+ "raza": "",
+ "clases": "",
+ "raiz": "Dual (Madera, Oscuridad)",
+ "faccion": "",
+ "stats": {
+  "FUE": 9,
+  "CON": 11,
+  "AGI": 9,
+  "DES": 5,
+  "INT": 11,
+  "SAB": 10,
+  "CAR": 10
+ },
+ "bonos": [],
+ "cur": {
+  "pv": 20,
+  "pma": 10,
+  "pe": 10
+ },
+ "dinero": 0,
+ "desc": "Altura: 1.70 cm · Peso: 70 kg",
+ "rasgos": "",
+ "estados": "",
+ "aliados": "",
+ "notas": "Raza (tirada): 32 (sin nombre de raza)"
+}

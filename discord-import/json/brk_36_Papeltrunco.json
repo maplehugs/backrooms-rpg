@@ -1,0 +1,54 @@
+{
+ "nombre": "Hoja Blanca de Papeltrunco",
+ "identificador": "MAT-COM-0304",
+ "descripcion": "Una hoja de papel obtenida del Papeltrunco. A simple vista parece una hoja común, pero posee una estructura fibrosa especial que permite estabilizar inscripciones de bajo nivel. Es el material más utilizado por aprendices de Inscripción, ya que puede contener hechizos o habilidades de rareza Común.",
+ "tipo": "Material",
+ "subtipo": "Producción / Soporte de Inscripción",
+ "clasificacion": "Componente de Inscripción",
+ "slot": "",
+ "rareza": "Común",
+ "rango": "C",
+ "estado": "Estable.",
+ "origen": "Entidad de origen: Papeltrunco.",
+ "obtencion": "Loot de entidad. Probabilidad: 100%.",
+ "dano_base": "",
+ "tipo_dano": "",
+ "critico": "",
+ "peso": "",
+ "coste": {
+  "pa": 0,
+  "pm": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "desde": "vanguardia",
+ "alcanza": "vanguardia",
+ "lado": "enemigo",
+ "objetivo": "uno",
+ "efecto_base": "Permite inscribir hechizos o habilidades de rareza Común.",
+ "efectos_secundarios": "Efecto especial: El hechizo o habilidad inscrita puede usarse sin coste de Maná en caso de emergencia (a criterio del DM o según reglas de la mesa).",
+ "propiedades": "Uso principal: Inscripciones de aprendizaje, práctica y uso táctico. Afinidad: Inscripción / Soporte mágico. Funcionamiento: Hoja Blanca de Papeltrunco + Inscripción (Hechizo/Habilidad Común) = Hoja Inscrita (Funcional). Solo admite inscripciones de rareza Común (1). Puede contener un único hechizo o habilidad por hoja. El efecto se mantiene estable hasta su uso o destrucción. Es una herramienta de aprendizaje y respaldo para exploradores.",
+ "bonificaciones": [],
+ "habilidades": [],
+ "elemento": "",
+ "usos": "Usos ilimitados (como material). Un solo uso (una vez inscrita).",
+ "recuperacion": "",
+ "consumible": {
+  "pv": 0,
+  "mana": 0,
+  "energia": 0
+ },
+ "info": [
+  "Material de producción de rareza Común (1) y de Rango C.",
+  "Su función principal es servir como soporte de inscripciones.",
+  "Permite inscribir hechizos o habilidades de rareza Común.",
+  "El efecto puede usarse sin coste de Maná en emergencias.",
+  "Una vez utilizada (tras activar el hechizo), la hoja se consume."
+ ],
+ "_art": [
+  15,
+  58,
+  440,
+  365
+ ]
+}

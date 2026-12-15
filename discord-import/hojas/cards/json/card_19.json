@@ -1,0 +1,13 @@
+{ "kind": "habilidad", "_art": [0, 135, 600, 325],
+  "nombre": "Aullido del Trueno Carmesí", "tipo": "magico", "rareza": "Técnicas", "rango": "4",
+  "pa": 2, "pm": 0, "mana": 20, "energia": 20,
+  "dano_base": "7", "dificultad": 0, "golpes": 5,
+  "desde": "vanguardia", "alcanza": "vanguardia", "lado": "enemigo", "objetivo": "fila",
+  "elemento": "Bestia / Electricidad",
+  "descripcion": "RAC-TORA-ACT-001. Racial / Activa / Potenciación. Ofensiva / Potenciación física / Daño mágico eléctrico. Los Tora liberan un poderoso aullido cargado de electricidad que resuena en todas las direcciones. La descarga provoca una explosión eléctrica alrededor del usuario y manifiesta un espíritu de tigre eléctrico de tonalidades rojas y verdes. El espíritu se fusiona temporalmente con el Tora, reforzando sus ataques cuerpo a cuerpo y permitiéndole canalizar electricidad a través de sus golpes, convirtiendo cada impacto en una descarga adicional. 1) Aullido eléctrico: descarga mágica de electricidad en un radio de 2 bloques; 5 pulsaciones eléctricas consecutivas de 7 de daño mágico eléctrico cada una a los enemigos dentro del área (35 de daño total). 2) Potenciación física: durante 2 turnos, todos los ataques cuerpo a cuerpo del Tora adquieren el atributo eléctrico y reciben un aumento del 50% de daño final al impactar, mediante una descarga eléctrica adicional.",
+  "efectos": [
+    { "cuando": "al_usar", "a": "yo", "hacer": [ { "estado": { "nombre": "Espíritu del Trueno Carmesí", "turnos": 2 } } ] }
+  ],
+  "pasiva": false, "pasivas": [], "invoca": "", "cantidad": 1,
+  "notas": "Método de activación: habilidad activa / aullido e invocación espiritual. Alcance: radio de 2 bloques alrededor del usuario; objetivo: enemigos cercanos y el propio Tora. Mientras dure el estado 'Espíritu del Trueno Carmesí' (2 turnos) todos los ataques cuerpo a cuerpo del Tora son de atributo eléctrico y hacen +50% de daño final (el motor no puede aplicar el +50% ni el cambio de elemento automáticamente). Tiempo de reutilización: 5 turnos. Límite de usos: no especificado. Recuperación de usos: no aplica. Coste adicional: no aplica. Efectos secundarios: no aplica."
+}

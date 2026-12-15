@@ -1,0 +1,9 @@
+{ "kind": "habilidad", "_art": [0, 100, 630, 390],
+  "nombre": "Ingeniería Reforzada", "tipo": "efecto", "rareza": "Técnicas", "rango": "4",
+  "pa": 0, "pm": 0, "mana": 0, "energia": 0, "dano_base": "", "dificultad": 0, "golpes": 1,
+  "desde": "cualquiera", "alcanza": "ambas", "lado": "yo", "objetivo": "uno", "elemento": "Constructo",
+  "descripcion": "Identificador RAC-RAKUN-PAS-001. Racial / Pasiva; clasificación Defensiva / Constructo. Los Rakun poseen un conocimiento instintivo sobre la construcción y la ingeniería estructural. Toda construcción o estructura construida directamente por un Rakun obtiene el triple de Vida y resistencia respecto a sus valores originales (ej.: Vida 1000 → 3000, Resistencia 100 → 300).",
+  "efectos": [], "pasiva": true,
+  "pasivas": [ { "nombre": "Refuerzo estructural", "descripcion": "Las construcciones y estructuras fabricadas directamente por el Rakun tienen Vida ×3 y Resistencias ×3 (sobre sus valores originales, antes de esta habilidad). No afecta al propio Rakun.", "mods": {}, "mult": {}, "efectos": [] } ],
+  "invoca": "", "cantidad": 1,
+  "notas": "El multiplicador ×3 aplica a las estructuras del Rakun, no a sus propias estadísticas, por eso no va en mods/mult. Aplica a todas sus construcciones independientemente de tamaño, materiales o finalidad. Las estructuras mantienen sus características, dimensiones, materiales y funcionalidades; no aumenta daño, tamaño ni otras propiedades. Duración permanente sobre las construcciones realizadas." }

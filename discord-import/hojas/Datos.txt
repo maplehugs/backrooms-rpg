@@ -1,0 +1,663 @@
+﻿________________
+
+
+Hoja de Personaje - Backrooms
+________________
+
+
+Información General
+  
+
+________________
+
+
+Nombre del Personaje: Blue the Star
+
+
+Altura: 166 cm
+Peso: 106.k
+________________
+
+
+Nivel: 0
+Experiencia: 0/100
+________________
+
+
+Raíz espiritual: Primordial (Agua)
+Facción: 
+________________
+
+
+Raza(Max. 1): 
+* Raza 25: Rakun
+
+
+________________
+
+
+Clases (Max. 3):
+* * * 
+
+
+
+________________
+
+
+Estadísticas
+
+
+♥️Vida (Hp): 88/88
+
+
+♥️Vida 
+(Hp) Total:
+	Base 
+	Estadísticas
+3(Con) + 2(fue)
+	Pasivas 
+	Items
+	Bendición
+Pactos
+	88
+	20
+	42+26
+	
+
+	
+
+	
+
+	
+
+💙Maná (Mp): 70/70
+
+
+💙Maná 
+(Mp) Total:
+	Base
+	Estadísticas
+3(Int) + 2(Sab)
+	Pasivas
+	Items
+	Bendición 
+Pactos 
+	70
+	10
+	42+18
+	
+
+	
+
+	
+
+	
+
+💛Energía (Ep): 68/68
+
+
+💛Energía
+(Ep) Total:
+	Base
+	Estadísticas 
+3(Agi) + 2(Con)
+	Pasivas
+	Items 
+	Bendición 
+Pactos
+	68
+	10
+	30+28
+	
+
+	
+
+	
+
+	
+
+________________
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Puntos de Estadística
+
+
+Estadísticas
+	Total 
+	Base
+	Niveles
+	Raza 
+	Clases
+	Ítems y Otras fuentes
+	Fuerza
+	13
+	13
+	
+
+	
+
+	
+
+	
+
+	Constitución 
+	14
+	12
+	
+
+	+2(2)
+	
+
+	
+
+	Agilidad 
+	10
+	10
+	
+
+	
+
+	
+
+	
+
+	Destreza 
+	11
+	8
+	
+
+	+3(3)
+	
+
+	
+
+	Inteligencia 
+	14
+	11
+	
+
+	+3(3)
+	
+
+	
+
+	Sabiduría 
+	9
+	9
+	
+
+	
+
+	
+
+	
+
+	Carisma 
+	5
+	5
+	
+
+	
+
+	
+
+	
+
+	________________
+
+
+Acciones por turno
+	Puntos disponibles 
+	Puntos de acción (PA)
+	4 PA Base. 
+	Puntos de movimiento (PM)
+	5 PM Base.
+	________________
+
+
+Estadísticas derivadas: 
+
+
+⚔️ Ataque físico
+1(Fue)+.5(Des)/10
+	🪄Ataque mágico
+1(Int)+.5(Sab)/10
+	🛡️ Defensa física 
+1(Con)+.5(Fue)/10
+	⚜️ Defensa Mágica
+1(Sab)+.5(int)/10
+	
+
+	
+
+	
+
+	
+
+	🕺Esquiva
+1(Agi)+.5(Des)/10
+	Precisión física
+1(Des)+.25(Fue)/10
+	Precisión mágica
+1(Int)+.25(Sab)/10
+	✨Iniciativa 
+1(Agi) + .25 (Sab)
+	
+
+	
+
+	
+
+	
+
+	
+
+________________
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+________________
+
+
+Habilidades
+________________
+
+
+
+
+🪄 Habilidades Mágicas: 
+(Hechizos y habilidades relacionadas con el uso de magia)
+
+
+  
+
+
+
+________________
+
+
+
+
+💪 Habilidad Física: 
+(Ataques, técnicas de combate cuerpo a cuerpo, etc.)
+
+
+  
+
+
+
+________________
+
+
+
+
+♾️ Habilidad Pasiva: 
+(Bonificaciones que no requieren activación)
+
+
+  
+
+  
+
+________________
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+________________
+
+
+Rasgos y Títulos
+________________
+
+
+(Rasgos raciales, características únicas o títulos obtenidos a lo largo de la historia)
+
+
+________________
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+________________
+
+
+Inventario
+________________
+
+
+
+
+Equipamiento Activo:
+(Armas, armaduras, objetos equipados)
+  
+
+Objetos:
+¿? (Pociones, herramientas, llaves, etc.)
+
+
+X15
+  
+
+X15
+  
+
+X15
+  
+
+Revivir: 
+(Indicar si hay objetos/habilidades que permiten resucitar)
+
+
+________________
+
+
+
+
+Inventario 
+
+
+🛡️Armaduras🛡️
+¿?
+
+
+🗡️Armas🗡️
+¿?
+
+
+👓Accesorios👓
+¿?
+
+
+💲Dinero💲
+¿?
+
+
+🌳Frutas especiales 🌳
+¿?
+
+
+🔘Otros🔘
+  
+
+  
+
+  
+
+  
+
+¿?
+
+
+🔮fragmento🔮
+¿?
+
+
+🦕 Monturas 🦕
+¿?
+
+
+🧩Especiales🧩
+¿?
+
+
+
+
+
+
+________________
+
+
+Bonificaciones/Penalizaciones Temporales
+________________
+
+
+
+
+(Indicar efectos temporales que alteran las estadísticas o habilidades)
+
+
+
+
+
+
+________________
+
+
+Estados Alterados
+
+
+
+
+
+
+
+
+________________
+
+
+Logros y Metas
+________________
+
+
+
+
+
+
+(Objetivos personales, logros obtenidos durante la aventura)
+
+
+
+
+
+
+________________
+
+
+Aliados o Criaturas Domésticas: 
+________________
+
+
+
+
+(Aliados o criaturas bajo control del jugador)
+
+
+
+
+________________
+
+
+Otros Comentarios:
+________________

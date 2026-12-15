@@ -1,0 +1,7 @@
+{ "kind": "habilidad", "_art": [0, 100, 640, 410],
+  "nombre": "Prensa Hidráulica", "tipo": "fisico", "rareza": "Técnicas", "rango": "4",
+  "pa": 3, "pm": 0, "mana": 30, "energia": 0, "dano_base": "20", "dificultad": 0, "golpes": 1,
+  "desde": "cualquiera", "alcanza": "ambas", "lado": "enemigo", "objetivo": "fila", "elemento": "Tierra",
+  "descripcion": "Identificador RAC-RAKUN-ACT-001. Racial / Activa / Constructo; clasificación Ofensiva / Tierra. El Rakun concentra su energía mágica y genera dos enormes placas de tierra compactada (1 × 3 bloques cada una) que aparecen enfrentadas a ambos lados de una zona de 3 bloques de ancho. Las placas se desplazan rápidamente una contra otra, aplastando todo lo que quede atrapado entre ellas. Los enemigos alcanzados reciben 20 puntos de daño físico de naturaleza Tierra.",
+  "efectos": [], "pasiva": false, "pasivas": [], "invoca": "", "cantidad": 1,
+  "notas": "Si un enemigo queda atrapado exactamente en medio de las dos placas durante el cierre, recibe 10 puntos adicionales de daño por aplastamiento (total 20 + 10); lo decide la posición, no se puede automatizar. Objetivo: enemigos dentro del espacio comprendido entre las placas; área 3 bloques de ancho (1 × 3 cada placa). Alcance no especificado. Duración instantánea. Tiempo de reutilización y límite de usos no especificados. Las placas son estructuras mágicas temporales creadas solo para el ataque. Afinidad: Tierra / Constructo." }

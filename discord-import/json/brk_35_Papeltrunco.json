@@ -1,0 +1,56 @@
+{
+  "nombre": "Papeltrunco",
+  "apodo": "La Bola de Oficio",
+  "tipo": "Entidad",
+  "nivel": 1,
+  "raza": "Papirácea",
+  "descripcion": "Pequeña entidad con forma de bola de papel arrugado, provista de cuatro patas, una diminuta boca y seis ojos distribuidos por su superficie. Habita principalmente el Nivel 4, especialmente en zonas de oficinas, donde suele esconderse entre documentos y desechos de papel.",
+  "peligrosidad": 1,
+  "clasificacion": "Inofensiva (bajo riesgo)",
+  "clasificacion_desc": "Representa una amenaza mínima para exploradores con equipo básico.",
+  "amenaza": { "hostilidad": 1, "fisica": 1, "magica": 1, "mental": 0, "biologica": 0, "radiologica": 0, "anomala": 0, "ambiental": 0, "espacial": 0, "temporal": 0, "social": 0, "parasitaria": 0 },
+  "fisico": {
+    "tamano": "Pequeño",
+    "altura": "≈ 15 – 30 cm",
+    "longitud": "≈ 15 – 30 cm",
+    "anchura": "≈ 15 – 30 cm",
+    "peso": "≈ 0.1 – 0.5 kg",
+    "apariencia": "Bola de papel arrugado con cuatro patas, seis ojos brillantes y una pequeña boca. Está compuesta por múltiples capas de papel."
+  },
+  "stats": { "FUE": 14, "CON": 7, "AGI": 9, "DES": 16, "INT": 10, "SAB": 9, "CAR": 22 },
+  "habilidades": [
+    { "nombre": "Mordisco débil", "tipo": "fisico", "pa": 1, "mana": 0, "energia": 2, "dano_base": "1d6", "dificultad": 0, "golpes": 1, "desde": "vanguardia", "alcanza": "vanguardia", "lado": "enemigo", "objetivo": "uno", "elemento": "", "descripcion": "Sugerido a partir del comportamiento; revisar." }
+  ],
+  "resistencias": [],
+  "debilidades": ["Fuego"],
+  "inmunidades": [],
+  "efectos_especiales": [],
+  "comportamiento": {
+    "temperamento": "Pasivo / defensivo.",
+    "hacia_humanos": "Generalmente indiferente; huye si se le acerca.",
+    "hacia_criaturas": "Evita el conflicto.",
+    "inteligencia": "Baja – media.",
+    "en_combate": "Se defiende con mordiscos débiles y movimientos erráticos.",
+    "fuera_combate": "Deambula entre papeles, escondiéndose en escritorios o montones de documentos."
+  },
+  "domesticacion": { "domesticabilidad": 1, "montura": 0, "observaciones": "Es extremadamente difícil de domesticar debido a su naturaleza errática y de baja inteligencia." },
+  "habitat": {
+    "habitat": "Nivel 4 – Oficinas Abandonadas.",
+    "distribucion": "Común.",
+    "frecuencia": "Frecuente.",
+    "organizacion": "Solitario.",
+    "actividad": "Diurna y nocturna."
+  },
+  "loot": [
+    { "objeto": "Hoja blanca de Papeltrunco", "rareza": "Común", "cantidad": 1, "probabilidad": 100 },
+    { "objeto": "Espada de papel", "rareza": "Raro", "cantidad": 1, "probabilidad": 1 }
+  ],
+  "notas_dm": [
+    "Promedio de nivel de la especie: 1 – 30.",
+    "Ganancia de estadísticas por nivel: +3 a +12 puntos (entre todas sus estadísticas).",
+    "Entidad común del Nivel 4.",
+    "Su principal característica es su camuflaje entre documentos y desechos de papel.",
+    "Es una amenaza baja, utilizada a menudo como enemigo de aprendizaje en el Nivel 4."
+  ],
+  "_art": [10, 37, 354, 284]
+}

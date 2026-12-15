@@ -1,0 +1,56 @@
+{
+  "nombre": "Pudercerdo",
+  "apodo": "El Cerdo de Madera",
+  "tipo": "Fauna",
+  "nivel": 1,
+  "raza": "Maderáceo",
+  "descripcion": "Pequeña criatura híbrida de cerdo y araña, compuesta por madera podrida y restos orgánicos. Su cuerpo es irregular y torcido, con una apariencia quebradiza. Es una especie común en el Nivel 0, apreciada por su rápida reproduccion y baja peligrosidad, por lo que suele utilizarse para el entrenamiento de novatos.",
+  "peligrosidad": 0,
+  "clasificacion": "Inofensivo",
+  "clasificacion_desc": "No representa una amenaza real para exploradores con equipo básico.",
+  "amenaza": { "hostilidad": 0, "fisica": 0, "magica": 0, "mental": 0, "biologica": 0, "radiologica": 0, "anomala": 0, "ambiental": 0, "espacial": 0, "temporal": 0, "social": 0, "parasitaria": 0 },
+  "fisico": {
+    "tamano": "Pequeño",
+    "altura": "≈ 25 – 35 cm",
+    "longitud": "≈ 40 – 60 cm",
+    "anchura": "≈ 30 – 45 cm",
+    "peso": "≈ 8 – 15 kg",
+    "apariencia": "Híbrido de cerdo y araña, con cuerpo de madera podrida, patas articuladas y hocico de cerdo. Su estructura es tosca, irregular y con zonas deformes."
+  },
+  "stats": { "FUE": 6, "CON": 10, "AGI": 7, "DES": 2, "INT": 2, "SAB": 3, "CAR": 4 },
+  "habilidades": [
+    { "nombre": "Embestida", "tipo": "fisico", "pa": 1, "mana": 0, "energia": 3, "dano_base": "1d6", "dificultad": 0, "golpes": 1, "desde": "vanguardia", "alcanza": "vanguardia", "lado": "enemigo", "objetivo": "uno", "elemento": "", "descripcion": "Sugerido a partir del comportamiento; revisar." },
+    { "nombre": "Patada torpe", "tipo": "fisico", "pa": 1, "mana": 0, "energia": 2, "dano_base": "1d4", "dificultad": 0, "golpes": 1, "desde": "vanguardia", "alcanza": "vanguardia", "lado": "enemigo", "objetivo": "uno", "elemento": "", "descripcion": "Sugerido a partir del comportamiento; revisar." }
+  ],
+  "resistencias": [],
+  "debilidades": [],
+  "inmunidades": [],
+  "efectos_especiales": [],
+  "comportamiento": {
+    "temperamento": "Pasivo–agresivo.",
+    "hacia_humanos": "Indiferente. Si es atacado, se defiende.",
+    "hacia_criaturas": "Neutral.",
+    "inteligencia": "Muy baja.",
+    "en_combate": "Se defiende con embestidas y patadas torpes, intentando huir si recibe demasiado daño.",
+    "fuera_combate": "Deambula y se reproduce rápidamente, formando pequeños grupos."
+  },
+  "domesticacion": { "domesticabilidad": 1, "montura": 0, "observaciones": "Puede ser domesticado en casos muy excepcionales, pero no es apto como montura debido a su tamaño y fragilidad." },
+  "habitat": {
+    "habitat": "Nivel 0 y niveles similares.",
+    "distribucion": "Común.",
+    "frecuencia": "Muy frecuente.",
+    "organizacion": "Grupos pequeños (3 – 8).",
+    "actividad": "Constante."
+  },
+  "loot": [
+    { "objeto": "Patas de Pudercerdo", "rareza": "Común", "cantidad": 1, "probabilidad": 100 },
+    { "objeto": "Hilo de Pudercerdo", "rareza": "Raro", "cantidad": 1, "probabilidad": 1 }
+  ],
+  "notas_dm": [
+    "Criatura común del Nivel 0.",
+    "Utilizada frecuentemente para el entrenamiento de exploradores novatos.",
+    "Se reproduce con rapidez, por lo que sus poblaciones se recuperan fácilmente.",
+    "No requiere condiciones especiales para su aparición."
+  ],
+  "_art": [6, 43, 354, 296]
+}

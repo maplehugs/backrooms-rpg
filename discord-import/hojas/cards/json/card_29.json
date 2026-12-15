@@ -1,0 +1,13 @@
+{ "kind": "habilidad", "_art": [0, 175, 760, 440],
+  "nombre": "Réquiem de la Noche", "tipo": "efecto", "rareza": "Técnica", "rango": "4",
+  "pa": 3, "pm": 0, "mana": 50, "energia": 0,
+  "dano_base": "", "dificultad": 0, "golpes": 1,
+  "desde": "cualquiera", "alcanza": "ambas", "lado": "yo", "objetivo": "uno",
+  "elemento": "Oscuridad",
+  "descripcion": "RAC-FUKURO-ACT-001 (夜のレクイエム). Raza: Fukurō. Racial / Activa / Invocación / Terreno. Oscuridad / Invocación. El Fukurō invoca una enorme nube de oscuridad espiritual que se expande desde su posición, cubriendo el terreno y sumergiendo todo en una profunda penumbra. La nube es tan densa que parece una noche artificial que ha descendido sobre el campo de batalla. 1) Invocación del terreno: genera una nube oscura de gran densidad que cubre un área de 15 bloques a la redonda del usuario; todo el terreno dentro del área queda sumergido en una oscuridad profunda. 2) Resonancia sombría: todo ataque con afinidad Oscuridad realizado dentro del área se repite una vez adicionalmente (ataque + repetición, ×2).",
+  "efectos": [
+    { "cuando": "al_usar", "a": "yo", "hacer": [ { "estado": { "nombre": "Réquiem de la Noche", "turnos": 5 } } ] }
+  ],
+  "pasiva": false, "pasivas": [], "invoca": "", "cantidad": 1,
+  "notas": "El estado 'Réquiem de la Noche' (5 turnos) marca el terreno activo; el motor no repite ataques: mientras dure, todo ataque de afinidad Oscuridad realizado dentro del área (de cualquier combatiente) se ejecuta dos veces (ataque original + una repetición), de forma automática mientras permanezcan dentro del área y se cumplan las condiciones. Objetivo: terreno (área), 15 bloques a la redonda del usuario. Método de activación: invocación de terreno. Alcance: 15 bloques alrededor. Duración: 5 turnos. Tiempo de reutilización: 8 turnos. Límite de usos y recuperación de usos: no aplica. Coste adicional: no aplica. Efectos secundarios: no aplica."
+}
