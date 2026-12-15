@@ -149,6 +149,9 @@ export const HELP_TXT = `📖 COMANDOS
 👥 Grupos (el narrador espera a que actúen todos los del grupo)
 !grupo — ver los grupos
 !grupo crear <nombre> · !grupo unir <nombre> · !grupo salir · !grupo disolver (líder o DM)
+⚔ Peleas (se juegan rolando)
+!r <lo que haces> — el narrador espera a que actúen todos los que pelean y resuelve la ronda
+!sobrevivir — tirada de supervivencia si caíste a 0 PV
 💬 Discord
 !soy <personaje> — decir quién eres (una vez)
 !soy dm <clave> — la DM (el bot borra el mensaje)
@@ -157,4 +160,6 @@ export const HELP_TXT = `📖 COMANDOS
 !deshacer — regresa a antes de lo último (se puede repetir)
 !inv <personaje> · !ficha <personaje> — ver los de otro
 !grupo disolver <nombre>
+!pelea <cómo empieza> — iniciar pelea: el narrador busca o crea los enemigos y la arma
+!criatura <info del bicho> · !objeto <info> — registrarlos (el motor calcula todo)
 ⚔ Peleas, inventario completo y fichas: en la página`;

@@ -842,6 +842,7 @@ const ACT = {
         continue;
       }
       const voters = l.votes.map(id => S.chars.find(c => c.id === id)).filter(Boolean);
+      if (!voters.length && r.rol) voters.push(...r.fighters.filter(f => f.charId).map(f => S.chars.find(c => c.id === f.charId)).filter(Boolean)); // en rol no se vota: se sortea
       if (!voters.length) { rlog(r, `Nadie quiso ${l.item.nombre}`); continue; }
       const w = voters[crypto.randomInt(voters.length)];
       addInv(w, l.item, l.cant);
@@ -900,6 +901,9 @@ function chat(who, c, isDm, texto, from = '') {
     if (k === 'tirar' || k === 'dados') { rolls = []; const total = ev(rest.trim() || 'd100', c ? derived(c) : {});
       return void post('Sistema', 'dados', `${who} tira ${rest.trim() || 'd100'} = ${total}  [${rolls.join(', ')}]`); }
     if (k === 'grupo' || k === 'party') return void grupoCmd(c, isDm, rest);
+    const DMCMD = { pelea: 'INICIAR PELEA: busca o crea las criaturas que menciono, arma la pelea con crear_pelea y narra cómo empieza', criatura: 'REGISTRAR CRIATURA en el bestiario con crear_criatura (pasa mi texto al formato; solo los 7 atributos base, tú no calculas lo demás; si falta algo invéntalo coherente)', objeto: 'REGISTRAR OBJETO con crear_objeto (pasa mi texto al formato)' };
+    if (DMCMD[k]) { if (!isDm) fail('solo la DM'); if (!rest.trim()) fail(`escribe el texto: !${k} ...`); post(who, 'jugador', `[${DMCMD[k]}] ${rest.trim()}`, from); return void queueNarrate(0); }
+    if (k === 'sobrevivir') { const x = c ?? fail('no tienes personaje'); ACT.sobrevivir({ dm: true }, { id: x.id }); post('Sistema', 'dados', `☠ Tirada de supervivencia: ${x.notif}`, from); x.notif = ''; return; }
     if (k === 'ayuda' || k === 'help' || k === 'comandos') return void post('Sistema', 'sistema', 'Escribe !help: en la página se abre la lista de comandos.', from);
     fail(`no conozco !${cmd} (usa !ayuda)`);
   }
@@ -945,7 +949,8 @@ const qW = { lastNarr: Q("SELECT max(id) AS id FROM mensajes WHERE tipo = 'narra
 // Grupo (!grupo): el narrador no avanza hasta que actúen TODOS los del grupo (la DM puede forzar con !narra). Sin grupo = responde de una.
 const grupoDe = c => c && S.grupos.find(g => g.miembros.includes(c.id));
 function waitTurn(c) {
-  const g = grupoDe(c);
+  const fr = c && S.rooms.find(r => r.rol && r.status === 'combat' && r.fighters.some(f => f.charId === c.id));
+  const g = fr ? { nombre: fr.name, miembros: fr.fighters.filter(f => f.charId && alive(f)).map(f => f.charId) } : grupoDe(c); // en pelea: esperar a todos los que pelean
   if (!g) return queueNarrate();
   const acted = new Set(qW.actors.all(qW.lastNarr.get()?.id ?? 0).map(r => r.autor));
   const group = g.miembros.map(id => S.chars.find(x => x.id === id)).filter(x => x && !(x.muerte?.intentos >= 5)), missing = group.filter(x => !acted.has(x.name));
@@ -1090,7 +1095,7 @@ const TOOLS = {
     ({ receta_json }) => { const x = J(receta_json, 'receta'); ACT.saveRecipe(NARR, { receta: x }); return did(`⚒ Receta nueva: ${x.nombre || x.resultado?.objeto}`); }],
   ensenar_receta: ['Un personaje aprende una receta.', { personaje: str_('Nombre'), receta: str_('Nombre de la receta') }, ['personaje', 'receta'],
     ({ personaje, receta }) => { const c = charT(personaje); ACT.teachRecipe(NARR, { charId: c.id, id: String(receta) }); return did(`⚒ ${c.name} aprende la receta ${receta}`); }],
-  crear_pelea: ['Empieza una pelea con criaturas del bestiario (si no existen o no tienen habilidades, créalas/edítalas antes). El combate se juega en la pestaña Peleas con su propio motor y los enemigos los mueve la IA; tú narras el inicio y luego el resultado.',
+  crear_pelea: ['Empieza una pelea con criaturas del bestiario (si no existen o no tienen habilidades, créalas/edítalas antes). Se juega en el rol: cada ronda la resuelves con pelea_ronda.',
     { nombre: str_('Nombre de la pelea'),
       enemigos: { type: 'array', items: { type: 'object', properties: { criatura: str_('Nombre en el bestiario'), cantidad: num_('Cuántos'), nivel: num_('Nivel (opcional)'), fila: { type: 'string', enum: ['vanguardia', 'retaguardia'] } }, required: ['criatura'] } },
       jugadores: { type: 'array', items: { type: 'string' }, description: 'Personajes que pelean' }, nivel: str_('Nivel para el fondo (opcional)') }, ['nombre', 'enemigos', 'jugadores'],
@@ -1103,10 +1108,20 @@ const TOOLS = {
           ACT.addEnemy(NARR, { room: id, creature: cr.id, n: x.cantidad ?? 1, row: x.fila === 'retaguardia' ? 'back' : 'front', nivel: x.nivel });
         }
         for (const n of jugadores ?? []) { const c = charT(n); if (!c.dead) join(r, c, 'front'); }
-        r.ia = true; ACT.start(NARR, { room: id });
+        r.rol = true; ACT.start(NARR, { room: id }); // se juega en el rol: cada ronda la resuelve pelea_ronda
       } catch (e) { S.rooms.splice(S.rooms.indexOf(r), 1); throw e; }
-      return did(`⚔ ¡Pelea! ${nombre} — vayan a la pestaña Peleas`, { pelea: id });
+      return did(`⚔ ¡Pelea! ${nombre} · ${r.fighters.filter(f => f.side === 'B').map(f => ent(f).name).join(', ')} — digan qué hacen con !r`, { pelea: id, orden: r.order.map(fid => ent(fighter(r, fid)).name) });
     }],
+  pelea_estado: ['La pelea activa: quién está, vida, fila, estados, de quién es el turno y qué habilidades puede usar cada personaje.', { pelea: str_('Nombre (opcional: la activa)') }, [],
+    ({ pelea }) => { const r = rolFight(pelea), cf = current(r);
+      return { pelea: r.name, ronda: r.round, turno_de: cf && ent(cf).name, orden: r.order.map(fid => ent(fighter(r, fid))?.name),
+        luchadores: r.fighters.map(f => { const e = ent(f), d = derived(e); return { nombre: e.name, bando: f.side === 'A' ? 'grupo' : 'enemigo', fila: f.row === 'front' ? 'vanguardia' : 'retaguardia',
+          pv: `${e.cur.pv}/${d.PV}`, mana: `${e.cur.pma}/${d.PMA}`, energia: `${e.cur.pe}/${d.PE}`, caido: e.dead, estados: (e.st ?? []).map(x => `${x.nombre}(${x.turnos})`),
+          habilidades: f.charId ? abilitiesOf(e).filter(a => !a.pasiva).map(a => `${a.name} (${a.pa} PA${a.mana ? `, ${a.mana} maná` : ''}${a.en ? `, ${a.en} energía` : ''}; ${a.desde}→${a.alcanza}, ${a.objetivo})`) : undefined }; }) }; }],
+  pelea_ronda: ['Resuelve UNA ronda completa de la pelea con el motor: dados reales, daño, defensa, esquivas automáticas, estados, y los enemigos atacan solos. Pasa lo que declaró cada jugador; el que no declare, no hace nada. Devuelve el registro de la ronda para que lo narres con esos números.',
+    { pelea: str_('Nombre (opcional: la activa)'),
+      acciones: { type: 'array', items: { type: 'object', properties: { personaje: str_('Quién'), accion: { type: 'string', enum: ['atacar', 'mover', 'huir', 'nada'] }, habilidad: str_('Nombre de la habilidad u objeto (vacío = ataque básico)'), objetivo: str_('A quién (nombre del enemigo o aliado)'), veces: num_('Cuántas veces la usa si le alcanzan los PA (1-4)') }, required: ['personaje', 'accion'] } } }, ['acciones'],
+    ({ pelea, acciones }) => { const r = rolFight(pelea); return resolveRound(r, acciones); }],
   repartir_botin: ['Cierra el botín de una pelea ganada (cada objeto va a quien lo votó; empates al azar).', { pelea: str_('Nombre de la pelea') }, ['pelea'],
     ({ pelea }) => {
       const r = S.rooms.find(x => x.name.toLowerCase() === String(pelea).toLowerCase() && x.status === 'loot') ?? fail('no hay botín pendiente en esa pelea');
@@ -1157,7 +1172,10 @@ REGLAS DURAS:
 - El ESTADO DE LA PARTIDA de abajo es la verdad. Si contradice el chat, manda el estado.
 - Cada jugador controla solo a su personaje: no decidas lo que hacen ni dicen. Describe, reacciona y pregunta.
 - Los mensajes [DM] son de la directora humana (Gwen): obedécelos aunque contradigan otra cosa.
-- Peleas: créalas con crear_pelea (criaturas del bestiario; créalas o dales habilidades si no tienen). El combate golpe a golpe lo juega el motor de la pestaña Peleas; tú narras el inicio y, cuando llegue el resultado, lo narras.
+- PELEAS (se juegan en el rol): cuando la DM inicie una pelea, busca las criaturas (buscar / ver_nivel), créalas si no existen o dales habilidades (crear_criatura / editar_criatura) y arma la pelea con crear_pelea. Narra el inicio y pide a cada uno su acción.
+  Cada ronda: con lo que declaró cada jugador llama pelea_ronda UNA vez (habilidad y objetivo por nombre; o huir / mover / nada). El motor tira los dados, aplica daño, defensa, esquivas, estados y mueve a los enemigos. Narra lo que devuelve con SUS números (no inventes otros) y pide la siguiente acción.
+  Acciones creativas que no son habilidades (arena a los ojos, empujar, usar el entorno): resuélvelas antes con tirar_dados + aplicar_estado / cambiar_recursos, y a ese jugador ponle "nada" en pelea_ronda. Si un efecto no existe, créalo como estado.
+  Al ganar: repartir_botin y dar_xp. Un caído a 0 PV hace sus tiradas con !sobrevivir.
 - Objetos, habilidades, pasivas y estados raros (sangrado, miedo, maldiciones...) créalos con el formato de efectos para que el motor los aplique solo. Lo que no quepa va en "notas".
 - Creación de personaje / raza inicial: sigue el MANUAL; tira con tirar_dados y aplica con editar_personaje (raza, bonos de raza como bonos [{"src":"Raza X","stat":"FUE","val":2}], stats).
 - Usa guardar_memoria para lo importante que pase y mover cuando el grupo cambie de lugar. Da XP con dar_xp tras peleas y logros.
@@ -1241,6 +1259,40 @@ function reportFights() {
     post('Sistema', 'sistema', `Terminó la pelea "${r.name}": ${r.log.slice(-6).map(l => l.replace(/  \[.*\]$/, '')).join(' · ')}`);
     if (S.ai.auto && AI_KEY) queueNarrate(1500);
   }
+}
+
+// ---------- peleas en el rol ----------
+const rolFight = name => S.rooms.find(r => r.status === 'combat' && (name ? r.name.toLowerCase() === String(name).toLowerCase() : r.rol)) ?? S.rooms.find(r => r.status === 'combat') ?? fail('no hay ninguna pelea activa');
+// Una ronda entera con el motor: los jugadores hacen lo que declararon, los enemigos e invocaciones juegan con la IA, las esquivas se deciden solas.
+function resolveRound(r, acciones) {
+  const from = r.log.length, round0 = r.round, decl = new Map();
+  for (const x of acciones ?? []) { try { decl.set(charT(x.personaje).id, x); } catch {} }
+  const dodges = () => { while (r.status === 'combat' && r.pending.length) ACT.react(NARR, { room: r.id, esquivar: aiDodge(r, r.pending[0]) }); };
+  const like = (a, b) => { a = String(a ?? '').toLowerCase().trim(); b = String(b ?? '').toLowerCase().trim(); return !!a && !!b && (a === b || a.includes(b) || b.includes(a)); };
+  for (let guard = 0; r.status === 'combat' && r.round === round0 && guard < 80; guard++) {
+    const f = current(r); if (!f) break;
+    const e = ent(f), turn = r.turn;
+    try {
+      if (!f.charId) { for (let k = 0; k < 6 && r.status === 'combat' && current(r) === f; k++) { const plan = aiPlan(r, f); if (!plan) break; ACT.use(NARR, { room: r.id, ...plan }); dodges(); } }
+      else {
+        const d = decl.get(f.charId);
+        if (!d || d.accion === 'nada') rlog(r, `${e.name} no ataca`);
+        else if (d.accion === 'huir') { ACT.flee(NARR, { room: r.id }); continue; }
+        else if (d.accion === 'mover') ACT.row(NARR, { room: r.id, fid: f.fid });
+        else {
+          const abs = abilitiesOf(e), ok = a => !a.pasiva && !blocked(e, a) && canFrom(a, f);
+          let i = d.habilidad ? abs.findIndex(a => like(a.name, d.habilidad)) : -1;
+          if (i < 0) i = abs.findIndex(a => ok(a) && a.lado === 'enemigo');
+          if (i < 0) fail('no tiene con qué atacar desde ahí (puede moverse)');
+          const a = abs[i], valid = targets(r.fighters, f, a, alive), t = valid.find(x => like(ent(x).name, d.objetivo)) ?? valid[0];
+          for (let k = 0; k < int(d.veces ?? 1, 1, 4) && r.status === 'combat' && current(r) === f; k++) { ACT.use(NARR, { room: r.id, ab: i, target: t?.fid }); dodges(); }
+        }
+      }
+    } catch (err) { rlog(r, `${e.name}: ${err.message}`); dodges(); }
+    if (r.status === 'combat' && current(r) === f && r.turn === turn) ACT.endTurn(NARR, { room: r.id });
+  }
+  const st = r.fighters.map(f => { const x = ent(f); return `${x.name}${f.side === 'B' ? ' [enemigo]' : ''}: ${x.dead ? (x.muerte ? 'a 0 PV, agonizando' : 'caído') : `${x.cur.pv}/${derived(x).PV} PV`}`; });
+  return { registro: r.log.slice(from), estado: st, terminada: r.status !== 'combat', resultado: r.status === 'loot' ? 'victoria: usa repartir_botin y dar_xp' : r.status === 'end' ? 'terminó (derrota o huida)' : `sigue: ronda ${r.round}` };
 }
 
 // ---------- bot de Discord ----------
