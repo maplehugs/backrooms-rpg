@@ -31,13 +31,26 @@ Sin esas variables se entra eligiendo el personaje y creando una clave la primer
 
 ## Cómo se juega
 
-- **Historia**: el chat con el narrador. `!r <acción>` para rolear; `!help` muestra todos los comandos.
-- **Personaje**: ficha, inventario (muñeco con espacios), habilidades equipables y recetas.
-- **Peleas**: por filas (vanguardia y retaguardia) y turnos por velocidad. Los enemigos los puede mover la IA.
-- **Bestiario / Objetos**: los ven todos; solo la DM edita.
-- **Reglas**: todas las fórmulas son editables (vida, ataque, esquiva, huida, rescate, eventos al azar...).
+Todo el rol pasa en Discord; la página es para ver fichas, inventario, bestiario y objetos.
 
-El narrador nunca inventa números: dados, objetos, vida, estados, lugar, peleas y XP pasan por herramientas del servidor, con dados de verdad. Lo que invente (criaturas, objetos, pasivas raras) lo registra en el catálogo con el formato de `EFECTOS.md`.
+**En Discord**
+- `!r <acción>`: rolear; responde el narrador (Gemini). Sin `!`, es charla fuera de rol. `!help` lista todo.
+- `!inv`, `!ficha`, `!tirar 2d6+FUE`, `!grupo crear/unir/salir/disolver` (el narrador espera a que actúe todo el grupo).
+- **Peleas** (DM): `/pelea <escena>` → Gemini saca de la escena los enemigos y el nivel y los busca en el bestiario. Si alguno no existe, avisa y ofrece botones (usar uno parecido, crearlo con IA, quitarlo). La DM marca quién pelea → **Empezar** → se abre un hilo.
+  - En el hilo, lo que escribe cada jugador es su acción. Cuando actuaron todos, el motor resuelve la ronda (dados reales, daño, esquivas, estados; los enemigos actúan solos) y Gemini la narra.
+  - `/ronda` la resuelve ya, aunque falte alguien; `/fin` termina la pelea. Al terminar se reparte el botín, se da XP y se cierra el hilo.
+- `/dar`: dar un objeto a un jugador. `!criatura <texto>` / `!objeto <texto>`: registrar algo en el catálogo pegando la info como sea.
+- La DM: `DISCORD_DM_IDS`, o una vez `!soy dm <clave>`.
+
+**En la página**: Personaje (ficha, inventario con muñeco, habilidades, recetas), ⚔ Pelea (solo para ver, mientras hay una), Bestiario, Objetos. La DM también tiene Jugadores (narrador: instrucciones, manual, memoria, deshacer; niveles) y Reglas (todas las fórmulas son editables).
+
+El narrador nunca inventa números: dados, objetos, vida, estados, lugar, peleas y XP pasan por herramientas del servidor, con dados de verdad. Lo que invente (criaturas, objetos, pasivas raras) lo registra en el catálogo con el formato de `EFECTOS.md` (lo pide con `ver_formato`).
+
+## Pendiente / ideas
+
+- La pantalla vieja de peleas sigue en `public/index.html` (`viewRoom`, `hudButtons`, `runFx`…), pero ya no se usa: se puede borrar.
+- El modelo lite (`gemini-3.5-flash-lite`) a veces aplica un efecto aunque la tirada falló; uno más grande narra mejor, pero en el plan gratis se satura.
+- Las peleas en hilo necesitan que el bot tenga permiso de crear hilos públicos; si no, se juega en el canal.
 
 ## Archivos
 
