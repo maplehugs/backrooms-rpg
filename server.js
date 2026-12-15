@@ -135,7 +135,7 @@ const slotsOf = c => S.formulas.HAB ? Math.max(0, Math.floor(derived(c).HAB)) : 
 // Si alguien no tiene con qué atacar (personaje nuevo, criatura sin habilidades), siempre puede dar un golpe: así ninguna pelea se traba.
 const BASIC = { id: 'golpe-basico', name: 'Golpe', tipo: 'fisico', pa: 1, pm: 0, mana: 0, en: 0, base: '1d4', dif: 0, golpes: 1, elem: '', desc: 'Ataque básico sin armas (aparece cuando no hay otro ataque)',
   desde: 'vanguardia', alcanza: 'vanguardia', lado: 'enemigo', objetivo: 'uno', efectos: [], pasivas: [], pasiva: false };
-const withBasic = list => list.some(a => a.lado === 'enemigo' && !a.pasiva && !a.item && a.tipo !== 'invocacion') ? list : [...list, BASIC];
+const withBasic = list => [...list, BASIC]; // todos pueden pelear a mano limpia (y es el respaldo si no alcanza el maná o la energía)
 const abilitiesOf = e => withBasic(abilitiesOf0(e));
 const abilitiesOf0 = e => e.inv ? [
   ...e.abilities.filter(a => e.abEquip?.includes(a.id)), ...equipped(e).flatMap(it => [...weaponAttack(it), ...it.habilidades]),
@@ -1316,7 +1316,14 @@ function resolveRound(r, acciones) {
           if (i < 0) i = abs.findIndex(a => ok(a) && a.lado === 'enemigo');
           if (i < 0) fail('no tiene con qué atacar');
           const a = abs[i], valid = targets(r.fighters, f, a, alive), t = valid.find(x => like(ent(x).name, d.objetivo)) ?? valid[0];
-          for (let k = 0; k < int(d.veces ?? 1, 1, 4) && r.status === 'combat' && current(r) === f; k++) { ACT.use(NARR, { room: r.id, ab: i, target: t?.fid }); dodges(); }
+          for (let k = 0; k < int(d.veces ?? 1, 1, 4) && r.status === 'combat' && current(r) === f; k++) {
+            try { ACT.use(NARR, { room: r.id, ab: i, target: t?.fid }); }
+            catch (err) { // no le alcanza (maná, energía, PA): pega con el golpe básico en vez de perder el turno
+              const g = abs.findIndex(a => a.id === BASIC.id); if (!/alcanza/.test(err.message) || g < 0 || k) throw err;
+              rlog(r, `${e.name}: ${err.message}, pega a mano limpia`); ACT.use(NARR, { room: r.id, ab: g, target: (targets(r.fighters, f, BASIC, alive).find(x => x === t) ?? targets(r.fighters, f, BASIC, alive)[0])?.fid });
+            }
+            dodges();
+          }
         }
       }
     } catch (err) { rlog(r, `${e.name}: ${err.message}`); dodges(); }
