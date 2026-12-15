@@ -133,7 +133,7 @@ const equipped = c => [...new Set(Object.values(c.equip ?? {}))].map(id => c.inv
 const bonosOf = e => e.inv ? [...e.bonos, ...equipped(e).flatMap(it => it.bonos.map(b => ({ ...b, src: it.nombre })))] : e.bonos ?? [];
 const slotsOf = c => S.formulas.HAB ? Math.max(0, Math.floor(derived(c).HAB)) : Infinity;
 // Si alguien no tiene con qué atacar (personaje nuevo, criatura sin habilidades), siempre puede dar un golpe: así ninguna pelea se traba.
-const BASIC = { id: 'golpe-basico', name: 'Golpe', tipo: 'fisico', pa: 1, pm: 0, mana: 0, en: 0, base: '1d4', dif: 0, golpes: 1, elem: '', desc: 'Ataque básico sin armas (aparece cuando no hay otro ataque)',
+const BASIC = { id: 'golpe-basico', name: 'Golpe', tipo: 'fisico', pa: 1, pm: 0, mana: 0, en: 0, base: '1d4', dif: 0, golpes: 1, elem: '', desc: 'A mano limpia: siempre disponible',
   desde: 'vanguardia', alcanza: 'vanguardia', lado: 'enemigo', objetivo: 'uno', efectos: [], pasivas: [], pasiva: false };
 const withBasic = list => [...list, BASIC]; // todos pueden pelear a mano limpia (y es el respaldo si no alcanza el maná o la energía)
 const abilitiesOf = e => withBasic(abilitiesOf0(e));
